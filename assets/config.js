@@ -108,7 +108,7 @@ window.GIOCHISAT_CONFIG = Object.freeze({
   },
 
   /* --- Punti della Sfida ----------------------------------------------
-     Ogni gioco completato vale "valore" punti (un gioco saltato vale 0):
+     Ogni gioco completato vale "valore" punti (saltato, perso o lasciato a metà vale 0):
        - nei giochi a risposte (Quizzone, Missione satellite, Il sensore
          giusto) si prende la parte delle risposte giuste al primo colpo
          (4 giuste su 5 = 4/5 del valore);

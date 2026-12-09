@@ -72,7 +72,7 @@
       <ul>
         <li>I giochi vengono estratti a caso tra quelli singleplayer.</li>
         <li>Il tempo è unico per tutta la sfida e scorre anche tra un gioco e l'altro.</li>
-        <li>Se un gioco non riesce puoi riprovarlo o saltarlo, ma la ricompensa arriva solo completandoli tutti.</li>
+        <li>Ogni gioco si fa una volta sola: se lo salti, lo perdi o lo lasci a metà (anche ricaricando la pagina) vale 0 punti e passi al successivo. La ricompensa arriva solo completandoli tutti.</li>
         <li>Ogni gioco completato vale punti: di più i giochi a domande, soprattutto il Quizzone (contano le risposte giuste al primo colpo), meno quelli più semplici come Puzzle e Prato stellato.</li>
         <li id="regola-punti">Se finisci in tempo, ogni minuto avanzato vale altri punti, e la difficoltà moltiplica tutto.</li>
         <li>Puoi abbandonare in qualsiasi momento dalla barra in alto.</li>
@@ -109,7 +109,8 @@
   if (s && s.stato === "in_corso") {
     document.getElementById("in-corso").classList.remove("gs-nascosto");
     document.getElementById("in-corso-testo").textContent = "Gioco " + (s.indice + 1) + " di " + s.giochi.length +
-      ", tempo rimasto " + G.mmss(s.scadenza - Date.now()) + ".";
+      ", tempo rimasto " + G.mmss(s.scadenza - Date.now()) + "." +
+      (s.inizioGioco ? " Il gioco lasciato a metà vale 0 punti: riprendi dal successivo." : "");
     document.getElementById("riprendi").addEventListener("click", G.sfida.riprendi);
     document.getElementById("abbandona").addEventListener("click", function () {
       G.sfida.annulla();

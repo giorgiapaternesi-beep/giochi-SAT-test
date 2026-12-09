@@ -277,7 +277,9 @@ Le classi comuni iniziano con `gs-` per non scontrarsi con quelle dei giochi.
    ```js
    GiochiSAT.fineGioco("id-del-gioco", { completato: true, punti: 42 });
    ```
-   (`completato: false` se la partita è persa: la sfida propone Riprova o Salta).
+   (`completato: false` se la partita è persa: nella sfida vale 0 punti e si
+   passa al gioco successivo, senza riprovare. Lo stesso vale per un gioco
+   saltato o lasciato a metà, anche ricaricando la pagina).
 3. Per avere le tre difficoltà, aggiungere il gioco in `livelli` dentro
    `assets/config.js` e leggere i valori nel gioco con:
    ```js

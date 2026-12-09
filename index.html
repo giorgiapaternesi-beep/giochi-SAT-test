@@ -157,7 +157,8 @@
       if (s && s.stato === "in_corso") {
         document.getElementById("in-corso").classList.remove("gs-nascosto");
         document.getElementById("in-corso-testo").textContent =
-          "Hai una sfida in corso: gioco " + (s.indice + 1) + " di " + s.giochi.length + ", tempo rimasto " + G.mmss(s.scadenza - Date.now()) + ".";
+          "Hai una sfida in corso: gioco " + (s.indice + 1) + " di " + s.giochi.length + ", tempo rimasto " + G.mmss(s.scadenza - Date.now()) + "." +
+          (s.inizioGioco ? " Il gioco lasciato a metà vale 0 punti: riprendi dal successivo." : "");
         document.getElementById("riprendi").addEventListener("click", G.sfida.riprendi);
         document.getElementById("abbandona").addEventListener("click", G.sfida.abbandona);
       }

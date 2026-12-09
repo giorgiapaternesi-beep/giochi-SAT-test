@@ -25,7 +25,7 @@
 .tappa .stato{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--gs-superficie-2)}
 .tappa .pt{min-width:58px;text-align:right;font:700 17px var(--gs-titoli-font);color:var(--gs-giallo);font-variant-numeric:tabular-nums}
 .tappa.completato .stato{background:var(--gs-verde);color:var(--gs-scuro)}
-.tappa.saltato .stato{background:var(--gs-rosa);color:var(--gs-scuro)}
+.tappa.saltato .stato,.tappa.perso .stato{background:var(--gs-rosa);color:var(--gs-scuro)}
 .tappa.bonus .n{background:rgb(255 201 60 / .2);color:var(--gs-giallo)}
 .nota{margin:10px 4px 0;font-size:14px;color:var(--gs-testo-2);text-align:center}
 @media (max-width:480px){.numeri{grid-template-columns:1fr}.tappa{gap:8px;padding:10px 12px}.tappa .stato{display:none}}
@@ -65,7 +65,7 @@
   var titoli = { vinta: "Sfida completata!", finita: "Sfida finita", scaduta: "Tempo scaduto", abbandonata: "Sfida abbandonata" };
   var testi = {
     vinta: "Bravissimo" + (s.nome ? ", " + s.nome : "") + "! Hai completato tutti i giochi in tempo: ora costruisci il tuo satellite e ritira l'attestato.",
-    finita: "Hai finito i giochi, ma ne hai saltato qualcuno: per la ricompensa vanno completati tutti.",
+    finita: "Hai finito i giochi, ma qualcuno è stato saltato o non completato: per la ricompensa vanno completati tutti.",
     scaduta: "Il tempo è finito prima dell'ultimo gioco. Riprova, puoi farcela!",
     abbandonata: "Hai lasciato la sfida a metà. Quando vuoi, puoi ricominciare."
   };
@@ -82,7 +82,7 @@
   document.getElementById("n-difficolta").textContent = nomeDiff;
 
   /* un gioco per riga, con i suoi punti; in fondo i minuti avanzati */
-  var etichette = { completato: "Completato", saltato: "Saltato" };
+  var etichette = { completato: "Completato", saltato: "Saltato", perso: "Non completato" };
   var righe = s.giochi.map(function (id, i) {
     var r = s.risultati[i], g = G.gioco(id) || { nome: id }, esito = r ? r.esito : "mancante";
     var dettaglio = r && r.esito === "completato" && r.giuste != null && r.totale ? " (" + r.giuste + "/" + r.totale + ")" : "";

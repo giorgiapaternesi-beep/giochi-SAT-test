@@ -420,7 +420,10 @@
   function hudSfida() {
     if (!sfida.attiva()) return;
     var s = leggiSfida();
-    if (!s.inizioGioco) { s.inizioGioco = Date.now(); scriviSfida(s); }
+    /* Nella sfida ogni gioco si gioca una volta sola: se era già iniziato
+       (pagina ricaricata, oppure lasciato e ripreso) conta come non completato. */
+    var giaIniziato = !!s.inizioGioco;
+    if (!giaIniziato) { s.inizioGioco = Date.now(); scriviSfida(s); }
     document.body.classList.add("gs-in-sfida");       // nasconde i pulsanti data-gs-esercitazione
     var h = document.createElement("div");
     h.className = "gs-hud";
@@ -435,7 +438,7 @@
     if (barraEl) barraEl.after(h); else document.body.prepend(h);
     var tempo = h.querySelector(".gs-hud-tempo");
     h.querySelector('[data-azione="salta"]').addEventListener("click", function () {
-      dialogo({ titolo: "Saltare questo gioco?", testo: "Puoi andare avanti, ma la ricompensa arriva solo completando tutti i giochi.",
+      dialogo({ titolo: "Saltare questo gioco?", testo: "Il gioco vale 0 punti e passi al prossimo. Per la ricompensa vanno completati tutti i giochi.",
         azioni: [{ id: "no", etichetta: "Continua a giocare", secondario: true }, { id: "si", etichetta: "Salta" }] })
         .then(function (r) { if (r === "si") vaiAvanti(registra("saltato")); });
     });
@@ -457,40 +460,45 @@
       }
     }
     batti(); orologio = setInterval(batti, 1000);
+    if (giaIniziato && !scaduta) concludiGioco("perso", {}, "Questo gioco era già iniziato e nella sfida ogni gioco si fa una volta sola: vale 0 punti.");
   }
 
   /* Da chiamare in ogni gioco quando la partita finisce.
-     completato:false = partita persa (es. tempo del gioco scaduto).
-     Nella sfida compare subito la finestra per passare al gioco successivo
+     completato:false = partita persa (es. tempo del gioco scaduto): nella
+     sfida vale 0 punti e si passa al gioco successivo, senza riprovare.
+     Nella sfida compare la finestra per passare al gioco successivo
      (ritardo: millisecondi per lasciar vedere l'ultima mossa). */
   function fineGioco(id, info) {
     info = info || {};
     document.dispatchEvent(new CustomEvent("giochisat:fine", { detail: { id: id, completato: info.completato !== false, punti: info.punti } }));
     if (!sfida.attiva()) return;
-    var s = leggiSfida();
     setTimeout(function () {
-      if (info.completato === false) {
-        dialogo({ titolo: "Quasi!", testo: "Questo gioco non è stato completato. Puoi riprovare (il tempo della sfida continua a scorrere) oppure saltarlo.", bloccante: true,
-          azioni: [{ id: "salta", etichetta: "Salta", secondario: true }, { id: "riprova", etichetta: "Riprova" }] })
-          .then(function (r) { if (r === "salta") vaiAvanti(registra("saltato")); else if (r === "riprova") location.href = urlGiocoSfida(id); });
-        return;
-      }
-      var dopo = registra("completato", info);
-      clearInterval(orologio);
-      var hud = document.querySelector(".gs-hud");
-      if (hud) { var b = hud.querySelector('[data-azione="avanti"]'); b.classList.remove("gs-nascosto"); hud.querySelector('[data-azione="salta"]').classList.add("gs-nascosto"); }
-      if (dopo.stato !== "in_corso") {
-        dialogo({ titolo: dopo.stato === "vinta" ? "Sfida completata!" : "Hai finito i giochi",
-          testo: "Hai concluso l'ultimo gioco della sfida.", bloccante: true, azioni: [{ id: "ok", etichetta: "Vedi il risultato" }] })
-          .then(function (r) { if (r === "ok") location.href = url("sfida/risultato/"); });
-        return;
-      }
-      var prossimo = gioco(dopo.giochi[dopo.indice]);
-      var guadagnati = punti.conto(dopo).giochi[dopo.indice - 1];
-      dialogo({ titolo: "Gioco completato!", testo: "+" + punti.formato(guadagnati) + " punti. Prossimo: " + prossimo.nome + " (gioco " + (dopo.indice + 1) + " di " + dopo.giochi.length + ").",
-        bloccante: true, azioni: [{ id: "vai", etichetta: "Prossimo gioco" }] })
-        .then(function () { vaiAvanti(dopo); });
+      concludiGioco(info.completato === false ? "perso" : "completato", info);
     }, info.ritardo != null ? info.ritardo : 400);
+  }
+
+  /* Registra com'è finito il gioco di turno ("completato" o "perso") e
+     mostra la finestra per andare avanti. nota = frase in più (facoltativa). */
+  function concludiGioco(esito, info, nota) {
+    var dopo = registra(esito, info);
+    if (!dopo) return;
+    var perso = esito !== "completato";
+    clearInterval(orologio);
+    var hud = document.querySelector(".gs-hud");
+    if (hud) { var b = hud.querySelector('[data-azione="avanti"]'); b.classList.remove("gs-nascosto"); hud.querySelector('[data-azione="salta"]').classList.add("gs-nascosto"); }
+    var inizio = nota ? nota + " " : perso ? "Questo gioco vale 0 punti. " : "";
+    if (dopo.stato !== "in_corso") {
+      dialogo({ titolo: dopo.stato === "vinta" ? "Sfida completata!" : perso ? "Gioco non completato" : "Hai finito i giochi",
+        testo: inizio + "Hai concluso l'ultimo gioco della sfida.", bloccante: true, azioni: [{ id: "ok", etichetta: "Vedi il risultato" }] })
+        .then(function (r) { if (r === "ok") location.href = url("sfida/risultato/"); });
+      return;
+    }
+    var prossimo = gioco(dopo.giochi[dopo.indice]);
+    var guadagnati = punti.conto(dopo).giochi[dopo.indice - 1];
+    dialogo({ titolo: perso ? "Gioco non completato" : "Gioco completato!",
+      testo: (perso ? inizio : "+" + punti.formato(guadagnati) + " punti. ") + "Prossimo: " + prossimo.nome + " (gioco " + (dopo.indice + 1) + " di " + dopo.giochi.length + ").",
+      bloccante: true, azioni: [{ id: "vai", etichetta: "Prossimo gioco" }] })
+      .then(function () { vaiAvanti(dopo); });
   }
 
   /* ==================================================================

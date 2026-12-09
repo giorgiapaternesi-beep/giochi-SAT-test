@@ -269,7 +269,9 @@
     elemento("esito-titolo").textContent = vinto ? "Cielo mappato!" : "Ops! Era un satellite";
     elemento("esito-testo").textContent = vinto
       ? `Hai trovato tutti i ${campo.satelliti} satelliti in ${formatta(ms)}${conAiuti}.`
-      : "Quella luce non era una stella. Riprova: la prima casella che scopri è sempre sicura.";
+      : GiochiSAT.sfida.attiva()
+        ? "Quella luce non era una stella."                     // nella sfida non si riprova
+        : "Quella luce non era una stella. Riprova: la prima casella che scopri è sempre sicura.";
 
     /* l'esito compare dopo l'animazione, così si vedono i satelliti spuntare */
     setTimeout(() => {
@@ -277,7 +279,7 @@
       elemento("esito").scrollIntoView({ behavior: GiochiSAT.movimentoRidotto ? "auto" : "smooth", block: "nearest" });
     }, durata);
 
-    /* nella sfida: vinto → prossimo gioco; perso → Riprova o Salta (dopo aver visto il campo) */
+    /* nella sfida: vinto → punti e prossimo gioco; perso → 0 punti e prossimo gioco (dopo aver visto il campo) */
     GiochiSAT.fineGioco(ID, vinto ? { punti: ms, ritardo: durata + 400 } : { completato: false, ritardo: 900 });
   }
 
