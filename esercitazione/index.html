@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Esercitati – Giochi SAT</title>
+  <meta name="description" content="Tutti i giochi di Giochi SAT: singleplayer e multiplayer">
+  <meta name="theme-color" content="#090B2A">
+  <link rel="icon" href="../assets/logo-arpa-lazio.jpg">
+  <link rel="stylesheet" href="../assets/css/giochisat.css">
+  <script src="../assets/config.js"></script>
+  <script src="../assets/js/giochisat.js"></script>
+  <!--
+    ESERCITAZIONE: tutti i giochi in una pagina, divisi in singleplayer e
+    multiplayer. Gli elenchi si costruiscono da assets/config.js → giochi
+    (GiochiSAT.elencoGiochi); toccando un gioco singleplayer si sceglie
+    la difficoltà. Le pagine singleplayer/ e multiplayer/ mostrano un
+    elenco solo.
+  -->
+  <style>
+.intro{margin:4px 0 18px}.intro h2{margin:0 0 6px;font-size:clamp(24px,4vw,30px)}.intro p{margin:0;color:var(--gs-testo-2)}
+.gruppo{margin:26px 0 10px;font-size:20px}
+.gruppo + p{margin:-4px 0 12px;color:var(--gs-testo-2);font-size:15px}
+</style>
+</head>
+<body class="gs" style="--gs-colore:#5CC8FF">
+<header class="gs-barra">
+  <a class="gs-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></a>
+  <div class="gs-titolo"><i aria-hidden="true"></i><h1>Esercitati</h1></div>
+  <button class="gs-nome" type="button" aria-label="Cambia soprannome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Soprannome</span></button>
+  <img class="gs-logo" src="../assets/logo-arpa-lazio.jpg" alt="ARPA Lazio">
+</header>
+<main class="gs-pagina">
+
+  <section class="intro"><h2>Esercitati</h2><p>Allenati nei singoli giochi che trovi in modalità sfida o prova gli esclusivi giochi multiplayer.</p></section>
+
+  <h3 class="gruppo" id="singleplayer">Singleplayer</h3>
+  <p>I giochi della modalità sfida, uno alla volta. Scegli il gioco e poi la difficoltà.</p>
+  <ul class="gs-elenco" id="elenco-single"></ul>
+
+  <h3 class="gruppo" id="multiplayer">Multiplayer</h3>
+  <p>Giochi da fare in compagnia: sullo stesso schermo, online in due o tutti insieme durante gli eventi.</p>
+  <ul class="gs-elenco" id="elenco-multi"></ul>
+
+  <noscript><p class="gs-scheda">Per giocare serve JavaScript attivo nel browser.</p></noscript>
+</main>
+<script>
+GiochiSAT.elencoGiochi(document.getElementById("elenco-single"), "single");
+GiochiSAT.elencoGiochi(document.getElementById("elenco-multi"), "multi");
+</script>
+</body>
+</html>

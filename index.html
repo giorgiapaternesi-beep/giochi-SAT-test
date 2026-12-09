@@ -37,7 +37,6 @@
       animation:h-brilla 2.8s ease-in-out infinite}
     .h-stellina svg{display:block;width:100%;height:100%;overflow:visible}
     @keyframes h-brilla{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.84)}}
-    .h-esercitati{margin-left:34px;text-align:center}
     .h-scelte{display:grid;grid-template-columns:1fr 1fr;gap:14px 44px;margin-left:34px}
     .h-scelta{position:relative;display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 16px;border-radius:18px;
       background:var(--gs-vetro);border:1px solid var(--gs-bordo);color:var(--gs-testo);text-decoration:none;font:700 18px var(--gs-titoli-font);
@@ -83,7 +82,7 @@
       .h-main{padding-top:30px}
     }
     @media (max-width:420px){
-      .h-voce,.h-esercitati,.h-scelte{margin-left:28px}
+      .h-voce,.h-scelte{margin-left:28px}
       .h-scelte{gap:12px 36px}
       .h-scelta{font-size:16px}
     }
@@ -119,10 +118,13 @@
       </div>
     </a>
 
-    <section class="gs-scheda h-esercitati h-voce" aria-labelledby="titolo-esercitati">
-      <h2 id="titolo-esercitati">Esercitati</h2>
-      <p>Allenati nei singoli giochi che trovi in modalità sfida o prova gli esclusivi giochi multiplayer.</p>
-    </section>
+    <a class="h-voce" href="esercitazione/">
+      <span class="h-stellina" aria-hidden="true"><svg viewBox="-12 -12 24 24"><circle r="10" fill="currentColor" opacity=".18"/><path d="M0-12C.9-3.4 3.4-.9 12 0 3.4.9.9 3.4 0 12-.9 3.4-3.4.9-12 0-3.4-.9-.9-3.4 0-12Z" fill="currentColor"/></svg></span>
+      <div class="gs-scheda">
+        <h2>Esercitati</h2>
+        <p>Allenati nei singoli giochi che trovi in modalità sfida o prova gli esclusivi giochi multiplayer.</p>
+      </div>
+    </a>
 
     <nav class="h-scelte" aria-label="Esercitazione">
       <a class="h-scelta" href="esercitazione/singleplayer/">

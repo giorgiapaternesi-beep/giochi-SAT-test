@@ -50,7 +50,7 @@ giochiSAT/
 │                              satellite.js (pezzi e disegno) · costruttore.js (scelte)
 │                              selettore-colore.js (colore esatto, HSV)
 │                              attestato.js (immagine PNG) · ricompensa.css
-├── esercitazione/
+├── esercitazione/            Tutti i giochi, singleplayer e multiplayer (voce "Esercitati" della home)
 │   ├── singleplayer/          Elenco dei giochi singleplayer
 │   └── multiplayer/           Elenco dei giochi multiplayer
 │
