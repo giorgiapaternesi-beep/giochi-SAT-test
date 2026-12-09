@@ -1,0 +1,560 @@
+/* =====================================================================
+   IL SENSORE GIUSTO – aspetto del gioco
+   Le parti comuni (barra in alto, sfondo stellato, caratteri, colori
+   --gs-…) sono in assets/css/giochisat.css; qui c'è solo ciò che
+   riguarda questo gioco.
+
+   INDICE
+     1. Colori e regole di base
+     2. Pulsanti
+     3. Schermata iniziale
+     4. Scena con il globo
+     5. Satelliti
+     6. Problema sul globo (bersaglio)
+     7. Raggio e footprint
+     8. Avanzamento e scheda del problema
+     9. Spiegazione, pulsante e diario di bordo
+    10. Resoconto finale e coriandoli
+    11. Schermi stretti e movimento ridotto
+   ===================================================================== */
+
+
+/* =================================================================
+   1. COLORI E REGOLE DI BASE
+   ================================================================= */
+:root {
+  --blu: #2f6bff;           /* pulsanti */
+  --blu-scuro: #b1c0f2;
+  --verde: #22c55e;         /* problemi monitorati */
+  --verde-scuro: #b0f2c9;   /* messaggio "giusto" */
+  --testo: #e8e5f5;
+  --grigio: #bab5d9;        /* testi secondari */
+  --card: #1c204f;          /* fondo dei riquadri */
+  --bordo: #3d5f8f;
+}
+
+* { box-sizing: border-box; }
+html,
+body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--gs-testo-font);
+  color: var(--testo);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* colonna centrale della pagina */
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 22px 18px 90px;
+}
+
+/* riquadro generico */
+.card {
+  background: var(--card);
+  border: 2px solid var(--bordo);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(31, 43, 69, 0.1);
+}
+
+/* schermata o elemento nascosto */
+.hidden { display: none !important; }
+
+
+/* =================================================================
+   2. PULSANTI
+   ================================================================= */
+.btn {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  border-radius: 16px;
+  padding: 15px 26px;
+  color: #ffffff;
+  background: var(--blu);
+  box-shadow: 0 8px 0 #1f4fd6, 0 12px 22px rgba(47, 107, 255, 0.28);
+  transition: transform .08s, box-shadow .08s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active {                                  /* effetto "premuto" */
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #1f4fd6, 0 6px 12px rgba(47, 107, 255, 0.28);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--blu-scuro);
+  outline-offset: 3px;
+}
+.btn[disabled] {
+  opacity: .5;
+  cursor: default;
+  transform: none;
+}
+
+
+/* =================================================================
+   3. SCHERMATA INIZIALE
+   ================================================================= */
+.hero {
+  text-align: center;
+  padding: 32px 26px;
+}
+.hero h2 {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: clamp(24px, 5.4vw, 32px);
+  margin: 10px 0 8px;
+  line-height: 1.12;
+}
+.hero p {
+  color: var(--grigio);
+  font-size: 16px;
+  font-weight: 600;
+  max-width: 44ch;
+  margin: 0 auto 18px;
+  line-height: 1.5;
+}
+
+/* legenda dei quattro sensori, su due colonne */
+.hero .legenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-width: 440px;
+  margin: 0 auto 22px;
+  text-align: left;
+}
+.hero .legenda .s {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #1e2255;
+  border: 1.5px solid var(--bordo);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.hero .legenda .s b {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+}
+.hero .legenda .s .d {                         /* quadratino del colore del sensore */
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+
+.hero .miniglobe {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 4px;
+}
+
+.mode-actions {
+  display: grid;
+  gap: 12px;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+
+/* =================================================================
+   4. SCENA CON IL GLOBO
+   ================================================================= */
+.scene-card {
+  background: linear-gradient(180deg, #0f1a44, #1b2668);
+  border: 2px solid #3d4c8f;
+  border-radius: 22px;
+  padding: 8px 8px 2px;
+  box-shadow: 0 18px 40px rgba(15, 26, 68, 0.35);
+  overflow: hidden;
+  position: relative;
+}
+.scene-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;                          /* trascinando il dito la pagina non scorre */
+}
+
+/* riga sotto il globo con il pallino verde lampeggiante */
+.scanhint {
+  font-family: var(--gs-testo-font);
+  font-weight: 700;
+  color: #bcd0ff;
+  font-size: 12.5px;
+  text-align: center;
+  padding: 6px 4px 8px;
+}
+.scanhint .live {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34e0a1;
+  box-shadow: 0 0 8px #34e0a1;
+  margin-right: 7px;
+  vertical-align: middle;
+  animation: blink 1.6s infinite;
+}
+@keyframes blink { 50% { opacity: .35; } }
+
+
+/* =================================================================
+   5. SATELLITI
+   --c = colore del sensore (lo mette gioco.js)
+   ================================================================= */
+.sat { cursor: pointer; }
+.sat.dim { opacity: .32; pointer-events: none; }          /* gli altri, dopo la scelta giusta */
+.sat.active .body { filter: drop-shadow(0 0 7px var(--c)); }
+.sat.active .lab rect { fill: var(--c); }
+
+/* scelta sbagliata: il satellite trema */
+.sat.shake .body { animation: sh .4s; }
+@keyframes sh {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+}
+
+/* cerchio che si allarga attorno al satellite scelto */
+.sat .ring {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sat.active .ring {
+  opacity: .9;
+  animation: satring 1s ease-out infinite;
+}
+@keyframes satring {
+  0% { opacity: .9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+
+/* =================================================================
+   6. PROBLEMA SUL GLOBO (bersaglio)
+   ================================================================= */
+
+/* cerchio che pulsa finché il problema non è trovato */
+.hs .pr {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hsp 1.8s ease-out infinite;
+}
+@keyframes hsp {
+  0% { opacity: .9; transform: scale(.85); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+.hs.found .pr { animation: none; opacity: 0; }
+
+/* segno di spunta verde quando è trovato */
+.hs .tick { opacity: 0; transition: opacity .3s; }
+.hs.found .tick { opacity: 1; }
+
+
+/* =================================================================
+   7. RAGGIO E FOOTPRINT
+   Il footprint è l'ellisse che si trascina sul problema; il raggio
+   la collega al satellite scelto.
+   ================================================================= */
+#beam { opacity: 0; transition: opacity .2s; }
+#beam.on { opacity: 1; }
+#beam polygon { fill: var(--c); fill-opacity: .22; }
+#beam line {
+  stroke: var(--c);
+  stroke-width: 2;
+  opacity: .7;
+  stroke-dasharray: 5 6;
+}
+
+#foot { opacity: 0; pointer-events: none; }
+#foot.on { opacity: 1; pointer-events: all; cursor: grab; }
+#foot .ell {
+  fill: var(--c);
+  fill-opacity: .16;
+  stroke: var(--c);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+}
+#foot .cross { stroke: var(--c); stroke-width: 1.8; opacity: .9; }
+
+/* vicino al problema (aiuto attivo): il bordo diventa continuo */
+#foot.near .ell { stroke-dasharray: none; }
+
+/* agganciato: diventa verde con un piccolo rimbalzo */
+#foot.lock .ell {
+  stroke: #22c55e;
+  fill: #22c55e;
+  fill-opacity: .2;
+  stroke-dasharray: none;
+  animation: fp .6s;
+}
+#foot.lock .cross { stroke: #22c55e; }
+@keyframes fp {
+  0% { transform: scale(.7); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+#foot .ell,
+#foot.lock .ell { transform-box: fill-box; transform-origin: center; }
+
+
+/* =================================================================
+   8. AVANZAMENTO E SCHEDA DEL PROBLEMA
+   ================================================================= */
+
+/* un pallino per problema: verde quando è monitorato */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 14px 0 6px;
+}
+.dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2e446d;
+  transition: .3s;
+}
+.dots i.on {
+  background: var(--verde);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+}
+
+.statusline {
+  text-align: center;
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  color: var(--grigio);
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.statusline b { color: var(--verde-scuro); }
+
+.detect-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tag {                                         /* nome del problema, sul suo colore */
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.dquestion {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: clamp(18px, 4vw, 22px);
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+
+/* messaggio: verde (giusto), rosa (sbagliato), azzurro (istruzione) */
+.feedback {
+  margin-top: 6px;
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 22px;
+}
+.feedback.ok { color: var(--verde-scuro); }
+.feedback.no { color: #ef8199; }
+.feedback.info { color: var(--blu-scuro); }
+
+
+/* =================================================================
+   9. SPIEGAZIONE, PULSANTE E DIARIO DI BORDO
+   ================================================================= */
+.reveal {
+  margin-top: 12px;
+  border-top: 1px dashed var(--bordo);
+  padding-top: 10px;
+}
+.dtitle {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+/* le righe della spiegazione compaiono una alla volta */
+.lines .line {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: .45s;
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.5;
+  padding: 8px 0 8px 20px;
+  position: relative;
+}
+.lines .line.show { opacity: 1; transform: none; }
+.lines .line::before {                         /* pallino del colore del problema (--spot) */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--spot);
+}
+
+.foot-btn {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 4px;
+}
+.foot-btn .btn { min-width: 230px; text-align: center; }
+
+.diario { margin-top: 18px; }
+.diario-title {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  color: var(--grigio);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 34px;
+}
+.chip {                                        /* un problema monitorato · il suo sensore */
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #1f2459;
+  border: 1.5px solid var(--bordo);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  animation: chipin .3s;
+}
+.chip .d { width: 9px; height: 9px; border-radius: 50%; }
+@keyframes chipin {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+
+
+/* =================================================================
+   10. RESOCONTO FINALE E CORIANDOLI
+   ================================================================= */
+.result {
+  text-align: center;
+  padding: 32px 26px;
+}
+.result .miniglobe {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 8px;
+}
+.result h2 {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 27px;
+  margin: 6px 0 8px;
+}
+.result .punteggio {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--blu);
+  margin-bottom: 14px;
+}
+.result p {
+  color: var(--grigio);
+  font-weight: 700;
+  font-size: 16px;
+  max-width: 40ch;
+  margin: 0 auto 18px;
+  line-height: 1.5;
+}
+
+/* elenco: problema e sensore giusto */
+.recap {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  margin: 0 auto 22px;
+  max-width: 400px;
+}
+.recap .r {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #1e2255;
+  border: 1.5px solid var(--bordo);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.recap .r .d { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; }
+.recap .r b { font-family: var(--gs-titoli-font); font-weight: 600; }
+.recap .r span {
+  color: var(--grigio);
+  font-weight: 700;
+  font-size: 13px;
+  margin-left: auto;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+.confetti i {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: .95;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+
+
+/* =================================================================
+   11. SCHERMI STRETTI E MOVIMENTO RIDOTTO
+   ================================================================= */
+@media (max-width: 520px) {
+  .card { padding: 18px; }
+  .hero,
+  .result { padding: 26px 18px; }
+  .hero .legenda { grid-template-columns: 1fr; }
+  .foot-btn .btn { min-width: 0; width: 100%; }
+}
+
+/* chi ha chiesto meno movimento nelle impostazioni del dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
