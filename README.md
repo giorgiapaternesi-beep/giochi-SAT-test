@@ -55,8 +55,11 @@ giochiSAT/
 │   └── multiplayer/           Elenco dei giochi multiplayer
 │
 ├── memory/  missione-satellite/  quiz-terra/  sensore-adatto/
-├── puzzle-satelliti/  sat-doku/  parole-in-orbita/      ← singleplayer
-├── prato-stellato/            (campo.js regole · gioco.js interfaccia · stile.css)
+├── puzzle-satelliti/  sat-doku/  parole-in-orbita/  prato-stellato/   ← singleplayer
+│   ognuno con: index.html (le schermate) · stile.css (l'aspetto) ·
+│   gioco.js (il funzionamento, in sezioni numerate con l'indice in cima).
+│   prato-stellato/ ha anche campo.js (le regole); missione-satellite/ ha
+│   immagini/ (i "dati dal satellite" delle anomalie)
 │   (quiz-terra/ è il Quizzone da soli: la cartella ha tenuto il vecchio
 │    nome per non rompere link, QR e statistiche)
 ├── quizzone/  duello-orbitale/  sensore-sfida/          ← multiplayer
@@ -259,7 +262,11 @@ Ogni pagina carica, nell'`<head>` e in quest'ordine:
 <script src="../assets/js/giochisat.js"></script>
 ```
 
-e ha `<body class="gs" data-gioco="id-del-gioco" style="--gs-colore:#...">`
+I giochi singleplayer caricano poi il proprio `stile.css` subito dopo
+`giochisat.css` e, in fondo alla pagina, il proprio `gioco.js`. La pagina
+`index.html` contiene solo le schermate.
+
+Ogni pagina ha `<body class="gs" data-gioco="id-del-gioco" style="--gs-colore:#...">`
 seguito dalla barra comune `<header class="gs-barra">` (copiarla da un gioco).
 Le classi comuni iniziano con `gs-` per non scontrarsi con quelle dei giochi.
 

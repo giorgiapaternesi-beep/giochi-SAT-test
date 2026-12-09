@@ -10,13 +10,16 @@
 <script src="../assets/game-stats.js" defer></script>
 <link rel="stylesheet" href="stile.css">
 <!--
-  Prato stellato: tra le stelle si nascondono dei satelliti, che luccicano
-  ma non sono stelle. File del gioco:
-    campo.js   regole (nessun legame con la pagina)
-    gioco.js   disegno del campo, tocchi, clic, tastiera, tempo ed esito
-    stile.css  aspetto del gioco
+  PRATO STELLATO da giocare da soli: tra le stelle si nascondono dei
+  satelliti, che luccicano ma non sono stelle.
+  Questa pagina contiene solo la struttura (barra, campo, esito, icone).
+    stile.css  → aspetto del gioco
+    campo.js   → regole (nessun legame con la pagina)
+    gioco.js   → disegno del campo, tocchi, clic, tastiera, tempo ed esito
   Dimensioni del campo e numero di satelliti per ogni difficoltà:
   assets/config.js → livelli → "prato-stellato".
+  Le parti comuni a tutti i giochi (barra in alto, sfondo stellato,
+  difficoltà, sfida) sono in assets/.
 -->
 </head>
 <body class="gs" data-gioco="prato-stellato" style="--gs-colore:#9BE15D">
@@ -28,6 +31,7 @@
 </header>
 
 <main class="ps">
+  <!-- 1. CAMPO DI GIOCO: barra (satelliti da trovare, tempo, pulsanti), campo e spiegazione -->
   <section class="ps-scheda" aria-label="Campo di gioco">
     <div class="ps-stato">
       <span class="ps-dato" title="Satelliti ancora da trovare">
@@ -49,7 +53,7 @@
     </div>
 
     <figure class="ps-figura">
-      <div class="ps-campo" id="campo" role="group"></div>
+      <div class="ps-campo" id="campo" role="group"></div>   <!-- le caselle le crea gioco.js -->
       <figcaption class="ps-didascalia"><svg class="ps-stellina" aria-hidden="true"><use href="#ps-icona-stella"/></svg>Non tutto quello che luccica è una stella<svg class="ps-stellina" aria-hidden="true"><use href="#ps-icona-stella"/></svg></figcaption>
     </figure>
 
@@ -58,6 +62,7 @@
       usa il clic destro o il pulsante <b>Segnala</b>. Se non sai più dove andare, chiedi <b>Aiuto</b>.</p>
   </section>
 
+  <!-- 2. ESITO: compare a fine partita -->
   <section class="ps-scheda ps-esito" id="esito" aria-live="polite" hidden>
     <h2 id="esito-titolo"></h2>
     <p id="esito-testo"></p>
@@ -67,6 +72,7 @@
     <button class="gs-btn" id="ancora" type="button" data-gs-esercitazione>Nuova partita</button>
   </section>
 </main>
+<!-- avviso dell'aiuto (in basso, sparisce da solo) -->
 <p class="ps-avviso" id="avviso" role="status" hidden></p>
 
 <!-- icone usate dal gioco (richiamate con <use>) -->

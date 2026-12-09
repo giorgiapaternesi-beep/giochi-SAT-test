@@ -1,5 +1,5 @@
 /* =====================================================================
-   Prato stellato – regole del gioco
+   PRATO STELLATO – regole del gioco
    Solo logica, nessun legame con la pagina: si può provare anche da sola.
 
    Il cielo è una griglia di colonne × righe caselle coperte. Alcune
@@ -22,13 +22,32 @@
        → elenco delle caselle cambiate (da ridisegnare)
      campo.suggerisci() → { i, certa } oppure null
      campo.esito        → null (in corso), "vinto" o "perso"
+
+   INDICE
+     1. Stati delle caselle
+     2. Il campo: misure e conteggi
+     3. Caselle vicine
+     4. Mettere i satelliti (dopo la prima mossa)
+     5. Mosse: scopri, segna, accorda
+     6. Vittoria
+     7. Aiuto: suggerisci e deduciSicure
+     8. Mescolare ed esportare
    ===================================================================== */
 (function (globale) {
   "use strict";
 
+  /* =================================================================
+     1. STATI DELLE CASELLE
+     ================================================================= */
   const COPERTA = "coperta", SCOPERTA = "scoperta", SEGNATA = "segnata";
 
   class Campo {
+    /* ===============================================================
+       2. IL CAMPO: MISURE E CONTEGGI
+       Ogni casella: { satellite: sì/no, vicini: satelliti intorno,
+       stato: coperta / scoperta / segnata (con la stella) }
+       =============================================================== */
+
     /* casuale: funzione che restituisce un numero tra 0 e 1 (per le prove si può fissare) */
     constructor(colonne, righe, satelliti, casuale = Math.random) {
       this.colonne = colonne;
@@ -50,6 +69,10 @@
     riga(i) { return Math.floor(i / this.colonne); }
     colonna(i) { return i % this.colonne; }
 
+    /* ===============================================================
+       3. CASELLE VICINE
+       =============================================================== */
+
     /* le (fino a) 8 caselle intorno alla casella i */
     vicine(i) {
       const r = this.riga(i), c = this.colonna(i), elenco = [];
@@ -61,6 +84,10 @@
       }
       return elenco;
     }
+
+    /* ===============================================================
+       4. METTERE I SATELLITI (dopo la prima mossa)
+       =============================================================== */
 
     /* mette i satelliti lontano dalla prima casella scoperta */
     piazza(primo) {
@@ -75,6 +102,11 @@
       });
       this.piazzati = true;
     }
+
+    /* ===============================================================
+       5. MOSSE: SCOPRI, SEGNA, ACCORDA
+       Ognuna restituisce l'elenco delle caselle cambiate.
+       =============================================================== */
 
     /* scopre una casella coperta; se intorno non ci sono satelliti allarga la scoperta */
     scopri(i) {
@@ -122,21 +154,27 @@
       return cambiate;
     }
 
+    /* ===============================================================
+       6. VITTORIA
+       =============================================================== */
+
     /* a partita vinta su ogni satellite c'è una stella */
     vinci() {
       this.esito = "vinto";
       const segnate = [];
-      this.celle.forEach((c, i) => { if (c.satellite && c.stato !== SEGNATA) { c.stato = SEGNATA; segnate.push(i); } });
+      this.celle.forEach((cella, i) => { if (cella.satellite && cella.stato !== SEGNATA) { cella.stato = SEGNATA; segnate.push(i); } });
       return segnate;
     }
 
-    /* ---------- Aiuto -------------------------------------------------
+    /* ===============================================================
+       7. AIUTO
        Ragiona come un giocatore, usando solo i numeri scoperti (non le
        stelle messe dal giocatore, che potrebbero essere sbagliate):
        { i, certa: true }  casella che si può dedurre sicura dai numeri;
        { i, certa: false } nessuna deduzione possibile: casella sicura
                            vicino alla zona scoperta, da scoprire per lui;
-       null                partita non iniziata o finita.               */
+       null                partita non iniziata o finita.
+       =============================================================== */
     suggerisci() {
       if (!this.piazzati || this.finito) return null;
       const sicure = this.deduciSicure();
@@ -200,7 +238,12 @@
     }
   }
 
-  function mescola(a, casuale) {                               // Fisher–Yates
+  /* =================================================================
+     8. MESCOLARE ED ESPORTARE
+     ================================================================= */
+
+  /* mescola l'elenco sul posto (mescolamento di Fisher-Yates) */
+  function mescola(a, casuale) {
     for (let k = a.length - 1; k > 0; k--) {
       const j = Math.floor(casuale() * (k + 1));
       [a[k], a[j]] = [a[j], a[k]];

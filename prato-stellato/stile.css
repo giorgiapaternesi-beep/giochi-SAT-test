@@ -1,124 +1,357 @@
 /* =====================================================================
-   Prato stellato – aspetto del gioco
-   Colori, font e misure comuni vengono da assets/css/giochisat.css (--gs-*).
-   La dimensione delle caselle (--cella) la calcola gioco.js.
+   PRATO STELLATO – aspetto del gioco
+   Colori, caratteri e misure comuni vengono da assets/css/giochisat.css
+   (--gs-…). La grandezza delle caselle (--cella) la calcola gioco.js.
+
+   INDICE
+     1. Colori del gioco e riquadro
+     2. Barra del gioco (satelliti da trovare, tempo, pulsanti)
+     3. Il campo e le caselle
+     4. Numeri, stelle e satelliti
+     5. Aiuto: casella indicata
+     6. Vittoria: le stelle volano via e spuntano i satelliti
+     7. Stellina decorativa sulle caselle coperte
+     8. Didascalia, spiegazione e avviso
+     9. Esito della partita
+    10. Telefono e movimento ridotto
    ===================================================================== */
-.ps{
-  --ps-coperta-1:#3B46A3; --ps-coperta-2:#2C3486;          /* caselle coperte */
-  --ps-coperta-su-1:#4753B9; --ps-coperta-su-2:#353E9A;    /* coperte sotto il puntatore */
-  --ps-scoperta:rgb(9 11 42 / .62);                        /* cielo scoperto */
-  --ps-trovato:color-mix(in oklab,var(--gs-colore) 24%,#0B0D30); /* satellite trovato a fine partita */
-  width:min(100%,820px);margin:0 auto;padding:16px var(--gs-margine) 48px;
+
+
+/* =================================================================
+   1. COLORI DEL GIOCO E RIQUADRO
+   ================================================================= */
+.ps {
+  --ps-coperta-1: #3B46A3;                     /* casella coperta (sfumatura dall'alto in basso) */
+  --ps-coperta-2: #2C3486;
+  --ps-coperta-su-1: #4753B9;                  /* casella coperta sotto il puntatore */
+  --ps-coperta-su-2: #353E9A;
+  --ps-scoperta: rgb(9 11 42 / .62);           /* cielo scoperto */
+  --ps-trovato: color-mix(in oklab, var(--gs-colore) 24%, #0B0D30);   /* satellite trovato a fine partita */
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: 16px var(--gs-margine) 48px;
 }
-.ps [hidden]{display:none!important}
-.ps-scheda{background:var(--gs-vetro);border:1px solid var(--gs-bordo);border-radius:var(--gs-r-scheda);padding:14px;box-shadow:var(--gs-ombra)}
+.ps [hidden] { display: none !important; }
 
-/* --- barra del gioco: satelliti da trovare, tempo, comandi --- */
-.ps-stato{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
-.ps-dato{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--gs-superficie);
-  font:700 17px/1 var(--gs-titoli-font);font-variant-numeric:tabular-nums}
-.ps-dato svg{width:20px;height:20px;flex:none}
-.ps-spazio{flex:1}
-.ps-pulsante{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;cursor:pointer;
-  border:2px solid var(--gs-bordo);background:transparent;color:var(--gs-testo);font:600 14px var(--gs-testo-font)}
-.ps-pulsante svg{width:18px;height:18px;flex:none}
-.ps-pulsante:hover{border-color:var(--gs-colore)}
-.ps-pulsante:disabled{opacity:.45;cursor:not-allowed;border-color:var(--gs-bordo)}
-.ps-pulsante-stella svg{color:var(--gs-stella-2)}
-.ps-pulsante[aria-pressed="true"]{background:var(--gs-giallo);border-color:var(--gs-giallo);color:var(--gs-scuro)}
-.ps-pulsante[aria-pressed="true"] svg{color:var(--gs-scuro)}
+.ps-scheda {
+  background: var(--gs-vetro);
+  border: 1px solid var(--gs-bordo);
+  border-radius: var(--gs-r-scheda);
+  padding: 14px;
+  box-shadow: var(--gs-ombra);
+}
 
-/* --- campo --- */
-.ps-figura{margin:0}
-.ps-campo{display:grid;grid-template-columns:repeat(var(--colonne,8),var(--cella,36px));gap:3px;justify-content:center;
-  touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.ps-cella{position:relative;display:grid;place-items:center;width:var(--cella,36px);height:var(--cella,36px);padding:0;border:0;
-  border-radius:calc(var(--cella,36px) * .22);cursor:pointer;color:var(--gs-testo);
-  font:700 calc(var(--cella,36px) * .5)/1 var(--gs-titoli-font);
-  background:linear-gradient(180deg,var(--ps-coperta-1),var(--ps-coperta-2));
-  box-shadow:inset 0 -3px 0 rgb(6 4 30 / .35),inset 0 1px 0 rgb(255 255 255 / .12);
-  transition:background .12s,transform .08s}
-.ps-cella:hover{background:linear-gradient(180deg,var(--ps-coperta-su-1),var(--ps-coperta-su-2))}
-.ps-cella:active{transform:scale(.94)}
-.ps-cella svg{grid-area:1/1;width:70%;height:70%}           /* le icone si sovrappongono al centro */
-.ps-modo-segna .ps-cella:not(.ps-scoperta){cursor:crosshair}
 
-.ps-scoperta,.ps-scoperta:hover{background:var(--ps-scoperta);box-shadow:inset 0 0 0 1px rgb(168 178 255 / .1);cursor:default}
-.ps-cella[data-n="1"]{color:#5CC8FF}
-.ps-cella[data-n="2"]{color:#2ED3A0}
-.ps-cella[data-n="3"]{color:#FF5C8A}
-.ps-cella[data-n="4"]{color:#B69CFF}
-.ps-cella[data-n="5"]{color:#FF8A3D}
-.ps-cella[data-n="6"]{color:#29C7D9}
-.ps-cella[data-n="7"]{color:#FFC93C}
-.ps-cella[data-n="8"]{color:#F5F3FF}
+/* =================================================================
+   2. BARRA DEL GIOCO
+   ================================================================= */
+.ps-stato {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+}
 
-.ps-segnata{color:var(--gs-stella-2)}
-.ps-colpita,.ps-colpita:hover{background:var(--gs-rosa)}
-.ps-sbagliata svg{opacity:.4}
-.ps-sbagliata::after{content:"";position:absolute;inset:16%;
-  background:linear-gradient(45deg,transparent 45%,var(--gs-rosa) 45% 55%,transparent 55%)}
-.ps-finito .ps-cella{cursor:default}
-.ps-finito .ps-cella:active{transform:none}
+/* satelliti da trovare e tempo */
+.ps-dato {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--gs-superficie);
+  font: 700 17px/1 var(--gs-titoli-font);
+  font-variant-numeric: tabular-nums;          /* le cifre non "ballano" mentre il tempo scorre */
+}
+.ps-dato svg { width: 20px; height: 20px; flex: none; }
 
-/* aiuto: casella indicata */
-.ps-suggerita{z-index:1;outline:3px solid var(--gs-colore);outline-offset:1px;animation:ps-pulsa .8s ease-in-out 3}
-@keyframes ps-pulsa{50%{transform:scale(1.14)}}
+.ps-spazio { flex: 1; }                        /* spinge i pulsanti a destra */
 
-/* vittoria: la stella vola via e al suo posto spunta un satellite
-   (--onda = ritardo calcolato da gioco.js, per un effetto a onda) */
-.ps-svelata{color:var(--gs-stella-2);animation:ps-trovato .4s ease-out calc(var(--onda,0ms) + .35s) both}
-.ps-se-ne-va{animation:ps-vola-via .55s ease-in var(--onda,0ms) both}
-.ps-arriva{animation:ps-spunta .5s cubic-bezier(.3,1.6,.5,1) calc(var(--onda,0ms) + .3s) both}
-@keyframes ps-vola-via{to{opacity:0;transform:translateY(-80%) scale(.3) rotate(120deg)}}
-@keyframes ps-spunta{from{opacity:0;transform:scale(.2) rotate(-50deg)}to{opacity:1;transform:none}}
-@keyframes ps-trovato{to{background:var(--ps-trovato);box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--gs-colore) 70%,transparent)}}
+/* pulsanti Segnala, Aiuto, Nuova */
+.ps-pulsante {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 2px solid var(--gs-bordo);
+  background: transparent;
+  color: var(--gs-testo);
+  font: 600 14px var(--gs-testo-font);
+}
+.ps-pulsante svg { width: 18px; height: 18px; flex: none; }
+.ps-pulsante:hover { border-color: var(--gs-colore); }
+.ps-pulsante:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  border-color: var(--gs-bordo);
+}
+.ps-pulsante-stella svg { color: var(--gs-stella-2); }
 
-/* stellina decorativa su alcune caselle coperte: è la stella del cielo di sfondo
-   e brilla allo stesso modo (animazione gs-brilla di giochisat.css) */
-.ps-cella svg.ps-brillio{position:absolute;top:8%;right:8%;width:34%;height:34%;color:var(--c,var(--gs-stella-1));
-  animation:gs-brilla var(--t,3.2s) ease-in-out var(--ritardo,0s) infinite}
+/* "Segnala" attivo: pulsante giallo */
+.ps-pulsante[aria-pressed="true"] {
+  background: var(--gs-giallo);
+  border-color: var(--gs-giallo);
+  color: var(--gs-scuro);
+}
+.ps-pulsante[aria-pressed="true"] svg { color: var(--gs-scuro); }
 
-/* --- didascalia e aiuto --- */
-.ps-didascalia{margin:12px 0 0;text-align:center;font-style:italic;font-weight:500;color:var(--gs-testo-2)}
-.ps-stellina{width:1.1em;height:1.1em;margin:0 .45em;vertical-align:-.18em;color:var(--gs-stella-2)}
-.ps-aiuto{margin:8px auto 0;max-width:60ch;text-align:center;font-size:13.5px;color:var(--gs-testo-2)}
-.ps-aiuto b{color:var(--gs-testo)}
 
-/* --- avviso dell'aiuto (in basso, sopra al campo) --- */
-.ps-avviso{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);
-  width:max-content;max-width:min(92vw,520px);margin:0;padding:12px 18px;border-radius:16px;
-  background:var(--gs-superficie-2);border:1px solid var(--gs-bordo);box-shadow:0 12px 30px rgb(0 0 0 / .45);
-  color:var(--gs-testo);font-weight:600;text-align:center;animation:ps-avviso .25s ease-out}
-@keyframes ps-avviso{from{opacity:0;transform:translate(-50%,10px)}}
+/* =================================================================
+   3. IL CAMPO E LE CASELLE
+   --colonne e --cella li mette gioco.js
+   ================================================================= */
+.ps-figura { margin: 0; }
 
-/* --- esito --- */
-.ps-esito{margin-top:16px;text-align:center}
-.ps-esito h2{margin:0 0 6px;font-size:clamp(22px,5vw,30px)}
-.ps-esito p{margin:0}
-.ps-vinto h2{color:var(--gs-colore)}
-.ps-perso h2{color:var(--gs-rosa)}
-.ps-curiosita{margin:14px auto 18px!important;max-width:56ch;padding:12px 14px;border-radius:14px;background:var(--gs-superficie);
-  color:var(--gs-testo-2);text-align:left;font-size:15px}
-.ps-curiosita b{color:var(--gs-testo)}
+.ps-campo {
+  display: grid;
+  grid-template-columns: repeat(var(--colonne, 8), var(--cella, 36px));
+  gap: 3px;
+  justify-content: center;
+  /* niente zoom col doppio tocco, niente selezione né menu del telefono */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* una casella (coperta) */
+.ps-cella {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--cella, 36px);
+  height: var(--cella, 36px);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--cella, 36px) * .22);
+  cursor: pointer;
+  color: var(--gs-testo);
+  font: 700 calc(var(--cella, 36px) * .5)/1 var(--gs-titoli-font);
+  background: linear-gradient(180deg, var(--ps-coperta-1), var(--ps-coperta-2));
+  box-shadow: inset 0 -3px 0 rgb(6 4 30 / .35), inset 0 1px 0 rgb(255 255 255 / .12);
+  transition: background .12s, transform .08s;
+}
+.ps-cella:hover { background: linear-gradient(180deg, var(--ps-coperta-su-1), var(--ps-coperta-su-2)); }
+.ps-cella:active { transform: scale(.94); }
+.ps-cella svg { grid-area: 1/1; width: 70%; height: 70%; }   /* le icone si sovrappongono al centro */
+.ps-modo-segna .ps-cella:not(.ps-scoperta) { cursor: crosshair; }
+
+
+/* =================================================================
+   4. NUMERI, STELLE E SATELLITI
+   ================================================================= */
+
+/* casella scoperta: cielo scuro */
+.ps-scoperta,
+.ps-scoperta:hover {
+  background: var(--ps-scoperta);
+  box-shadow: inset 0 0 0 1px rgb(168 178 255 / .1);
+  cursor: default;
+}
+
+/* un colore per ogni numero (quanti satelliti intorno) */
+.ps-cella[data-n="1"] { color: #5CC8FF; }
+.ps-cella[data-n="2"] { color: #2ED3A0; }
+.ps-cella[data-n="3"] { color: #FF5C8A; }
+.ps-cella[data-n="4"] { color: #B69CFF; }
+.ps-cella[data-n="5"] { color: #FF8A3D; }
+.ps-cella[data-n="6"] { color: #29C7D9; }
+.ps-cella[data-n="7"] { color: #FFC93C; }
+.ps-cella[data-n="8"] { color: #F5F3FF; }
+
+.ps-segnata { color: var(--gs-stella-2); }     /* con la stella */
+
+/* il satellite scoperto per sbaglio (partita persa) */
+.ps-colpita,
+.ps-colpita:hover { background: var(--gs-rosa); }
+
+/* stella messa dove non c'era un satellite: sbarrata */
+.ps-sbagliata svg { opacity: .4; }
+.ps-sbagliata::after {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  background: linear-gradient(45deg, transparent 45%, var(--gs-rosa) 45% 55%, transparent 55%);
+}
+
+/* partita finita: le caselle non rispondono più */
+.ps-finito .ps-cella { cursor: default; }
+.ps-finito .ps-cella:active { transform: none; }
+
+
+/* =================================================================
+   5. AIUTO: CASELLA INDICATA (pulsa tre volte)
+   ================================================================= */
+.ps-suggerita {
+  z-index: 1;
+  outline: 3px solid var(--gs-colore);
+  outline-offset: 1px;
+  animation: ps-pulsa .8s ease-in-out 3;
+}
+@keyframes ps-pulsa { 50% { transform: scale(1.14); } }
+
+
+/* =================================================================
+   6. VITTORIA: LE STELLE VOLANO VIA E SPUNTANO I SATELLITI
+   --onda = ritardo calcolato da gioco.js, per un effetto a onda
+   ================================================================= */
+.ps-svelata {
+  color: var(--gs-stella-2);
+  animation: ps-trovato .4s ease-out calc(var(--onda, 0ms) + .35s) both;
+}
+.ps-se-ne-va { animation: ps-vola-via .55s ease-in var(--onda, 0ms) both; }
+.ps-arriva { animation: ps-spunta .5s cubic-bezier(.3, 1.6, .5, 1) calc(var(--onda, 0ms) + .3s) both; }
+
+@keyframes ps-vola-via {
+  to { opacity: 0; transform: translateY(-80%) scale(.3) rotate(120deg); }
+}
+@keyframes ps-spunta {
+  from { opacity: 0; transform: scale(.2) rotate(-50deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ps-trovato {
+  to {
+    background: var(--ps-trovato);
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--gs-colore) 70%, transparent);
+  }
+}
+
+
+/* =================================================================
+   7. STELLINA DECORATIVA SULLE CASELLE COPERTE
+   È la stella del cielo di sfondo e brilla allo stesso modo
+   (animazione gs-brilla di giochisat.css). --c, --t e --ritardo
+   (colore, durata e partenza) li sceglie a caso gioco.js.
+   ================================================================= */
+.ps-cella svg.ps-brillio {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: 34%;
+  height: 34%;
+  color: var(--c, var(--gs-stella-1));
+  animation: gs-brilla var(--t, 3.2s) ease-in-out var(--ritardo, 0s) infinite;
+}
+
+
+/* =================================================================
+   8. DIDASCALIA, SPIEGAZIONE E AVVISO
+   ================================================================= */
+
+/* "Non tutto quello che luccica è una stella" */
+.ps-didascalia {
+  margin: 12px 0 0;
+  text-align: center;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gs-testo-2);
+}
+.ps-stellina {
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0 .45em;
+  vertical-align: -.18em;
+  color: var(--gs-stella-2);
+}
+
+/* spiegazione sotto il campo */
+.ps-aiuto {
+  margin: 8px auto 0;
+  max-width: 60ch;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--gs-testo-2);
+}
+.ps-aiuto b { color: var(--gs-testo); }
+
+/* avviso dell'aiuto: in basso al centro, sopra al campo */
+.ps-avviso {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 60;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(92vw, 520px);
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--gs-superficie-2);
+  border: 1px solid var(--gs-bordo);
+  box-shadow: 0 12px 30px rgb(0 0 0 / .45);
+  color: var(--gs-testo);
+  font-weight: 600;
+  text-align: center;
+  animation: ps-avviso .25s ease-out;
+}
+@keyframes ps-avviso { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+
+/* =================================================================
+   9. ESITO DELLA PARTITA
+   ================================================================= */
+.ps-esito {
+  margin-top: 16px;
+  text-align: center;
+}
+.ps-esito h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 5vw, 30px);
+}
+.ps-esito p { margin: 0; }
+.ps-vinto h2 { color: var(--gs-colore); }
+.ps-perso h2 { color: var(--gs-rosa); }
+
+/* "Lo sapevi?" */
+.ps-curiosita {
+  margin: 14px auto 18px !important;
+  max-width: 56ch;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--gs-superficie);
+  color: var(--gs-testo-2);
+  text-align: left;
+  font-size: 15px;
+}
+.ps-curiosita b { color: var(--gs-testo); }
+
+
+/* =================================================================
+   10. TELEFONO E MOVIMENTO RIDOTTO
+   ================================================================= */
 
 /* telefono: barra del gioco su una riga sola, così il campo ha più spazio */
-@media (max-width:520px){
-  .ps{padding:10px 8px 40px}
-  .ps-scheda{padding:10px}
-  .ps-stato{flex-wrap:nowrap;gap:6px;margin-bottom:10px}
-  .ps-dato{font-size:15px;padding:5px 9px;gap:4px}
-  .ps-dato svg{width:17px;height:17px}
-  .ps-pulsante{padding:6px 9px;min-height:38px}
-  .ps-solo-grande{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .ps-campo{gap:2px}
-  .ps-didascalia{font-size:14px}
-  .ps-stellina{margin:0 .3em}
+@media (max-width: 520px) {
+  .ps { padding: 10px 8px 40px; }
+  .ps-scheda { padding: 10px; }
+  .ps-stato { flex-wrap: nowrap; gap: 6px; margin-bottom: 10px; }
+  .ps-dato { font-size: 15px; padding: 5px 9px; gap: 4px; }
+  .ps-dato svg { width: 17px; height: 17px; }
+  .ps-pulsante { padding: 6px 9px; min-height: 38px; }
+  .ps-solo-grande {                            /* le scritte dei pulsanti si nascondono (restano per i lettori di schermo) */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ps-campo { gap: 2px; }
+  .ps-didascalia { font-size: 14px; }
+  .ps-stellina { margin: 0 .3em; }
 }
-@media (prefers-reduced-motion:reduce){
-  .ps-brillio{animation:none!important}
-  .ps-cella{transition:none}
-  .ps-se-ne-va{display:none}
-  .ps-arriva,.ps-suggerita,.ps-avviso{animation:none}
-  .ps-svelata{animation:none;background:var(--ps-trovato)}
+
+/* chi ha chiesto meno movimento nelle impostazioni del dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  .ps-brillio { animation: none !important; }
+  .ps-cella { transition: none; }
+  .ps-se-ne-va { display: none; }
+  .ps-arriva,
+  .ps-suggerita,
+  .ps-avviso { animation: none; }
+  .ps-svelata { animation: none; background: var(--ps-trovato); }
 }
