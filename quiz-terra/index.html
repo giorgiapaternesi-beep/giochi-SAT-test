@@ -6,84 +6,22 @@
 <title>Quizzone – Giochi SAT</title>
 <script src="../assets/config.js"></script>
 <link rel="stylesheet" href="../assets/css/giochisat.css">
+<link rel="stylesheet" href="stile.css">
 <script src="../assets/js/giochisat.js"></script>
 <script src="../assets/js/domande.js"></script>
 <script src="../assets/game-stats.js" defer></script>
 <!--
-  Quizzone da giocare da soli.
+  QUIZZONE da giocare da soli.
+  Questa pagina contiene solo la struttura (le schermate).
+    stile.css → aspetto del gioco
+    gioco.js  → funzionamento del gioco
+  Le parti comuni a tutti i giochi (barra in alto, sfondo stellato,
+  difficoltà, sfida) sono in assets/.
   Le domande NON sono in questa pagina: stanno in assets/quiz/domande.txt
   (istruzioni in cima al file). Quante domande facili, normali e difficili
   pescare per ogni difficoltà si decide in assets/config.js → livelli.
   Per controllare il file delle domande: quiz-terra/controllo/
 -->
-<style>
-.qz{width:min(100%,720px);margin:0 auto;padding:22px var(--gs-margine) 56px}
-.qz [hidden]{display:none!important}          /* anche per i pulsanti .gs-btn */
-.qz-scheda{background:var(--gs-vetro);border:1px solid var(--gs-bordo);border-radius:var(--gs-r-scheda);padding:clamp(20px,4vw,30px);box-shadow:var(--gs-ombra)}
-.qz-centro{text-align:center}
-
-/* --- inizio --- */
-.qz-logo{width:96px;height:96px;margin:0 auto 10px;display:block}
-.qz-scheda h2{margin:0 0 8px;font-size:clamp(26px,6vw,36px)}
-.qz-guida{margin:0 auto 18px;max-width:46ch;color:var(--gs-testo-2)}
-.qz-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-.qz-chips li{padding:6px 14px;border-radius:999px;background:var(--gs-superficie-2);font-size:14px;font-weight:600}
-
-/* --- domanda --- */
-.qz-testa{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.qz-passi{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-.qz-passi li{width:30px;height:8px;border-radius:4px;background:rgb(255 255 255 / .16)}
-.qz-passi li.qz-ora{background:var(--gs-testo)}
-.qz-passi li.qz-si{background:var(--gs-verde)}
-.qz-passi li.qz-no{background:var(--gs-rosa)}
-.qz-tag{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--gs-scuro);background:var(--c,var(--gs-giallo))}
-.qz-numero{margin:0 0 6px;font-weight:600;color:var(--gs-testo-2);font-size:15px}
-.qz-domanda{margin:0 0 6px;font-size:clamp(22px,5.4vw,30px);line-height:1.22}
-.qz-tempo{min-height:6px}
-.qz-risposte{display:grid;gap:12px;margin-top:16px}
-.qz-risposta{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 16px;border-radius:18px;
-  border:2px solid var(--gs-bordo);background:var(--gs-superficie);color:var(--gs-testo);
-  font:600 17px/1.35 var(--gs-testo-font);text-align:left;cursor:pointer;transition:border-color .12s,transform .12s,background .12s}
-.qz-risposta:hover:not(:disabled){border-color:var(--gs-colore);transform:translateY(-1px)}
-.qz-risposta .qz-n{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
-  background:var(--gs-superficie-2);font:700 18px var(--gs-titoli-font)}
-.qz-risposta .qz-segno{margin-left:auto;font-size:22px;font-weight:700}
-.qz-risposta:disabled{cursor:default}
-.qz-risposta.qz-giusta{border-color:var(--gs-verde);background:color-mix(in oklab,var(--gs-verde) 22%,var(--gs-superficie))}
-.qz-risposta.qz-giusta .qz-n{background:var(--gs-verde);color:var(--gs-scuro)}
-.qz-risposta.qz-sbagliata{border-color:var(--gs-rosa);background:color-mix(in oklab,var(--gs-rosa) 20%,var(--gs-superficie))}
-.qz-risposta.qz-sbagliata .qz-n{background:var(--gs-rosa);color:var(--gs-scuro)}
-.qz-risposta.qz-spenta{opacity:.55}
-.qz-esito{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--gs-superficie);border-left:5px solid var(--gs-bordo)}
-.qz-esito b.qz-titolo{display:block;font:700 18px var(--gs-titoli-font);margin-bottom:2px}
-.qz-esito.qz-si{border-color:var(--gs-verde)} .qz-esito.qz-si b.qz-titolo{color:var(--gs-verde)}
-.qz-esito.qz-no{border-color:var(--gs-rosa)}  .qz-esito.qz-no b.qz-titolo{color:var(--gs-rosa)}
-.qz-esito p{margin:0;color:var(--gs-testo-2)}
-.qz-esito p b{color:var(--gs-testo)}
-.qz-piede{display:flex;justify-content:flex-end;margin-top:18px}
-
-/* --- risultato --- */
-.qz-punti{font:700 clamp(56px,14vw,84px)/1 var(--gs-titoli-font);color:var(--gs-colore);margin:6px 0 4px}
-.qz-punti small{font-size:.45em;color:var(--gs-testo-2)}
-.qz-riepilogo{list-style:none;margin:20px 0 22px;padding:0;display:grid;gap:8px;text-align:left}
-.qz-riepilogo li{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:10px 14px;border-radius:14px;background:var(--gs-superficie)}
-.qz-riepilogo .qz-v{grid-row:span 2;font-weight:700;font-size:18px}
-.qz-riepilogo .qz-v.qz-si{color:var(--gs-verde)} .qz-riepilogo .qz-v.qz-no{color:var(--gs-rosa)}
-.qz-riepilogo span{font-size:15px}
-.qz-riepilogo small{color:var(--gs-testo-2);font-size:13.5px}
-.qz-azioni{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-
-.qz-coriandoli{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
-.qz-coriandoli i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:qz-cade linear forwards}
-@keyframes qz-cade{to{transform:translateY(105vh) rotate(540deg)}}
-
-@media (max-width:520px){
-  .qz{padding-top:14px}
-  .qz-risposta{min-height:56px;font-size:16px;padding:10px 12px;gap:12px}
-  .qz-passi li{width:22px}
-}
-@media (prefers-reduced-motion:reduce){.qz-risposta{transition:none}.qz-coriandoli{display:none}}
-</style>
 </head>
 <body class="gs" data-gioco="quiz-terra" style="--gs-colore:#2ED3A0">
 <header class="gs-barra">
@@ -95,7 +33,7 @@
 
 <main class="qz">
 
-  <!-- INIZIO -->
+  <!-- 1. SCHERMATA INIZIALE: titolo, cosa aspettarsi ("pastiglie") e pulsante per iniziare -->
   <section id="inizio" class="qz-scheda qz-centro">
     <svg class="qz-logo" viewBox="0 0 96 96" aria-hidden="true">
       <circle cx="48" cy="50" r="30" fill="#4F7DFF"/>
@@ -111,7 +49,7 @@
     <p class="gs-errore" id="errore" role="alert"></p>
   </section>
 
-  <!-- DOMANDA -->
+  <!-- 2. DOMANDA: trattini di avanzamento, testo, tempo, risposte e spiegazione -->
   <section id="gioco" class="qz-scheda" hidden>
     <div class="qz-testa">
       <ol class="qz-passi" id="passi" aria-hidden="true"></ol>
@@ -125,7 +63,7 @@
     <div class="qz-piede"><button class="gs-btn" id="avanti" type="button" hidden>Avanti</button></div>
   </section>
 
-  <!-- RISULTATO -->
+  <!-- 3. RISULTATO: punteggio, messaggio e riepilogo delle risposte -->
   <section id="fine" class="qz-scheda qz-centro" hidden>
     <div class="qz-punti"><span id="punti">0</span><small>/<span id="totale">5</span></small></div>
     <h2 id="fine-titolo"></h2>
@@ -138,159 +76,9 @@
   </section>
 
 </main>
+<!-- coriandoli di festa quando si risponde giusto ad almeno 3 domande su 5 -->
 <div class="qz-coriandoli" id="coriandoli" aria-hidden="true"></div>
 
-<script>
-(function () {
-  "use strict";
-
-  var ID = "quiz-terra";
-  var D = window.GiochiSATDomande;              // lettura del file e scelta delle domande (assets/js/domande.js)
-  var COLORI = { facile: "var(--gs-verde)", normale: "var(--gs-giallo)", difficile: "var(--gs-rosa)" };
-
-  /* Difficoltà della partita (assets/config.js → livelli → "quiz-terra"):
-     domande = quante domande pescare per ogni difficoltà; secondi = tempo per domanda (0 = senza tempo) */
-  var LIVELLO = GiochiSAT.difficolta.parametri(ID) || { domande: { facile: 1, normale: 3, difficile: 1 }, secondi: 0 };
-  var QUANTE = LIVELLO.domande || {};
-
-  var $ = function (id) { return document.getElementById(id); };
-  var tutte = [], partita = [], indice = 0, giuste = 0, risposto = false, tempo = { ferma: function () {} };
-
-  function testoSicuro(s) { return GiochiSAT.testo(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
-  function quanteTotali() { return D.LIVELLI.reduce(function (s, l) { return s + (Number(QUANTE[l]) || 0); }, 0); }
-  function mostraSolo(id) { ["inizio", "gioco", "fine"].forEach(function (x) { $(x).hidden = x !== id; }); window.scrollTo({ top: 0 }); }
-
-  /* ---------- Schermata iniziale ------------------------------------- */
-  function preparaInizio() {
-    var mix = D.LIVELLI.filter(function (l) { return QUANTE[l]; }).map(function (l) { return QUANTE[l] + " " + D.plurale(l, QUANTE[l]); });
-    var voci = [Math.min(quanteTotali(), tutte.length) + " domande", mix.join(" · "), LIVELLO.secondi ? LIVELLO.secondi + " secondi a domanda" : "Senza tempo"];
-    $("chips").innerHTML = voci.map(function (v) { return "<li>" + GiochiSAT.testo(v) + "</li>"; }).join("");
-    $("via").disabled = false;
-    $("via").textContent = "Inizia il quiz";
-  }
-
-  /* ---------- Partita ------------------------------------------------- */
-  function inizia() {
-    if (window.GiochiSATStats) window.GiochiSATStats.recordPlay(ID);
-    partita = D.pesca(tutte, QUANTE).map(function (d) { return { d: d, risposte: D.mescola(d.risposte), scelta: null }; });
-    indice = 0; giuste = 0;
-    $("passi").innerHTML = partita.map(function () { return "<li></li>"; }).join("");
-    mostraSolo("gioco");
-    mostraDomanda();
-  }
-
-  function mostraDomanda() {
-    risposto = false;
-    var p = partita[indice], d = p.d;
-    [].forEach.call($("passi").children, function (li, i) { li.classList.toggle("qz-ora", i === indice); });
-    $("tag").textContent = D.nome(d.livello);
-    $("tag").style.setProperty("--c", COLORI[d.livello]);
-    $("numero").textContent = "Domanda " + (indice + 1) + " di " + partita.length;
-    $("domanda").textContent = d.testo;
-    $("risposte").innerHTML = "";
-    p.risposte.forEach(function (r, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "qz-risposta";
-      b.innerHTML = '<span class="qz-n">' + (i + 1) + '</span><span></span><span class="qz-segno" aria-hidden="true"></span>';
-      b.children[1].textContent = r.testo;
-      b.addEventListener("click", function () { rispondi(i); });
-      $("risposte").appendChild(b);
-    });
-    $("esito").hidden = true;
-    $("avanti").hidden = true;
-    $("avanti").textContent = indice === partita.length - 1 ? "Vedi il risultato" : "Avanti";
-    tempo.ferma();
-    tempo = GiochiSAT.contoAllaRovescia(LIVELLO.secondi, $("tempo"), function () { rispondi(-1); });
-  }
-
-  function rispondi(i) {
-    if (risposto) return;
-    risposto = true;
-    tempo.ferma();
-    var p = partita[indice], ok = i >= 0 && p.risposte[i].giusta;
-    p.scelta = i;
-    if (ok) giuste++;
-    [].forEach.call($("risposte").children, function (b, k) {
-      b.disabled = true;
-      var giusta = p.risposte[k].giusta;
-      if (giusta) { b.classList.add("qz-giusta"); b.lastChild.textContent = "✓"; }
-      else if (k === i) { b.classList.add("qz-sbagliata"); b.lastChild.textContent = "✕"; }
-      else b.classList.add("qz-spenta");
-    });
-    $("passi").children[indice].classList.add(ok ? "qz-si" : "qz-no");
-    $("esito").className = "qz-esito " + (ok ? "qz-si" : "qz-no");
-    $("esito-titolo").textContent = ok ? "Giusto!" : (i < 0 ? "Tempo scaduto!" : "Non proprio…");
-    $("esito-testo").innerHTML = p.d.spiegazione ? testoSicuro(p.d.spiegazione) : "";
-    $("esito").hidden = false;
-    $("avanti").hidden = false;
-    $("avanti").focus({ preventScroll: true });
-  }
-
-  function avanti() {
-    if (indice < partita.length - 1) { indice++; mostraDomanda(); $("domanda").scrollIntoView({ block: "nearest" }); }
-    else fine();
-  }
-
-  function fine() {
-    tempo.ferma();
-    var n = partita.length, perc = n ? giuste / n : 0, titolo, msg;
-    if (perc === 1) { titolo = "Perfetto!"; msg = "Hai risposto giusto a tutto: conosci i satelliti meglio di molti grandi!"; }
-    else if (perc >= 0.6) { titolo = "Bravo! Ne sai parecchio"; msg = "Ottimo lavoro. Ancora un piccolo sforzo e fai il pieno!"; }
-    else if (perc >= 0.3) { titolo = "Buon inizio!"; msg = "Hai imparato qualcosa di nuovo. Rigioca: le domande cambiano ogni volta."; }
-    else { titolo = "Continua a provare!"; msg = "Lo spazio è pieno di sorprese: rigioca e scoprirai come i satelliti aiutano la Terra."; }
-    $("punti").textContent = giuste;
-    $("totale").textContent = n;
-    $("fine-titolo").textContent = titolo;
-    $("fine-testo").textContent = msg;
-    $("riepilogo").innerHTML = partita.map(function (p) {
-      var ok = p.scelta >= 0 && p.risposte[p.scelta].giusta;
-      var giusta = p.risposte.filter(function (r) { return r.giusta; })[0];
-      return '<li><b class="qz-v ' + (ok ? "qz-si" : "qz-no") + '" aria-label="' + (ok ? "Giusta" : "Sbagliata") + '">' + (ok ? "✓" : "✕") + "</b>" +
-        "<span>" + GiochiSAT.testo(p.d.testo) + "</span><small>Risposta giusta: " + GiochiSAT.testo(giusta.testo) + "</small></li>";
-    }).join("");
-    mostraSolo("fine");
-    if (perc >= 0.6) coriandoli();
-    GiochiSAT.fineGioco(ID, { punti: giuste, giuste: giuste, totale: partita.length });
-  }
-
-  function coriandoli() {
-    if (GiochiSAT.movimentoRidotto) return;
-    var box = $("coriandoli"), colori = ["#FFC93C", "#2ED3A0", "#4F7DFF", "#FF5C8A", "#5CC8FF"];
-    box.innerHTML = "";
-    for (var k = 0; k < 80; k++) {
-      var c = document.createElement("i");
-      c.style.left = Math.random() * 100 + "vw";
-      c.style.background = colori[k % colori.length];
-      c.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
-      c.style.animationDelay = Math.random() * 0.5 + "s";
-      box.appendChild(c);
-    }
-    setTimeout(function () { box.innerHTML = ""; }, 4800);
-  }
-
-  /* ---------- Avvio ---------------------------------------------------- */
-  $("via").addEventListener("click", inizia);
-  $("avanti").addEventListener("click", avanti);
-  $("ancora").addEventListener("click", inizia);
-  document.addEventListener("keydown", function (e) {
-    if ($("gioco").hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-    var n = parseInt(e.key, 10);
-    if (!risposto && n >= 1 && n <= partita[indice].risposte.length) rispondi(n - 1);
-  });
-
-  D.carica()
-    .then(function (esito) {
-      tutte = esito.domande;
-      if (esito.errori.length && window.console) console.warn("Quizzone – domande ignorate (dettagli in quiz-terra/controllo/):", esito.errori);
-      if (!tutte.length) throw new Error("nessuna domanda valida");
-      preparaInizio();
-    })
-    .catch(function () {
-      $("via").textContent = "Inizia il quiz";
-      $("errore").textContent = "Non riesco a caricare le domande. Controlla la connessione e ricarica la pagina.";
-    });
-})();
-</script>
+<script src="gioco.js"></script>
 </body>
 </html>

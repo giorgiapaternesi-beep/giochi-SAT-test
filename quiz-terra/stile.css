@@ -1,0 +1,303 @@
+/* =====================================================================
+   QUIZZONE – stile del gioco
+   Si aggiunge allo stile comune dei Giochi SAT (assets/css/giochisat.css),
+   da cui prende colori (--gs-…), caratteri, pulsanti (.gs-btn) e sfondo.
+   Tutte le classi del gioco cominciano con "qz-".
+
+   INDICE
+     1. Impaginazione
+     2. Schermata iniziale
+     3. Domanda: testa, risposte, esito
+     4. Risultato
+     5. Coriandoli
+     6. Schermi stretti e movimento ridotto
+   ===================================================================== */
+
+
+/* 1. IMPAGINAZIONE --------------------------------------------------- */
+.qz {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 22px var(--gs-margine) 56px;
+}
+
+/* "hidden" nasconde sempre, anche i pulsanti .gs-btn che hanno un loro display */
+.qz [hidden] { display: none !important; }
+
+/* il riquadro di ogni schermata (inizio, domanda, risultato) */
+.qz-scheda {
+  background: var(--gs-vetro);
+  border: 1px solid var(--gs-bordo);
+  border-radius: var(--gs-r-scheda);
+  padding: clamp(20px, 4vw, 30px);
+  box-shadow: var(--gs-ombra);
+}
+.qz-centro { text-align: center; }
+
+.qz-scheda h2 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 6vw, 36px);
+}
+
+
+/* 2. SCHERMATA INIZIALE ----------------------------------------------- */
+.qz-logo {                             /* il disegno della Terra con il punto di domanda */
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 10px;
+}
+
+.qz-guida {
+  margin: 0 auto 18px;
+  max-width: 46ch;
+  color: var(--gs-testo-2);
+}
+
+/* le "pastiglie": quante domande, di che difficoltà, quanto tempo */
+.qz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.qz-chips li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--gs-superficie-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* 3. DOMANDA ------------------------------------------------------------ */
+
+/* in alto: i trattini dell'avanzamento e l'etichetta della difficoltà */
+.qz-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.qz-passi {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.qz-passi li {                         /* un trattino per domanda */
+  width: 30px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / .16);
+}
+.qz-passi li.qz-ora { background: var(--gs-testo); }   /* domanda di adesso */
+.qz-passi li.qz-si  { background: var(--gs-verde); }   /* risposta giusta */
+.qz-passi li.qz-no  { background: var(--gs-rosa); }    /* risposta sbagliata */
+
+.qz-tag {                              /* "Facile", "Normale", "Difficile" nel loro colore (--c) */
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gs-scuro);
+  background: var(--c, var(--gs-giallo));
+}
+
+.qz-numero {                           /* "Domanda 2 di 5" */
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--gs-testo-2);
+  font-size: 15px;
+}
+.qz-domanda {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 5.4vw, 30px);
+  line-height: 1.22;
+}
+.qz-tempo { min-height: 6px; }         /* la barra del tempo (se la difficoltà ha il tempo) */
+
+/* le risposte: un pulsante per ognuna, con il numero a sinistra */
+.qz-risposte {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.qz-risposta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 2px solid var(--gs-bordo);
+  background: var(--gs-superficie);
+  color: var(--gs-testo);
+  font: 600 17px/1.35 var(--gs-testo-font);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .12s, transform .12s, background .12s;
+}
+.qz-risposta:hover:not(:disabled) {
+  border-color: var(--gs-colore);
+  transform: translateY(-1px);
+}
+.qz-risposta:disabled { cursor: default; }
+
+.qz-risposta .qz-n {                   /* il numero (1, 2, 3…): si può anche premere sulla tastiera */
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--gs-superficie-2);
+  font: 700 18px var(--gs-titoli-font);
+}
+.qz-risposta .qz-segno {               /* ✓ o ✕ a destra, dopo la risposta */
+  margin-left: auto;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* dopo la risposta: verde la giusta, rosa quella scelta se sbagliata, le altre spente */
+.qz-risposta.qz-giusta {
+  border-color: var(--gs-verde);
+  background: color-mix(in oklab, var(--gs-verde) 22%, var(--gs-superficie));
+}
+.qz-risposta.qz-giusta .qz-n {
+  background: var(--gs-verde);
+  color: var(--gs-scuro);
+}
+.qz-risposta.qz-sbagliata {
+  border-color: var(--gs-rosa);
+  background: color-mix(in oklab, var(--gs-rosa) 20%, var(--gs-superficie));
+}
+.qz-risposta.qz-sbagliata .qz-n {
+  background: var(--gs-rosa);
+  color: var(--gs-scuro);
+}
+.qz-risposta.qz-spenta { opacity: .55; }
+
+/* l'esito con la spiegazione */
+.qz-esito {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--gs-superficie);
+  border-left: 5px solid var(--gs-bordo);
+}
+.qz-esito b.qz-titolo {                /* "Giusto!", "Non proprio…", "Tempo scaduto!" */
+  display: block;
+  font: 700 18px var(--gs-titoli-font);
+  margin-bottom: 2px;
+}
+.qz-esito.qz-si { border-color: var(--gs-verde); }
+.qz-esito.qz-si b.qz-titolo { color: var(--gs-verde); }
+.qz-esito.qz-no { border-color: var(--gs-rosa); }
+.qz-esito.qz-no b.qz-titolo { color: var(--gs-rosa); }
+.qz-esito p {
+  margin: 0;
+  color: var(--gs-testo-2);
+}
+.qz-esito p b { color: var(--gs-testo); }   /* le parole in **grassetto** del file delle domande */
+
+.qz-piede {                            /* il pulsante "Avanti", a destra */
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+
+/* 4. RISULTATO ------------------------------------------------------------ */
+.qz-punti {                            /* "4/5" grande */
+  font: 700 clamp(56px, 14vw, 84px)/1 var(--gs-titoli-font);
+  color: var(--gs-colore);
+  margin: 6px 0 4px;
+}
+.qz-punti small {
+  font-size: .45em;
+  color: var(--gs-testo-2);
+}
+
+/* il riepilogo: ogni domanda con ✓ o ✕ e la risposta giusta */
+.qz-riepilogo {
+  list-style: none;
+  margin: 20px 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.qz-riepilogo li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 4px 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--gs-superficie);
+}
+.qz-riepilogo .qz-v {                  /* ✓ o ✕, alto due righe */
+  grid-row: span 2;
+  font-weight: 700;
+  font-size: 18px;
+}
+.qz-riepilogo .qz-v.qz-si { color: var(--gs-verde); }
+.qz-riepilogo .qz-v.qz-no { color: var(--gs-rosa); }
+.qz-riepilogo span { font-size: 15px; }
+.qz-riepilogo small {
+  color: var(--gs-testo-2);
+  font-size: 13.5px;
+}
+
+.qz-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+
+/* 5. CORIANDOLI (con almeno 3 risposte giuste su 5) ------------------------- */
+.qz-coriandoli {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 30;
+}
+.qz-coriandoli i {                     /* ogni coriandolo cade e gira */
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: qz-cade linear forwards;
+}
+@keyframes qz-cade {
+  to { transform: translateY(105vh) rotate(540deg); }
+}
+
+
+/* 6. SCHERMI STRETTI E MOVIMENTO RIDOTTO --------------------------------- */
+@media (max-width: 520px) {
+  .qz { padding-top: 14px; }
+  .qz-risposta {
+    min-height: 56px;
+    font-size: 16px;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+  .qz-passi li { width: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qz-risposta { transition: none; }
+  .qz-coriandoli { display: none; }
+}
