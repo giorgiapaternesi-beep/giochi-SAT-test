@@ -1,0 +1,541 @@
+/* =====================================================================
+   MISSIONE SATELLITE – aspetto del gioco
+   Le parti comuni (barra in alto, sfondo stellato, caratteri, colori
+   --gs-…) sono in assets/css/giochisat.css; qui c'è solo ciò che
+   riguarda questo gioco.
+
+   INDICE
+     1. Colori e regole di base
+     2. Pulsanti
+     3. Schermata iniziale
+     4. Scena con il globo
+     5. Punti da scansionare e radar
+     6. Avanzamento
+     7. Scheda dell'anomalia: dato, domanda, risposte
+     8. Spiegazione, pulsante e diario di bordo
+     9. Resoconto finale e coriandoli
+    10. Schermi stretti e movimento ridotto
+   ===================================================================== */
+
+
+/* =================================================================
+   1. COLORI E REGOLE DI BASE
+   ================================================================= */
+:root {
+  --blu: #2f6bff;           /* pulsanti */
+  --blu-scuro: #b1c0f2;
+  --verde: #22c55e;         /* risposta giusta, anomalie trovate */
+  --verde-scuro: #b0f2c9;
+  --corallo: #fb7185;       /* risposta sbagliata */
+  --giallo: #facc15;        /* punto in scansione */
+  --testo: #e8e5f5;
+  --grigio: #bab5d9;        /* testi secondari */
+  --card: #1c204f;          /* fondo dei riquadri */
+  --bordo: #3d5f8f;
+}
+
+* { box-sizing: border-box; }
+html,
+body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--gs-testo-font);
+  color: var(--testo);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* colonna centrale della pagina */
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 22px 18px 90px;
+}
+
+/* riquadro generico */
+.card {
+  background: var(--card);
+  border: 2px solid var(--bordo);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(31, 43, 69, 0.1);
+}
+
+/* schermata o elemento nascosto */
+.hidden { display: none !important; }
+
+
+/* =================================================================
+   2. PULSANTI
+   ================================================================= */
+.btn {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  border-radius: 16px;
+  padding: 15px 26px;
+  color: #ffffff;
+  background: var(--blu);
+  box-shadow: 0 8px 0 #1f4fd6, 0 12px 22px rgba(47, 107, 255, 0.28);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active {                                  /* effetto "premuto" */
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #1f4fd6, 0 6px 12px rgba(47, 107, 255, 0.28);
+}
+.btn:focus-visible {
+  outline: 3px solid var(--blu-scuro);
+  outline-offset: 3px;
+}
+.btn[disabled] {
+  opacity: .5;
+  cursor: default;
+  transform: none;
+}
+
+
+/* =================================================================
+   3. SCHERMATA INIZIALE
+   ================================================================= */
+.hero {
+  text-align: center;
+  padding: 32px 26px;
+}
+.hero h2 {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: clamp(25px, 5.6vw, 34px);
+  margin: 10px 0 8px;
+  line-height: 1.12;
+}
+.hero p {
+  color: var(--grigio);
+  font-size: 16px;
+  font-weight: 600;
+  max-width: 42ch;
+  margin: 0 auto 22px;
+  line-height: 1.5;
+}
+.hero .miniglobe {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 6px;
+}
+
+
+/* =================================================================
+   4. SCENA CON IL GLOBO
+   ================================================================= */
+.scene-card {
+  background: linear-gradient(180deg, #0f1a44, #1b2668);
+  border: 2px solid #3d4c8f;
+  border-radius: 22px;
+  padding: 8px 8px 2px;
+  box-shadow: 0 18px 40px rgba(15, 26, 68, 0.35);
+  overflow: hidden;
+  position: relative;
+}
+.scene-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* riga sotto il globo con il pallino verde lampeggiante */
+.scanhint {
+  font-family: var(--gs-testo-font);
+  font-weight: 700;
+  color: #bcd0ff;
+  font-size: 12.5px;
+  text-align: center;
+  padding: 6px 0 8px;
+}
+.scanhint .live {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34e0a1;
+  box-shadow: 0 0 8px #34e0a1;
+  margin-right: 7px;
+  vertical-align: middle;
+  animation: blink 1.6s infinite;
+}
+@keyframes blink { 50% { opacity: .35; } }
+
+
+/* =================================================================
+   5. PUNTI DA SCANSIONARE E RADAR
+   Ogni punto ha: alone (per il "pop"), anello, centro, "?" e spunta.
+   --spot = colore del problema (lo mette gioco.js)
+   ================================================================= */
+.spot .ring { fill: none; stroke: #dbe6ff; stroke-width: 2; opacity: .6; }
+.spot .core { fill: #c3d0e8; }
+.spot .qm { font: 700 9px var(--gs-testo-font); fill: #0f1a44; }
+.spot .chk {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.spot .halo { fill: none; stroke: #ffffff; stroke-width: 2; opacity: 0; }
+.spot .ring,
+.spot .halo { transform-box: fill-box; transform-origin: center; }
+
+/* in attesa: l'anello respira */
+.spot:not(.found) .ring { animation: idle 2.4s ease-in-out infinite; }
+@keyframes idle {
+  0%, 100% { opacity: .35; transform: scale(1); }
+  50% { opacity: .8; transform: scale(1.18); }
+}
+
+/* in scansione: centro giallo e onde che si allargano */
+.spot.scanning .ring { stroke: #ffffff; animation: scan .6s ease-out infinite; }
+.spot.scanning .core { fill: var(--giallo); }
+@keyframes scan {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+/* trovato: colore del problema e spunta al posto del "?" */
+.spot.found .core { fill: var(--spot); }
+.spot.found .ring { stroke: var(--spot); opacity: .9; animation: none; transform: none; }
+.spot.found .qm { opacity: 0; }
+.spot.found .chk { opacity: 1; }
+
+/* appena trovato: un'onda bianca */
+.spot.pop .halo { opacity: 1; animation: pop .5s ease-out; }
+@keyframes pop {
+  0% { opacity: .9; transform: scale(.6); }
+  100% { opacity: 0; transform: scale(2.8); }
+}
+
+/* il fascio del radar che gira una volta durante la scansione */
+#sweep { opacity: 0; transform-box: view-box; transform-origin: 300px 150px; }
+#sweep.on { opacity: .9; animation: spin 1.3s linear; }
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+
+/* =================================================================
+   6. AVANZAMENTO (un pallino per anomalia)
+   ================================================================= */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 14px 0 6px;
+}
+.dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2e446d;
+  transition: .3s;
+}
+.dots i.on {
+  background: var(--verde);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+}
+
+.statusline {
+  text-align: center;
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  color: var(--grigio);
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.statusline b { color: var(--verde-scuro); }
+
+
+/* =================================================================
+   7. SCHEDA DELL'ANOMALIA: DATO, DOMANDA, RISPOSTE
+   ================================================================= */
+
+/* prima della prima scansione */
+.detect-empty {
+  text-align: center;
+  color: var(--grigio);
+  font-weight: 600;
+  font-size: 15.5px;
+  padding: 24px 8px;
+  line-height: 1.5;
+}
+
+.detect-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tag {                                         /* "Dato dal satellite" */
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 12.5px;
+  color: #ffffff;
+  background: #334a86;
+  padding: 5px 12px;
+  border-radius: 999px;
+  letter-spacing: .02em;
+}
+
+/* l'immagine del dato (file in missione-satellite/immagini/) */
+.figure {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #3d5c8f;
+  background: #0e1630;
+  margin-bottom: 14px;
+}
+.figure img { display: block; width: 100%; height: auto; }
+
+.dquestion {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: clamp(18px, 4vw, 22px);
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+
+/* le risposte: lettera (A, B, C) e testo */
+.options { display: grid; gap: 10px; }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  background: #1e2255;
+  border: 2px solid var(--bordo);
+  border-radius: 14px;
+  padding: 13px 15px;
+  font-family: var(--gs-testo-font);
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--testo);
+  cursor: pointer;
+  transition: .12s;
+}
+.opt:hover:not(:disabled) { border-color: var(--blu); background: #1c335f; }
+.opt:focus-visible { outline: 3px solid var(--blu); outline-offset: 2px; }
+.opt .k {                                      /* la lettera */
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #233b65;
+  color: var(--blu-scuro);
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 15px;
+}
+.opt.giusta { border-color: var(--verde); background: #226137; }
+.opt.giusta .k { background: var(--verde); color: #ffffff; }
+.opt.sbagliata { border-color: var(--corallo); background: #1f2459; animation: shake .35s; }
+.opt.sbagliata .k { background: var(--corallo); color: #ffffff; }
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.opt:disabled { cursor: default; }
+.opt.dim { opacity: .5; }                      /* le altre, dopo la risposta giusta */
+
+/* messaggio dopo la risposta: verde (giusto) o rosa (sbagliato) */
+.feedback {
+  margin-top: 12px;
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 15px;
+  display: none;
+}
+.feedback.show { display: block; }
+.feedback.ok { color: var(--verde-scuro); }
+.feedback.no { color: #ef8199; }
+
+
+/* =================================================================
+   8. SPIEGAZIONE, PULSANTE E DIARIO DI BORDO
+   ================================================================= */
+.reveal {
+  margin-top: 14px;
+  border-top: 1px dashed var(--bordo);
+  padding-top: 10px;
+}
+.dtitle {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+/* le righe della spiegazione compaiono una alla volta */
+.lines .line {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .45s ease, transform .45s ease;
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.5;
+  padding: 8px 0 8px 20px;
+  position: relative;
+}
+.lines .line.show { opacity: 1; transform: none; }
+.lines .line::before {                         /* pallino del colore del problema (--spot) */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--spot);
+}
+
+.foot {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 4px;
+}
+.foot .btn { min-width: 230px; text-align: center; }
+
+.diario { margin-top: 18px; }
+.diario-title {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  color: var(--grigio);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 34px;
+}
+.chip {                                        /* un'anomalia identificata */
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #1f2459;
+  border: 1.5px solid var(--bordo);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  animation: chipin .3s ease;
+}
+.chip .dot { width: 9px; height: 9px; border-radius: 50%; }
+@keyframes chipin {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+
+
+/* =================================================================
+   9. RESOCONTO FINALE E CORIANDOLI
+   ================================================================= */
+.result {
+  text-align: center;
+  padding: 32px 26px;
+}
+.result .miniglobe {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 8px;
+}
+.result h2 {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 27px;
+  margin: 6px 0 8px;
+}
+.result p {
+  color: var(--grigio);
+  font-weight: 700;
+  font-size: 16px;
+  max-width: 40ch;
+  margin: 0 auto 18px;
+  line-height: 1.5;
+}
+.result .punteggio {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--blu);
+  margin-bottom: 16px;
+}
+
+/* elenco: problema ed ecosistema */
+.recap {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  margin: 0 auto 22px;
+  max-width: 380px;
+}
+.recap .r {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #1e2255;
+  border: 1.5px solid var(--bordo);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.recap .r .d { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; }
+.recap .r b { font-family: var(--gs-titoli-font); font-weight: 600; }
+.recap .r span {
+  color: var(--grigio);
+  font-weight: 700;
+  font-size: 13px;
+  margin-left: auto;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+.confetti i {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: .95;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+
+
+/* =================================================================
+   10. SCHERMI STRETTI E MOVIMENTO RIDOTTO
+   ================================================================= */
+@media (max-width: 520px) {
+  .card { padding: 18px; }
+  .hero,
+  .result { padding: 26px 18px; }
+  .foot .btn { min-width: 0; width: 100%; }
+}
+
+/* chi ha chiesto meno movimento nelle impostazioni del dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

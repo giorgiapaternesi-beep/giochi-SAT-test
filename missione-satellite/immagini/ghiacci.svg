@@ -1,0 +1,19 @@
+<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="580" height="340" rx="18" fill="#0e1630" stroke="#26356b" stroke-width="2"/>
+<g stroke="#5b76c8" stroke-width="2" opacity=".7" fill="none" stroke-linecap="round">
+<path d="M26 26 h18"/><path d="M26 26 v18"/><path d="M574 26 h-18"/><path d="M574 26 v18"/>
+<path d="M26 334 h18"/><path d="M26 334 v-18"/><path d="M574 334 h-18"/><path d="M574 334 v-18"/></g>
+<rect x="22" y="24" width="184" height="26" rx="8" fill="#1a2650" stroke="#33468f" stroke-width="1.5"/>
+<text x="33" y="41" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#8fd0ff">ESTENSIONE GHIACCI</text>
+<rect x="486" y="24" width="88" height="22" rx="7" fill="#131d3e" stroke="#2a3a70" stroke-width="1.2"/>
+<circle cx="500" cy="35" r="4" fill="#34e0a1"/><text x="510" y="39" font-family="'Courier New',monospace" font-size="11" fill="#9fb2dd">SAT · DATA</text><rect x="40" y="64" width="402" height="250" rx="8" fill="#0a1230" stroke="#2a3a6e" stroke-width="1.5"/><g stroke="#1c2c5a" stroke-width="1" opacity=".7"><line x1="90" y1="64" x2="90" y2="314"/><line x1="140" y1="64" x2="140" y2="314"/><line x1="191" y1="64" x2="191" y2="314"/><line x1="241" y1="64" x2="241" y2="314"/><line x1="291" y1="64" x2="291" y2="314"/><line x1="342" y1="64" x2="342" y2="314"/><line x1="392" y1="64" x2="392" y2="314"/><line x1="40" y1="114" x2="442" y2="114"/><line x1="40" y1="164" x2="442" y2="164"/><line x1="40" y1="214" x2="442" y2="214"/><line x1="40" y1="264" x2="442" y2="264"/></g>
+<defs><clipPath id="c6"><rect x="40" y="64" width="402" height="250" rx="8"/></clipPath>
+<radialGradient id="ice6" cx="45%" cy="42%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#d6ecfb"/><stop offset="1" stop-color="#aad4ee"/></radialGradient></defs>
+<g clip-path="url(#c6)">
+<rect x="40" y="64" width="402" height="250" fill="#0c2340"/>
+<path d="M150 120 q80 -30 150 6 q40 60 -6 110 q-90 40 -170 4 q-40 -70 26 -124z" fill="none" stroke="#7fb8e8" stroke-width="2.5" stroke-dasharray="8 8"/>
+<path d="M175 150 q60 -20 110 6 q30 44 -8 78 q-66 28 -120 2 q-28 -50 18 -86z" fill="url(#ice6)"/>
+<ellipse cx="215" cy="175" rx="34" ry="12" fill="#eaf7ff" opacity=".7"/>
+</g>
+<defs><linearGradient id="cb6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#0c2340"/></linearGradient></defs><rect x="470" y="82" width="22" height="224" rx="4" fill="url(#cb6)" stroke="#2a3a6e" stroke-width="1"/><line x1="492" y1="82" x2="497" y2="82" stroke="#8ea4d6" stroke-width="1.5"/><text x="501" y="86" font-family="'Courier New',monospace" font-size="11" fill="#9fb2dd">ghiaccio</text><line x1="492" y1="194" x2="497" y2="194" stroke="#8ea4d6" stroke-width="1.5"/><text x="501" y="198" font-family="'Courier New',monospace" font-size="11" fill="#9fb2dd"></text><line x1="492" y1="306" x2="497" y2="306" stroke="#8ea4d6" stroke-width="1.5"/><text x="501" y="310" font-family="'Courier New',monospace" font-size="11" fill="#9fb2dd">mare</text><text x="481.0" y="74" font-family="'Courier New',monospace" font-size="11" font-weight="700" fill="#bcd0ff" text-anchor="middle">albedo</text>
+<g transform="translate(372,104)" fill="none" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"><line x1="0" y1="-14" x2="0" y2="14"/><path d="M-9 5 L0 14 L9 5"/></g>
+<text x="50" y="300" font-family="'Courier New',monospace" font-size="12" fill="#bfe3ff">area bianca in calo (tratteggio = prima)</text></svg>

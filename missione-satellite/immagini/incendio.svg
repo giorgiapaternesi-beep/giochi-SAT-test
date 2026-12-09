@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="580" height="340" rx="18" fill="#0e1630" stroke="#26356b" stroke-width="2"/>
+<g stroke="#5b76c8" stroke-width="2" opacity=".7" fill="none" stroke-linecap="round">
+<path d="M26 26 h18"/><path d="M26 26 v18"/><path d="M574 26 h-18"/><path d="M574 26 v18"/>
+<path d="M26 334 h18"/><path d="M26 334 v-18"/><path d="M574 334 h-18"/><path d="M574 334 v-18"/></g>
+<rect x="22" y="24" width="166" height="26" rx="8" fill="#1a2650" stroke="#33468f" stroke-width="1.5"/>
+<text x="33" y="41" font-family="'Courier New',monospace" font-size="13" font-weight="700" fill="#8fd0ff">ANOMALIA TERMICA</text>
+<rect x="486" y="24" width="88" height="22" rx="7" fill="#131d3e" stroke="#2a3a70" stroke-width="1.2"/>
+<circle cx="500" cy="35" r="4" fill="#34e0a1"/><text x="510" y="39" font-family="'Courier New',monospace" font-size="11" fill="#9fb2dd">SAT · DATA</text><rect x="40" y="64" width="402" height="250" rx="8" fill="#0a1230" stroke="#2a3a6e" stroke-width="1.5"/><g stroke="#1c2c5a" stroke-width="1" opacity=".7"><line x1="90" y1="64" x2="90" y2="314"/><line x1="140" y1="64" x2="140" y2="314"/><line x1="191" y1="64" x2="191" y2="314"/><line x1="241" y1="64" x2="241" y2="314"/><line x1="291" y1="64" x2="291" y2="314"/><line x1="342" y1="64" x2="342" y2="314"/><line x1="392" y1="64" x2="392" y2="314"/><line x1="40" y1="114" x2="442" y2="114"/><line x1="40" y1="164" x2="442" y2="164"/><line x1="40" y1="214" x2="442" y2="214"/><line x1="40" y1="264" x2="442" y2="264"/></g>
+<defs><clipPath id="c1"><rect x="40" y="64" width="402" height="250" rx="8"/></clipPath>
+<radialGradient id="hot" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ff9a3d"/><stop offset=".8" stop-color="#ff4d2e"/><stop offset="1" stop-color="#ff4d2e" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#c1)">
+<rect x="40" y="64" width="402" height="250" fill="#0d1e46" opacity=".5"/>
+<circle cx="200" cy="200" r="120" fill="url(#hot)"/>
+<circle cx="200" cy="200" r="8" fill="#fff"/>
+<g stroke="#fff" stroke-width="1.5" opacity=".9"><line x1="200" y1="168" x2="200" y2="232"/><line x1="168" y1="200" x2="232" y2="200"/></g>
+</g>
+<defs><linearGradient id="cb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a8f"/><stop offset="0.5" stop-color="#f6d743"/><stop offset="1" stop-color="#e0261a"/></linearGradient></defs><rect x="470" y="82" width="22" height="224" rx="4" fill="url(#cb1)" stroke="#2a3a6e" stroke-width="1"/><line x1="492" y1="82" x2="497" y2="82" stroke="#8ea4d6" stroke-width="1.5"/><text x="501" y="86" font-family="'Courier New',monospace" font-size="11" fill="#9fb2dd">50</text><line x1="492" y1="194" x2="497" y2="194" stroke="#8ea4d6" stroke-width="1.5"/><text x="501" y="198" font-family="'Courier New',monospace" font-size="11" fill="#9fb2dd">30</text><line x1="492" y1="306" x2="497" y2="306" stroke="#8ea4d6" stroke-width="1.5"/><text x="501" y="310" font-family="'Courier New',monospace" font-size="11" fill="#9fb2dd">10</text><text x="481.0" y="74" font-family="'Courier New',monospace" font-size="11" font-weight="700" fill="#bcd0ff" text-anchor="middle">°C</text>
+<text x="50" y="300" font-family="'Courier New',monospace" font-size="12" fill="#ffd0a0">picco locale · +48°C</text></svg>
