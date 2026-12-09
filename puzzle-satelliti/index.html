@@ -2,60 +2,22 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<script src="../assets/config.js"></script>
-<link rel="stylesheet" href="../assets/css/giochisat.css">
-<script src="../assets/js/giochisat.js"></script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Puzzle della Terra - Osserva la Terra</title>
-<style>
-:root{--blu:#2f6bff;--blu-scuro:#b1c0f2;--verde:#22c55e;--verde-scuro:#b0f2c9;--giallo:#facc15;
-  --cielo1:#1f426b;--cielo2:#1f2458;--testo:#e8e5f5;--grigio:#bab5d9;--card:#1c204f;--bordo:#3d5f8f}
-*{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:var(--gs-testo-font);color:var(--testo);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:22px 18px 60px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.top svg{width:46px;height:46px;flex:0 0 auto}
-.top h1{font-family:var(--gs-titoli-font);font-weight:700;font-size:22px;margin:0;line-height:1}
-.top p{margin:3px 0 0;color:var(--grigio);font-weight:700;font-size:13px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.count{font-family:var(--gs-titoli-font);font-weight:600;font-size:16px;color:var(--grigio)}
-.count b{color:var(--verde-scuro)}
-.tools{display:flex;gap:8px}
-.tool{font-family:var(--gs-titoli-font);font-weight:600;font-size:14px;border:2px solid var(--bordo);background:#1c204f;color:var(--testo);
-  border-radius:12px;padding:9px 14px;cursor:pointer;transition:.12s}
-.tool:hover{border-color:var(--blu);color:var(--blu-scuro)}
-.tool:active{transform:translateY(1px)}
-.board{background:linear-gradient(180deg,#0e1836,#141f4a);border:2px solid #3d4b8f;border-radius:22px;padding:8px;
-  box-shadow:0 18px 40px rgba(11,18,40,0.4);position:relative;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.board svg{width:100%;height:auto;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
-.slot{fill:none;stroke:rgba(190,214,255,0.28);stroke-width:1.4;stroke-dasharray:4 6}
-.pc{cursor:grab;touch-action:none}
-.pc.locked{cursor:default}
-.pc .edge{fill:none;stroke:rgba(255,255,255,0.6);stroke-width:1.2}
-.pc.drag{cursor:grabbing}
-.win{position:absolute;inset:8px;border-radius:16px;display:none;place-items:center;text-align:center;
-  background:rgba(9,14,34,0.55);backdrop-filter:blur(2px)}
-.win.show{display:grid;animation:fadein .4s ease}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
-.win .box{background:#1c204f;border-radius:20px;padding:22px 26px;box-shadow:0 20px 50px rgba(0,0,0,0.4);max-width:80%}
-.win h2{font-family:var(--gs-titoli-font);font-weight:700;font-size:24px;margin:0 0 6px}
-.win p{color:var(--grigio);font-weight:700;margin:0 0 12px;font-size:15px}
-.win .wintime{font-family:var(--gs-titoli-font);font-weight:700;font-size:17px;color:var(--blu-scuro);margin:0 0 16px}
-.btn{font-family:var(--gs-titoli-font);font-weight:600;font-size:17px;border:none;cursor:pointer;border-radius:14px;padding:13px 22px;color:#ffffff;
-  background:var(--blu);box-shadow:0 6px 0 #1f4fd6;transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1f4fd6}
-.hint{margin-top:12px;color:var(--grigio);font-weight:700;font-size:13px;text-align:center}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.confetti i{position:absolute;top:-14px;width:10px;height:14px;border-radius:2px;opacity:.95;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-@media (prefers-reduced-motion:reduce){*{animation:none !important}}
-
-/* tema comune: a fine partita il messaggio sta sotto, il puzzle completato resta visibile */
-.win{inset:auto 8px 8px 8px;top:50%;background:none;backdrop-filter:none}
-.win .box{background:var(--gs-superficie);border:1px solid var(--gs-bordo);color:var(--gs-testo)}
-</style>
+<script src="../assets/config.js"></script>
+<link rel="stylesheet" href="../assets/css/giochisat.css">
+<link rel="stylesheet" href="stile.css">
+<script src="../assets/js/giochisat.js"></script>
 <script src="../assets/game-stats.js" defer></script>
+<!--
+  PUZZLE DELLA TERRA da giocare da soli.
+  Questa pagina contiene la struttura e il disegno della Terra (SVG),
+  che è una delle immagini da ricomporre (le altre sono in assets/puzzle/).
+    stile.css → aspetto del gioco
+    gioco.js  → funzionamento del gioco (pezzi, trascinamento, incastri)
+  Le parti comuni a tutti i giochi (barra in alto, sfondo stellato,
+  difficoltà, sfida) sono in assets/.
+-->
 </head>
 <body class="gs" data-gioco="puzzle-satelliti" style="--gs-colore:#FF6B4A">
 <header class="gs-barra">
@@ -67,13 +29,16 @@ body{font-family:var(--gs-testo-font);color:var(--testo);min-height:100vh;-webki
 
 <div class="wrap">
 
+  <!-- riga in alto: pezzi a posto · tempo · Rimescola -->
   <div class="bar">
-    <div class="count">Pezzi a posto <b id="count">0</b>/<span id="total">16</span> &nbsp;·&nbsp; Tempo <b id="time" style="color:var(--blu-scuro)">00:00</b></div>
+    <div class="count">Pezzi a posto <b id="count">0</b>/<span id="total">16</span> &nbsp;·&nbsp; Tempo <b id="time">00:00</b></div>
     <div class="tools">
       <button class="tool" id="shuffle" data-gs-esercitazione>Rimescola</button>
     </div>
   </div>
 
+  <!-- il tavolo: in alto la cornice con i posti vuoti, in basso i pezzi mescolati.
+       Posti vuoti, ritagli e pezzi li crea gioco.js nei gruppi vuoti in fondo al disegno. -->
   <div class="board">
     <svg id="board" viewBox="0 0 560 860" aria-hidden="false">
       <defs>
@@ -103,6 +68,13 @@ body{font-family:var(--gs-testo-font);color:var(--testo);min-height:100vh;-webki
 <radialGradient id="shelf" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fd0f0" stop-opacity=".55"/><stop offset="100%" stop-color="#7fd0f0" stop-opacity="0"/></radialGradient>
 <linearGradient id="mliBlk" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#464c5c"/><stop offset=".5" stop-color="#262a34"/><stop offset="1" stop-color="#14161d"/></linearGradient>
 <clipPath id="earthS"><circle cx="300" cy="180" r="150"/></clipPath>
+ <!-- ============================================================
+      DISEGNO DELLA TERRA (480×384): spazio con stelle e nebulose,
+      Sole, Luna, la Terra con continenti, nuvole e luci delle città,
+      e i due satelliti Sentinel-2. Le righe lunghissime sono le
+      stelle, una per cerchietto. Ogni pezzo del puzzle ne mostra un
+      ritaglio (<use href="#scene">).
+      ============================================================ -->
  <g id="scene">
   <rect width="480" height="384" fill="url(#spaceP)"/>
   <g transform="rotate(-26 240 165)"><rect x="-120" y="120" width="720" height="96" fill="url(#mwG)"/><circle cx="213.3" cy="195.5" r="0.7" fill="#eef2ff" opacity="0.63"/><circle cx="66.3" cy="192.1" r="0.5" fill="#eef2ff" opacity="0.51"/><circle cx="404.1" cy="153.9" r="0.7" fill="#eef2ff" opacity="0.52"/><circle cx="293.4" cy="178.7" r="0.5" fill="#eef2ff" opacity="0.53"/><circle cx="304.7" cy="174.1" r="0.3" fill="#eef2ff" opacity="0.22"/><circle cx="452.6" cy="187.4" r="0.5" fill="#eef2ff" opacity="0.36"/><circle cx="290.9" cy="162.7" r="0.3" fill="#eef2ff" opacity="0.53"/><circle cx="216.1" cy="176.7" r="0.7" fill="#eef2ff" opacity="0.70"/><circle cx="430.5" cy="189.0" r="0.5" fill="#eef2ff" opacity="0.21"/><circle cx="275.4" cy="164.4" r="0.3" fill="#eef2ff" opacity="0.62"/><circle cx="176.4" cy="207.7" r="0.3" fill="#eef2ff" opacity="0.66"/><circle cx="-10.7" cy="172.2" r="0.7" fill="#eef2ff" opacity="0.40"/><circle cx="0.9" cy="189.5" r="0.3" fill="#eef2ff" opacity="0.36"/><circle cx="-31.5" cy="165.2" r="0.3" fill="#eef2ff" opacity="0.27"/><circle cx="355.9" cy="137.1" r="0.7" fill="#eef2ff" opacity="0.48"/><circle cx="210.6" cy="164.5" r="0.7" fill="#eef2ff" opacity="0.58"/><circle cx="194.8" cy="144.3" r="0.3" fill="#eef2ff" opacity="0.33"/><circle cx="503.7" cy="220.6" r="0.5" fill="#eef2ff" opacity="0.70"/><circle cx="-29.0" cy="177.5" r="0.7" fill="#eef2ff" opacity="0.25"/><circle cx="514.0" cy="162.4" r="0.5" fill="#eef2ff" opacity="0.20"/><circle cx="301.8" cy="196.3" r="0.3" fill="#eef2ff" opacity="0.49"/><circle cx="96.1" cy="189.2" r="0.5" fill="#eef2ff" opacity="0.51"/><circle cx="31.2" cy="188.4" r="0.5" fill="#eef2ff" opacity="0.29"/><circle cx="46.3" cy="198.9" r="0.7" fill="#eef2ff" opacity="0.32"/><circle cx="66.3" cy="201.8" r="0.5" fill="#eef2ff" opacity="0.64"/><circle cx="298.0" cy="172.4" r="0.3" fill="#eef2ff" opacity="0.25"/><circle cx="246.9" cy="164.5" r="0.5" fill="#eef2ff" opacity="0.61"/><circle cx="294.0" cy="155.7" r="0.3" fill="#eef2ff" opacity="0.66"/><circle cx="507.2" cy="140.3" r="0.7" fill="#eef2ff" opacity="0.51"/><circle cx="116.9" cy="207.3" r="0.3" fill="#eef2ff" opacity="0.57"/><circle cx="-1.3" cy="174.7" r="0.5" fill="#eef2ff" opacity="0.38"/><circle cx="280.4" cy="161.6" r="0.5" fill="#eef2ff" opacity="0.27"/><circle cx="212.2" cy="168.3" r="0.3" fill="#eef2ff" opacity="0.49"/><circle cx="477.2" cy="164.0" r="0.5" fill="#eef2ff" opacity="0.55"/><circle cx="499.2" cy="142.2" r="0.7" fill="#eef2ff" opacity="0.36"/><circle cx="36.5" cy="144.0" r="0.5" fill="#eef2ff" opacity="0.47"/><circle cx="372.7" cy="202.5" r="0.5" fill="#eef2ff" opacity="0.38"/><circle cx="343.7" cy="185.4" r="0.5" fill="#eef2ff" opacity="0.67"/><circle cx="-23.0" cy="197.6" r="0.5" fill="#eef2ff" opacity="0.49"/><circle cx="301.0" cy="156.4" r="0.7" fill="#eef2ff" opacity="0.26"/><circle cx="104.0" cy="161.5" r="0.7" fill="#eef2ff" opacity="0.49"/><circle cx="206.7" cy="224.8" r="0.3" fill="#eef2ff" opacity="0.46"/><circle cx="248.1" cy="170.8" r="0.7" fill="#eef2ff" opacity="0.26"/><circle cx="396.8" cy="190.9" r="0.5" fill="#eef2ff" opacity="0.33"/><circle cx="-33.7" cy="164.5" r="0.3" fill="#eef2ff" opacity="0.58"/><circle cx="151.8" cy="198.6" r="0.5" fill="#eef2ff" opacity="0.65"/><circle cx="143.1" cy="194.0" r="0.3" fill="#eef2ff" opacity="0.64"/><circle cx="175.3" cy="197.1" r="0.5" fill="#eef2ff" opacity="0.30"/><circle cx="35.3" cy="173.8" r="0.3" fill="#eef2ff" opacity="0.68"/><circle cx="115.0" cy="158.0" r="0.5" fill="#eef2ff" opacity="0.44"/><circle cx="478.4" cy="189.1" r="0.7" fill="#eef2ff" opacity="0.36"/><circle cx="429.9" cy="218.7" r="0.5" fill="#eef2ff" opacity="0.36"/><circle cx="424.1" cy="152.6" r="0.5" fill="#eef2ff" opacity="0.49"/><circle cx="133.1" cy="186.2" r="0.3" fill="#eef2ff" opacity="0.52"/><circle cx="186.9" cy="162.5" r="0.3" fill="#eef2ff" opacity="0.60"/><circle cx="511.0" cy="147.5" r="0.3" fill="#eef2ff" opacity="0.51"/><circle cx="326.8" cy="216.1" r="0.3" fill="#eef2ff" opacity="0.61"/><circle cx="103.4" cy="188.1" r="0.5" fill="#eef2ff" opacity="0.47"/><circle cx="-19.7" cy="166.3" r="0.7" fill="#eef2ff" opacity="0.45"/><circle cx="518.2" cy="144.8" r="0.7" fill="#eef2ff" opacity="0.65"/><circle cx="8.8" cy="204.9" r="0.5" fill="#eef2ff" opacity="0.30"/><circle cx="456.9" cy="144.2" r="0.7" fill="#eef2ff" opacity="0.48"/><circle cx="452.4" cy="210.4" r="0.7" fill="#eef2ff" opacity="0.69"/><circle cx="15.4" cy="197.4" r="0.7" fill="#eef2ff" opacity="0.66"/><circle cx="29.2" cy="160.6" r="0.5" fill="#eef2ff" opacity="0.47"/><circle cx="402.8" cy="172.5" r="0.7" fill="#eef2ff" opacity="0.63"/><circle cx="155.2" cy="140.8" r="0.5" fill="#eef2ff" opacity="0.44"/><circle cx="-24.1" cy="204.1" r="0.3" fill="#eef2ff" opacity="0.41"/><circle cx="-20.3" cy="171.6" r="0.5" fill="#eef2ff" opacity="0.27"/><circle cx="249.3" cy="168.8" r="0.7" fill="#eef2ff" opacity="0.54"/><circle cx="489.6" cy="184.4" r="0.3" fill="#eef2ff" opacity="0.42"/><circle cx="272.9" cy="198.3" r="0.7" fill="#eef2ff" opacity="0.52"/><circle cx="252.8" cy="191.0" r="0.5" fill="#eef2ff" opacity="0.68"/><circle cx="447.2" cy="182.7" r="0.5" fill="#eef2ff" opacity="0.63"/><circle cx="502.3" cy="174.2" r="0.7" fill="#eef2ff" opacity="0.26"/><circle cx="-37.2" cy="169.1" r="0.7" fill="#eef2ff" opacity="0.68"/><circle cx="249.0" cy="178.9" r="0.5" fill="#eef2ff" opacity="0.25"/><circle cx="53.4" cy="191.2" r="0.5" fill="#eef2ff" opacity="0.41"/><circle cx="495.8" cy="203.8" r="0.3" fill="#eef2ff" opacity="0.37"/><circle cx="464.5" cy="219.6" r="0.5" fill="#eef2ff" opacity="0.46"/><circle cx="20.8" cy="184.3" r="0.7" fill="#eef2ff" opacity="0.59"/><circle cx="-27.2" cy="163.4" r="0.3" fill="#eef2ff" opacity="0.21"/><circle cx="119.1" cy="193.9" r="0.5" fill="#eef2ff" opacity="0.57"/><circle cx="28.8" cy="194.7" r="0.5" fill="#eef2ff" opacity="0.56"/><circle cx="352.8" cy="219.5" r="0.7" fill="#eef2ff" opacity="0.51"/><circle cx="261.4" cy="204.3" r="0.7" fill="#eef2ff" opacity="0.52"/><circle cx="256.6" cy="183.0" r="0.3" fill="#eef2ff" opacity="0.66"/><circle cx="311.6" cy="155.6" r="0.3" fill="#eef2ff" opacity="0.36"/><circle cx="136.4" cy="213.9" r="0.3" fill="#eef2ff" opacity="0.27"/><circle cx="94.0" cy="235.7" r="0.5" fill="#eef2ff" opacity="0.39"/></g>
@@ -248,14 +220,16 @@ body{font-family:var(--gs-testo-font);color:var(--testo);min-height:100vh;-webki
     <path d="M-8 32 l16 0 l6 13 l-30 0 z" fill="#6b7686" stroke="#454e5e" stroke-width="1.2"/>
     <ellipse cx="0" cy="45" rx="11" ry="3" fill="#2a3346"/></g>
 </g>
+        <!-- ombra sotto i pezzi -->
         <filter id="psh" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#050a1e" flood-opacity="0.55"/></filter>
-        <g id="clips"></g>
+        <g id="clips"></g>   <!-- la forma di ogni pezzo (clipPath) -->
       </defs>
       <rect x="40" y="24" width="480" height="384" rx="10" fill="#0a1230"/>
-      <g id="slots"></g>
+      <g id="slots"></g>   <!-- posti vuoti tratteggiati -->
       <rect x="30" y="424" width="500" height="412" rx="16" fill="rgba(255,255,255,.03)" stroke="rgba(190,214,255,.14)" stroke-width="1.4"/>
-      <g id="pieces"></g>
+      <g id="pieces"></g>  <!-- i pezzi -->
     </svg>
+    <!-- messaggio di fine partita (gioco.js lo mostra a puzzle completato) -->
     <div class="win" id="win"><div class="box">
       <h2>Completato!</h2>
       <p id="wintitolo">Hai ricomposto la Terra vista dai satelliti Sentinel-2.</p>
@@ -265,254 +239,9 @@ body{font-family:var(--gs-testo-font);color:var(--testo);min-height:100vh;-webki
   </div>
   <div class="hint">Trascina i pezzi in alto e incastrali al posto giusto.</div>
 </div>
+<!-- coriandoli di fine partita -->
 <div class="confetti" id="confetti"></div>
 
-<script>
-/* Difficoltà (vedi "livelli" in assets/config.js): colonne x righe */
-const LIVELLO=GiochiSAT.difficolta.parametri("puzzle-satelliti")||{colonne:4,righe:4};
-const NX=LIVELLO.colonne, NY=LIVELLO.righe;
-const BX=40, BY=24, IW=480, IH=384;
-const W=NX*(IW/NX); // = IW
-const w=IW/NX, h=IH/NY;
-const board=document.getElementById("board");
-const svgNS="http://www.w3.org/2000/svg";
-let H=[], V=[], pieces=[], locked=0;
-let tStart=null, tId=null, best=null;
-function fmt(ms){ const s=Math.floor(ms/1000), m=(s/60)|0, ss=s%60; return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0"); }
-function tick(){ if(tStart) document.getElementById("time").textContent=fmt(Date.now()-tStart); }
-function startTimer(){ if(tStart) return; tStart=Date.now(); tId=setInterval(tick,250); }
-function stopTimer(){ if(tId){clearInterval(tId);tId=null;} return tStart?Date.now()-tStart:0; }
-function resetTimer(){ if(tId){clearInterval(tId);tId=null;} tStart=null; document.getElementById("time").textContent="00:00"; }
-
-function rnd(){ return Math.random()<0.5?-1:1; }
-function hFwd(ax,ay,L,s){ if(!s) return `L ${ax+L} ${ay}`; const r=0.15*L,n=0.5*L-r,cx=ax+0.5*L,b=ay+s*2*r;
-  return `L ${ax+n} ${ay} C ${ax+n} ${ay+s*0.8*r} ${cx-r} ${b} ${cx} ${b} C ${cx+r} ${b} ${ax+L-n} ${ay+s*0.8*r} ${ax+L-n} ${ay} L ${ax+L} ${ay}`; }
-function hRev(ax,ay,L,s){ if(!s) return `L ${ax} ${ay}`; const r=0.15*L,n=0.5*L-r,cx=ax+0.5*L,b=ay+s*2*r;
-  return `L ${ax+L-n} ${ay} C ${ax+L-n} ${ay+s*0.8*r} ${cx+r} ${b} ${cx} ${b} C ${cx-r} ${b} ${ax+n} ${ay+s*0.8*r} ${ax+n} ${ay} L ${ax} ${ay}`; }
-function vFwd(ax,ay,L,s){ if(!s) return `L ${ax} ${ay+L}`; const r=0.15*L,n=0.5*L-r,cy=ay+0.5*L,b=ax+s*2*r;
-  return `L ${ax} ${ay+n} C ${ax+s*0.8*r} ${ay+n} ${b} ${cy-r} ${b} ${cy} C ${b} ${cy+r} ${ax+s*0.8*r} ${ay+L-n} ${ax} ${ay+L-n} L ${ax} ${ay+L}`; }
-function vRev(ax,ay,L,s){ if(!s) return `L ${ax} ${ay}`; const r=0.15*L,n=0.5*L-r,cy=ay+0.5*L,b=ax+s*2*r;
-  return `L ${ax} ${ay+L-n} C ${ax+s*0.8*r} ${ay+L-n} ${b} ${cy+r} ${b} ${cy} C ${b} ${cy-r} ${ax+s*0.8*r} ${ay+n} ${ax} ${ay+n} L ${ax} ${ay}`; }
-
-function piecePath(i,j){
-  const ox=BX+i*w, oy=BY+j*h;
-  let d=`M ${ox} ${oy} `;
-  d += (j>0)?      hFwd(ox,oy,w, H[i][j])        : `L ${ox+w} ${oy}`;
-  d += (i<NX-1)?   vFwd(ox+w,oy,h, V[i+1][j])    : `L ${ox+w} ${oy+h}`;
-  d += (j<NY-1)?   hRev(ox,oy+h,w, H[i][j+1])    : `L ${ox} ${oy+h}`;
-  d += (i>0)?      vRev(ox,oy,h, V[i][j])        : `L ${ox} ${oy}`;
-  return d+" Z";
-}
-
-function svgPoint(e){
-  const ctm=board.getScreenCTM();
-  if(!ctm) return null;
-  const p=board.createSVGPoint();
-  p.x=e.clientX;
-  p.y=e.clientY;
-  return p.matrixTransform(ctm.inverse());
-}
-
-let scenaOriginale=null, ultimaImmagine=-1;
-function scegliImmagine(){
-  const scena=document.getElementById("scene");
-  if(scenaOriginale===null) scenaOriginale=scena.innerHTML;
-  const elenco=(GIOCHISAT_CONFIG.puzzle&&GIOCHISAT_CONFIG.puzzle.immagini)||[{file:null,titolo:"la Terra vista dai satelliti Sentinel-2"}];
-  let k; do{ k=Math.floor(Math.random()*elenco.length); }while(elenco.length>1&&k===ultimaImmagine);
-  ultimaImmagine=k; const im=elenco[k];
-  scena.innerHTML = im.file ? `<image href="${GiochiSAT.url(im.file)}" x="0" y="0" width="${IW}" height="${IH}" preserveAspectRatio="xMidYMid slice"/>` : scenaOriginale;
-  document.getElementById("wintitolo").textContent="Hai ricomposto "+(im.titolo||"l'immagine")+".";
-}
-function costruisci(){
-  scegliImmagine();
-  H=[]; V=[];
-  for(let i=0;i<NX;i++){ H[i]=[]; V[i]=[]; for(let j=0;j<NY;j++){ H[i][j]=rnd(); V[i][j]=rnd(); } }
-  const sl=document.getElementById("slots"); sl.innerHTML="";
-  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){
-    const r=document.createElementNS(svgNS,"rect");
-    r.setAttribute("x",BX+i*w); r.setAttribute("y",BY+j*h); r.setAttribute("width",w); r.setAttribute("height",h);
-    r.setAttribute("class","slot"); sl.appendChild(r);
-  }
-  const clips=document.getElementById("clips"); clips.innerHTML="";
-  const layer=document.getElementById("pieces"); layer.innerHTML="";
-  pieces=[]; locked=0; updateCount();
-  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){
-    const d=piecePath(i,j), id="cp"+i+"_"+j;
-    const cp=document.createElementNS(svgNS,"clipPath"); cp.setAttribute("id",id);
-    const pth=document.createElementNS(svgNS,"path"); pth.setAttribute("d",d); cp.appendChild(pth); clips.appendChild(cp);
-    const g=document.createElementNS(svgNS,"g"); g.setAttribute("class","pc");
-    g.setAttribute("clip-path","url(#"+id+")"); g.setAttribute("filter","url(#psh)");
-    const use=document.createElementNS(svgNS,"use"); use.setAttribute("href","#scene"); use.setAttribute("x",BX); use.setAttribute("y",BY);
-    const edge=document.createElementNS(svgNS,"path"); edge.setAttribute("d",d); edge.setAttribute("class","edge");
-    g.appendChild(use); g.appendChild(edge);
-    const cxHome=BX+i*w+w/2, cyHome=BY+j*h+h/2;
-    const p={g,i,j,cxHome,cyHome,tx:0,ty:0,locked:false};
-    setPos(p,0,0);
-    g.addEventListener("pointerdown", e=>onDown(e,p));
-    layer.appendChild(g); pieces.push(p);
-  }
-  updateCount();
-  scatter();
-}
-
-function setPos(p,tx,ty){ p.tx=tx; p.ty=ty; p.g.setAttribute("transform",`translate(${tx.toFixed(1)},${ty.toFixed(1)})`); }
-
-function scatter(){
-  const order=[...pieces.keys()]; for(let i=order.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[order[i],order[j]]=[order[j],order[i]];}
-  const cols=NX, rows=Math.ceil(pieces.length/cols);
-  const tx0=40, ty0=452, cw=(500-40)/cols, ch=360/rows;
-  order.forEach((pi,k)=>{
-    const p=pieces[pi]; if(p.locked) return;
-    const c=k%cols, r=(k/cols)|0;
-    const tgx=tx0 + c*cw + cw/2 + (Math.random()-.5)*18;
-    const tgy=ty0 + r*ch + ch/2 + (Math.random()-.5)*14;
-    setPos(p, tgx-p.cxHome, tgy-p.cyHome);
-    p.g.parentNode.appendChild(p.g);
-  });
-}
-
-let cur=null, off={x:0,y:0};
-let activePointerId=null;
-let pendingPointerEvent=null;
-let dragFrame=null;
-
-function applyPendingDrag(){
-  dragFrame=null;
-  if(!cur || !pendingPointerEvent) return;
-  const e=pendingPointerEvent;
-  pendingPointerEvent=null;
-  const q=svgPoint(e);
-  if(!q) return;
-  setPos(cur, q.x-off.x, q.y-off.y);
-}
-
-function onDown(e,p){
-  if(window.GiochiSATStats) window.GiochiSATStats.recordPlay("puzzle-satelliti");
-  if(p.locked) return;
-  if(cur!==null) return;
-  if(e.isPrimary===false) return;
-
-  startTimer();
-  const q=svgPoint(e);
-  if(!q) return;
-
-  cur=p;
-  activePointerId=e.pointerId;
-  pendingPointerEvent=null;
-
-  p.g.classList.add("drag");
-  p.g.parentNode.appendChild(p.g);
-
-  // Riduce il carico grafico durante il trascinamento.
-  p.g.setAttribute("filter","none");
-
-  try{ board.setPointerCapture(e.pointerId); }catch(_){}
-
-  off.x=q.x-p.tx;
-  off.y=q.y-p.ty;
-  e.preventDefault();
-}
-
-board.addEventListener("pointermove", e=>{
-  if(!cur) return;
-  if(e.pointerId!==activePointerId) return;
-
-  pendingPointerEvent=e;
-
-  if(dragFrame===null){
-    dragFrame=requestAnimationFrame(applyPendingDrag);
-  }
-
-  e.preventDefault();
-},{passive:false});
-
-function finishDrag(e,allowSnap=true){
-  if(!cur) return;
-  if(e && activePointerId!==null && e.pointerId!==activePointerId) return;
-
-  if(dragFrame!==null){
-    cancelAnimationFrame(dragFrame);
-    dragFrame=null;
-  }
-
-  if(pendingPointerEvent){
-    const q=svgPoint(pendingPointerEvent);
-    if(q) setPos(cur, q.x-off.x, q.y-off.y);
-    pendingPointerEvent=null;
-  }
-
-  const p=cur;
-  cur=null;
-
-  p.g.classList.remove("drag");
-  p.g.setAttribute("filter","url(#psh)");
-
-  if(e && activePointerId!==null){
-    try{
-      if(board.hasPointerCapture && board.hasPointerCapture(activePointerId)){
-        board.releasePointerCapture(activePointerId);
-      }
-    }catch(_){}
-  }
-
-  activePointerId=null;
-
-  if(!allowSnap) return;
-
-  const tol=0.34*Math.min(w,h);
-  if(Math.hypot(p.tx,p.ty)<tol){
-    setPos(p,0,0);
-    p.locked=true;
-    p.g.classList.add("locked");
-    const layer=document.getElementById("pieces");
-    layer.insertBefore(p.g,layer.firstChild);
-    locked++;
-    updateCount();
-    pulse(p);
-    if(locked===pieces.length) vinci();
-  }
-}
-
-function onUp(e){ finishDrag(e,true); }
-function onCancel(e){ finishDrag(e,false); }
-
-board.addEventListener("pointerup",onUp);
-board.addEventListener("pointercancel",onCancel);
-board.addEventListener("lostpointercapture",e=>{
-  if(cur && e.pointerId===activePointerId){
-    finishDrag(e,false);
-  }
-});
-
-function pulse(p){ const e=p.g.querySelector(".edge"); e.style.transition="none"; e.setAttribute("stroke","#6ee7b7"); e.setAttribute("stroke-width","2.4");
-  setTimeout(()=>{ e.setAttribute("stroke","rgba(255,255,255,.6)"); e.setAttribute("stroke-width","1.2"); }, 500); }
-function updateCount(){ document.getElementById("count").textContent=locked; document.getElementById("total").textContent=pieces.length; }
-
-function vinci(){
-  const el=stopTimer(); const t=fmt(el);
-  let msg="Completato in "+t;
-  if(best===null || el<best){ best=el; msg+=" — nuovo record!"; } else { msg+=" — record "+fmt(best); }
-  document.getElementById("wintime").textContent=msg;
-  document.querySelectorAll(".pc .edge").forEach(e=>e.setAttribute("stroke","rgba(255,255,255,0)"));
-  document.getElementById("slots").style.display="none";
-  setTimeout(()=>{ document.getElementById("win").classList.add("show"); coriandoli(); }, 350);
-  GiochiSAT.fineGioco("puzzle-satelliti", { punti: el });
-}
-function coriandoli(){ const box=document.getElementById("confetti"); box.innerHTML=""; const col=["#2f6bff","#22c55e","#facc15","#fb7185","#38bdf8"];
-  for(let k=0;k<100;k++){ const c=document.createElement("i"); c.style.left=Math.random()*100+"vw"; c.style.background=col[k%col.length];
-    c.style.animationDuration=(2.4+Math.random()*1.8)+"s"; c.style.animationDelay=(Math.random()*.5)+"s"; c.style.transform="rotate("+(Math.random()*360)+"deg)"; box.appendChild(c);}
-  setTimeout(()=>box.innerHTML="",5000); }
-
-document.getElementById("shuffle").addEventListener("click",()=>{
-  document.getElementById("slots").style.display=""; pieces.forEach(p=>{ p.locked=false; p.g.classList.remove("locked"); });
-  locked=0; updateCount(); resetTimer(); scatter(); });
-document.getElementById("again").addEventListener("click",()=>{ document.getElementById("win").classList.remove("show");
-  document.getElementById("slots").style.display=""; resetTimer(); costruisci(); });
-
-board.addEventListener("contextmenu",e=>e.preventDefault());
-board.addEventListener("dragstart",e=>e.preventDefault());
-
-costruisci();
-</script>
+<script src="gioco.js"></script>
 </body>
 </html>

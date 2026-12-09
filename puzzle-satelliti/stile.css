@@ -1,0 +1,249 @@
+/* =====================================================================
+   PUZZLE DELLA TERRA – aspetto del gioco
+   Le parti comuni (barra in alto, sfondo stellato, caratteri, colori
+   --gs-…) sono in assets/css/giochisat.css; qui c'è solo ciò che
+   riguarda questo gioco.
+
+   INDICE
+     1. Colori e regole di base
+     2. Riga in alto (pezzi a posto · tempo · Rimescola)
+     3. Tavolo del puzzle e pezzi
+     4. Messaggio "Completato!"
+     5. Suggerimento e coriandoli
+     6. Movimento ridotto
+   ===================================================================== */
+
+
+/* =================================================================
+   1. COLORI E REGOLE DI BASE
+   ================================================================= */
+:root {
+  --blu: #2f6bff;           /* pulsante e bordo al passaggio del mouse */
+  --blu-scuro: #b1c0f2;     /* tempo e testi chiari */
+  --verde-scuro: #b0f2c9;   /* numero dei pezzi a posto */
+  --testo: #e8e5f5;
+  --grigio: #bab5d9;        /* testi secondari */
+  --bordo: #3d5f8f;
+}
+
+* { box-sizing: border-box; }
+html,
+body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--gs-testo-font);
+  color: var(--testo);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* colonna centrale della pagina */
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 22px 18px 60px;
+}
+
+
+/* =================================================================
+   2. RIGA IN ALTO
+   ================================================================= */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.count {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--grigio);
+}
+.count b { color: var(--verde-scuro); }
+.count #time { color: var(--blu-scuro); }     /* il tempo è azzurro */
+
+.tools { display: flex; gap: 8px; }
+
+/* pulsante "Rimescola" */
+.tool {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px solid var(--bordo);
+  background: #1c204f;
+  color: var(--testo);
+  border-radius: 12px;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: .12s;
+}
+.tool:hover { border-color: var(--blu); color: var(--blu-scuro); }
+.tool:active { transform: translateY(1px); }
+
+
+/* =================================================================
+   3. TAVOLO DEL PUZZLE E PEZZI
+   Il disegno (SVG) ha in alto la cornice dove vanno i pezzi e in basso
+   la zona dove si trovano mescolati.
+   ================================================================= */
+.board {
+  background: linear-gradient(180deg, #0e1836, #141f4a);
+  border: 2px solid #3d4b8f;
+  border-radius: 22px;
+  padding: 8px;
+  box-shadow: 0 18px 40px rgba(11, 18, 40, 0.4);
+  position: relative;
+  overflow: hidden;
+  /* trascinando i pezzi col dito la pagina non scorre, non si seleziona
+     nulla e non compaiono menu */
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.board svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* il posto vuoto di ogni pezzo: rettangolo tratteggiato */
+.slot {
+  fill: none;
+  stroke: rgba(190, 214, 255, 0.28);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 6;
+}
+
+/* un pezzo */
+.pc { cursor: grab; touch-action: none; }
+.pc.locked { cursor: default; }                /* già incastrato */
+.pc .edge {                                    /* contorno bianco del pezzo */
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1.2;
+}
+.pc.drag { cursor: grabbing; }                 /* mentre lo si trascina */
+
+
+/* =================================================================
+   4. MESSAGGIO "COMPLETATO!"
+   Sta nella metà bassa del tavolo, così il puzzle finito resta visibile.
+   Nascosto; gioco.js aggiunge la classe "show" per mostrarlo.
+   ================================================================= */
+.win {
+  position: absolute;
+  inset: 50% 8px 8px 8px;
+  border-radius: 16px;
+  display: none;
+  place-items: center;
+  text-align: center;
+  background: none;
+  backdrop-filter: none;
+}
+.win.show {
+  display: grid;
+  animation: fadein .4s ease;
+}
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.win .box {
+  background: var(--gs-superficie);
+  border: 1px solid var(--gs-bordo);
+  color: var(--gs-testo);
+  border-radius: 20px;
+  padding: 22px 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  max-width: 80%;
+}
+.win h2 {
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+.win p {
+  color: var(--grigio);
+  font-weight: 700;
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+.win .wintime {                                /* "Completato in 01:23 — nuovo record!" */
+  font-family: var(--gs-titoli-font);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--blu-scuro);
+  margin: 0 0 16px;
+}
+
+/* pulsante "Gioca ancora" */
+.btn {
+  font-family: var(--gs-titoli-font);
+  font-weight: 600;
+  font-size: 17px;
+  border: none;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 13px 22px;
+  color: #ffffff;
+  background: var(--blu);
+  box-shadow: 0 6px 0 #1f4fd6;
+  transition: transform .08s, box-shadow .08s;
+}
+.btn:active {                                  /* effetto "premuto" */
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #1f4fd6;
+}
+
+
+/* =================================================================
+   5. SUGGERIMENTO E CORIANDOLI
+   ================================================================= */
+.hint {
+  margin-top: 12px;
+  color: var(--grigio);
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+.confetti i {
+  position: absolute;
+  top: -14px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: .95;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+
+
+/* =================================================================
+   6. MOVIMENTO RIDOTTO
+   (chi lo ha chiesto nelle impostazioni del dispositivo)
+   ================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
