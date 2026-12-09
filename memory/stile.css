@@ -1,0 +1,342 @@
+/* =====================================================================
+   MEMORY MATCH – stile del gioco
+   Si aggiunge allo stile comune dei Giochi SAT (assets/css/giochisat.css),
+   che dà già sfondo stellato, barra in alto, carattere e colori (--gs-…).
+
+   INDICE
+     1. Colori e misure del gioco
+     2. Pagina e schermate
+     3. Schermata iniziale
+     4. Pulsanti
+     5. Partita: barra in alto e griglia
+     6. Carte
+     7. Fine partita e classifica
+     8. Schermi stretti e movimento ridotto
+   ===================================================================== */
+
+
+/* 1. COLORI E MISURE ------------------------------------------------- */
+:root {
+  --testo-chiaro: #aaccf8;      /* testo azzurro chiaro del gioco */
+  --accento: #2188e8;           /* blu dei pulsanti e del tempo */
+  --pannello: #1c204f;          /* sfondo dei riquadri */
+  --raggio: 18px;               /* arrotondamento delle carte */
+  --ombra: 0 12px 28px rgba(0, 0, 0, .12);
+}
+
+
+/* 2. PAGINA E SCHERMATE -----------------------------------------------
+   Il gioco ha due schermate (iniziale e partita): se ne vede una alla
+   volta, quella con la classe "active". */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--gs-testo-font);
+  color: var(--testo-chiaro);
+}
+
+button,
+input { font: inherit; }
+
+.screen {
+  display: none;
+  /* l'altezza dello schermo meno la barra in alto dei Giochi SAT */
+  min-height: calc(100dvh - var(--gs-alto-barra, 68px) - 60px);
+  padding: 24px;
+}
+.screen.active { display: flex; }
+
+
+/* 3. SCHERMATA INIZIALE ---------------------------------------------- */
+.home {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.home-card {
+  width: min(720px, 100%);
+  background: rgba(28, 32, 79, .72);
+  backdrop-filter: blur(8px);          /* sfoca il cielo dietro il riquadro */
+  border: 1px solid rgba(61, 68, 143, .8);
+  border-radius: 28px;
+  padding: 42px 28px;
+  box-shadow: var(--ombra);
+}
+
+.home-card h1 {
+  margin: 0 0 12px;
+  font-size: clamp(54px, 10vw, 120px); /* cresce con la larghezza, tra 54 e 120 px */
+  line-height: .88;
+  letter-spacing: -.06em;
+}
+
+.subtitle {
+  margin: 0 auto 22px;
+  max-width: 560px;
+  font-size: clamp(18px, 2.6vw, 28px);
+  line-height: 1.4;
+}
+
+.livello-info {                        /* "Facile: 6 coppie da trovare in 90 secondi" */
+  margin: 4px auto 20px;
+  font-weight: 600;
+  color: var(--gs-testo-2);
+}
+
+.status {                              /* messaggi (es. salvataggio in classifica) */
+  min-height: 22px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* 4. PULSANTI -----------------------------------------------------------
+   .primary = pieno blu, .secondary = trasparente con bordo blu */
+.primary,
+.secondary {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+.primary {
+  background: var(--accento);
+  color: #ffffff;
+}
+.secondary {
+  background: transparent;
+  color: var(--accento);
+  border: 3px solid var(--accento);
+}
+.primary:hover,
+.secondary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+
+/* 5. PARTITA: BARRA IN ALTO E GRIGLIA --------------------------------- */
+.game {
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* barra: titolo a sinistra, tempo al centro, pulsanti a destra */
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  background: var(--pannello);
+  border-radius: 22px;
+  padding: 16px 20px;
+  box-shadow: var(--ombra);
+}
+.topbar h2 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 38px);
+}
+
+.timer {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 900;
+  color: var(--accento);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* la griglia: colonne e misura delle carte le decide gioco.js (adattaGriglia) */
+.grid-wrap {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.grid {
+  display: grid;
+  justify-content: center;
+}
+
+
+/* 6. CARTE --------------------------------------------------------------
+   Ogni carta è un pulsante con due facce sovrapposte: il retro e il
+   fronte (l'immagine). Coperta si vede il retro; con la classe "flipped"
+   (girata) o "matched" (coppia trovata) si vede il fronte. */
+.memory-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;                 /* sempre in formato 4:3 */
+  padding: 0;
+  border: 0;
+  border-radius: var(--raggio);
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.memory-card:focus-visible {           /* alone blu per chi usa la tastiera */
+  box-shadow: 0 0 0 4px rgba(33, 136, 232, .42);
+}
+
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;                            /* le due facce occupano lo stesso posto */
+  display: block;
+  overflow: hidden;
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  /* il cambio di faccia avviene a metà del giro (dopo 0,14 s) */
+  transition: opacity 0s linear .14s;
+}
+
+.card-back {
+  display: flex;
+  padding: 0;
+  background: var(--gs-superficie);
+  border: 2px solid rgba(11, 63, 130, .08);
+}
+.card-back img,
+.card-front img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                   /* riempie la faccia senza deformarsi */
+}
+
+.card-front {
+  opacity: 0;                          /* all'inizio il fronte non si vede */
+  background: #2c327d;
+}
+
+/* carta girata o trovata: si vede il fronte, sparisce il retro */
+.memory-card.flipped .card-front,
+.memory-card.matched .card-front { opacity: 1; }
+.memory-card.flipped .card-back,
+.memory-card.matched .card-back { opacity: 0; }
+
+/* il giro: la carta si stringe fino a una linea e si riallarga */
+.memory-card.flipped .card-inner,
+.memory-card.matched .card-inner {
+  animation: gs-gira-carta .28s ease;
+}
+@keyframes gs-gira-carta {
+  0%   { transform: scaleX(1); }
+  50%  { transform: scaleX(.02); }
+  100% { transform: scaleX(1); }
+}
+
+/* coppia trovata: bordo verde e segno di spunta nell'angolo */
+.memory-card.matched .card-front {
+  box-shadow: 0 0 0 4px var(--gs-verde);
+}
+.memory-card.matched::after {
+  content: "✓";
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(28, 32, 79, .92);
+  color: var(--testo-chiaro);
+  font-weight: 900;
+}
+
+
+/* 7. FINE PARTITA E CLASSIFICA ------------------------------------------ */
+/* il velo scuro sopra tutta la pagina */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(0, 0, 0, .58);
+  overflow: auto;
+}
+.modal.active { display: flex; }
+
+/* la scheda con il risultato */
+.modal-box {
+  width: min(520px, 100%);
+  text-align: center;
+  color: #ffffff;
+  background: var(--gs-superficie);
+  border: 1px solid var(--gs-bordo);
+  border-radius: 24px;
+  padding: 30px 24px;
+  box-shadow: var(--ombra);
+}
+.modal-box h3 {
+  margin: 0 0 8px;
+  font-size: 40px;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* classifica dei migliori tempi (solo in Esercitazione) */
+.leaderboard {
+  margin: 20px 0 0;
+  background: rgb(9 11 42 / .5);
+  color: var(--gs-testo);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: left;
+}
+.leaderboard h4 { margin: 0 0 9px; font-size: 18px; }
+.leaderboard ol { margin: 0; padding-left: 28px; }
+.leaderboard li { padding: 5px 2px; }
+.leaderboard strong { float: right; }  /* il tempo, allineato a destra */
+
+.offline-note {
+  font-size: 13px;
+  opacity: .82;
+  margin-top: 10px;
+}
+
+
+/* 8. SCHERMI STRETTI E MOVIMENTO RIDOTTO --------------------------------- */
+@media (max-width: 760px) {
+  .screen { padding: 14px; }
+  .home-card { padding: 32px 18px; }
+  .topbar {                            /* la barra va su più righe, centrata */
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .actions { justify-content: center; }
+}
+
+/* chi ha chiesto meno animazioni non vede il giro delle carte */
+@media (prefers-reduced-motion: reduce) {
+  .memory-card .card-inner { animation: none !important; }
+}
