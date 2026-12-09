@@ -11,9 +11,9 @@ Servizio Attività Produttive e Controlli di ARPA Lazio.
 - **Home**: tre scelte, come nello schizzo di progetto.
   - **Modalità sfida**: si sceglie la difficoltà, il sito estrae a caso alcuni
     giochi singleplayer da completare uno dopo l'altro entro un tempo limite.
-    Ogni gioco dà **punti** (vedi sotto). Chi finisce tutto in tempo
-    **costruisce il suo satellite** e riceve un **attestato** da scaricare o
-    condividere (formato delle storie di Instagram).
+    Ogni gioco dà **punti** (vedi sotto). Chi arriva alla fine con i punti
+    minimi **costruisce il suo satellite** e riceve un **attestato** da
+    scaricare o condividere (formato delle storie di Instagram).
   - **Esercitati → Singleplayer**: i giochi della sfida, uno alla volta
     (tra questi il **Quizzone** da giocare da soli, che ha preso il posto di
     Osserva la Terra).
@@ -126,6 +126,9 @@ eliminare quando nessun QR o link li usa più.
   (`single` o `multi`). Le pagine di Esercitazione si costruiscono da qui.
 - **Punti della sfida** (`punti`): quanto vale ogni gioco, i punti per
   minuto avanzato e il moltiplicatore di ogni difficoltà (vedi sotto).
+- **Punti minimi per l'attestato** (`sfida` → `puntiMinimiAttestato`): sotto
+  questa soglia, a fine sfida niente satellite né attestato. Ora è 0 (lo
+  ricevono tutti), valore per le prove.
 - **Attestato** (`attestato`): intestazione, hashtag, testo del riquadro del
   satellite e metallo per difficoltà (bronzo, argento, oro).
 - **Video della Terra** (`terraVideo`): file, misure del render (pianeta,
@@ -145,7 +148,7 @@ eliminare quando nessun QR o link li usa più.
 | Memory | 80 |
 | Puzzle della Terra, Prato stellato | 60 |
 
-- un gioco saltato vale 0;
+- un gioco saltato, perso o lasciato a metà vale 0 (ogni gioco si fa una volta sola);
 - nei giochi a risposte (Quizzone, Missione satellite, Il sensore giusto) si
   prende la parte delle risposte giuste al primo colpo (4 su 5 = 4/5 dei
   punti); in Parole in orbita la parte delle parole trovate, con tutti i
@@ -155,9 +158,12 @@ eliminare quando nessun QR o link li usa più.
   Difficile ×2.
 
 Dopo ogni gioco la finestra dice quanti punti si sono guadagnati; la pagina
-del risultato mostra il totale e i punti gioco per gioco. Se la sfida è
-completata, da lì si può solo andare avanti a costruire il satellite (niente
-"Nuova sfida").
+del risultato mostra il totale e i punti gioco per gioco. Con almeno i
+punti minimi (`config.js` → `sfida` → `puntiMinimiAttestato`) compare
+**Costruisci il tuo satellite**; sotto la soglia la pagina dice che non sono
+stati accumulati abbastanza punti per l'attestato. Una sfida abbandonata non
+dà l'attestato. Se la sfida è completata in tempo, da lì si può solo andare
+avanti a costruire il satellite (niente "Nuova sfida").
 
 **Nella sfida i giochi sono solo per un giocatore**: niente inviti a sfide a
 due (Il sensore giusto), e in Memory niente classifica pubblica (resta in
@@ -165,7 +171,7 @@ Esercitazione). Il soprannome è quello
 scelto all'inizio: i giochi lo ritrovano anche ricaricando la pagina, e se lo
 si cambia dalla barra in alto cambia anche sull'attestato.
 
-**Il tuo satellite**: chi completa la sfida sceglie, per ogni parte del
+**Il tuo satellite**: chi ha diritto all'attestato sceglie, per ogni parte del
 satellite (corpo, decorazione, pannelli solari, antenna, strumento, luci),
 il pezzo e il colore, oppure preme **Casuale**. Il colore è uno di quelli
 proposti oppure un **colore esatto**: il pulsante apre un selettore HSV

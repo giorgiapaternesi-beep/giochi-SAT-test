@@ -64,13 +64,18 @@
   if (s.stato === "in_corso") { location.replace("../"); return; }
   var titoli = { vinta: "Sfida completata!", finita: "Sfida finita", scaduta: "Tempo scaduto", abbandonata: "Sfida abbandonata" };
   var testi = {
-    vinta: "Bravissimo" + (s.nome ? ", " + s.nome : "") + "! Hai completato tutti i giochi in tempo: ora costruisci il tuo satellite e ritira l'attestato.",
-    finita: "Hai finito i giochi, ma qualcuno è stato saltato o non completato: per la ricompensa vanno completati tutti.",
-    scaduta: "Il tempo è finito prima dell'ultimo gioco. Riprova, puoi farcela!",
+    vinta: "Bravissimo" + (s.nome ? ", " + s.nome : "") + "! Hai completato tutti i giochi in tempo.",
+    finita: "Hai finito i giochi, ma qualcuno è stato saltato o non completato.",
+    scaduta: "Il tempo è finito prima dell'ultimo gioco.",
     abbandonata: "Hai lasciato la sfida a metà. Quando vuoi, puoi ricominciare."
   };
+  /* satellite e attestato: servono i punti minimi (config.js → sfida.puntiMinimiAttestato) */
+  var premio = G.sfida.ricompensa(s);
+  var frasePremio = !premio.finita ? "" : premio.ottenuta
+    ? " Ora costruisci il tuo satellite e ritira l'attestato."
+    : " Non hai accumulato abbastanza punti per ricevere l'attestato: ne servivano almeno " + G.punti.formato(premio.minimo) + ".";
   document.getElementById("titolo").textContent = titoli[s.stato] || "Sfida";
-  document.getElementById("sottotitolo").textContent = testi[s.stato] || "";
+  document.getElementById("sottotitolo").textContent = (testi[s.stato] || "") + frasePremio;
 
   var conto = G.punti.conto(s), nomeDiff = (G.sfida.regole()[s.difficolta] || {}).nome || s.difficolta;
   document.getElementById("totale").classList.remove("gs-nascosto");
@@ -97,11 +102,9 @@
     nota.textContent = "Difficoltà " + nomeDiff.toLowerCase() + ": i punti sono moltiplicati per " + String(conto.moltiplicatore).replace(".", ",") + ".";
     nota.classList.remove("gs-nascosto");
   }
-  /* sfida completata: si va solo avanti, a costruire il satellite */
-  if (s.stato === "vinta") {
-    document.getElementById("ricompensa").classList.remove("gs-nascosto");
-    document.getElementById("nuova").classList.add("gs-nascosto");
-  }
+  /* punti sufficienti: si va a costruire il satellite (dopo una sfida completata, solo quello) */
+  if (premio.ottenuta) document.getElementById("ricompensa").classList.remove("gs-nascosto");
+  if (premio.ottenuta && s.stato === "vinta") document.getElementById("nuova").classList.add("gs-nascosto");
 })();
 </script>
 </body>

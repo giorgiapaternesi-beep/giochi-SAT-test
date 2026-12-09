@@ -100,6 +100,10 @@ window.GIOCHISAT_CONFIG = Object.freeze({
      VALORI DA PLAY TESTING: tutti i giochi e tempo abbondante.
      Abbassarli quando si saranno misurati i tempi reali. */
   sfida: {
+    /* ★ Punti minimi a fine sfida per costruire il satellite e ricevere
+       l'attestato. 0 = sempre, con qualunque punteggio (valore per le prove).
+       Una sfida abbandonata non dà mai l'attestato. */
+    puntiMinimiAttestato: 0,
     difficolta: {
       facile:    { nome: "Facile",    giochi: 8, minuti: 60, descrizione: "Pochi pezzi e coppie, domande facili, tempi larghi e nessun conto alla rovescia nei quiz." },
       media:     { nome: "Media",     giochi: 8, minuti: 60, descrizione: "Griglie più grandi, domande un po' più impegnative e un po' di tempo nei quiz." },

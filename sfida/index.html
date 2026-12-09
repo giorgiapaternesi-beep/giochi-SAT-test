@@ -51,7 +51,7 @@
 
   <form id="modulo" novalidate>
     <section class="intro"><h2>Pronto al decollo?</h2>
-      <p>Ti aspettano alcuni giochi estratti a caso, da completare uno dopo l'altro entro il tempo limite. Se ce la fai, costruisci il tuo satellite e ricevi un attestato da condividere.</p></section>
+      <p>Ti aspettano alcuni giochi estratti a caso, da completare uno dopo l'altro entro il tempo limite. <span id="testo-premio">Alla fine costruisci il tuo satellite e ricevi un attestato da condividere.</span></p></section>
 
     <fieldset class="difficolta">
       <legend>Scegli la difficoltà</legend>
@@ -72,7 +72,8 @@
       <ul>
         <li>I giochi vengono estratti a caso tra quelli singleplayer.</li>
         <li>Il tempo è unico per tutta la sfida e scorre anche tra un gioco e l'altro.</li>
-        <li>Ogni gioco si fa una volta sola: se lo salti, lo perdi o lo lasci a metà (anche ricaricando la pagina) vale 0 punti e passi al successivo. La ricompensa arriva solo completandoli tutti.</li>
+        <li>Ogni gioco si fa una volta sola: se lo salti, lo perdi o lo lasci a metà (anche ricaricando la pagina) vale 0 punti e passi al successivo.</li>
+        <li id="regola-premio">Alla fine costruisci il tuo satellite e ricevi l'attestato.</li>
         <li>Ogni gioco completato vale punti: di più i giochi a domande, soprattutto il Quizzone (contano le risposte giuste al primo colpo), meno quelli più semplici come Puzzle e Prato stellato.</li>
         <li id="regola-punti">Se finisci in tempo, ogni minuto avanzato vale altri punti, e la difficoltà moltiplica tutto.</li>
         <li>Puoi abbandonare in qualsiasi momento dalla barra in alto.</li>
@@ -93,6 +94,13 @@
       '<b>' + G.testo(r.nome) + '</b><span class="dati">' + r.giochi + ' giochi, ' + r.minuti + ' minuti</span>' +
       '<span class="descr">' + G.testo(r.descrizione || "") + '</span></label>';
   }).join("");
+
+  /* punti minimi per l'attestato (config.js → sfida.puntiMinimiAttestato) */
+  var minimo = G.sfida.puntiMinimi();
+  if (minimo) {
+    document.getElementById("testo-premio").textContent = "Se alla fine hai almeno " + G.punti.formato(minimo) + " punti, costruisci il tuo satellite e ricevi un attestato da condividere.";
+    document.getElementById("regola-premio").textContent = "Con almeno " + G.punti.formato(minimo) + " punti a fine sfida costruisci il tuo satellite e ricevi l'attestato.";
+  }
 
   /* regola dei punti con i numeri di config.js */
   var P = G.punti.regole(), m = P.difficolta || {};

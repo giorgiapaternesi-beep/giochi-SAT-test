@@ -269,7 +269,19 @@
     annulla: function () { chiudiSfida("abbandonata"); },
     /* aggiunge dati alla sfida salvata (es. il satellite costruito) */
     annota: function (campi) { var s = leggiSfida(); if (!s) return null; Object.keys(campi).forEach(function (k) { s[k] = campi[k]; }); scriviSfida(s); return s; },
-    risultato: function () { return url("sfida/risultato/"); }
+    risultato: function () { return url("sfida/risultato/"); },
+    /* punti minimi per satellite e attestato (config.js → sfida.puntiMinimiAttestato) */
+    puntiMinimi: function () { return Math.max(0, Number((CFG.sfida || {}).puntiMinimiAttestato) || 0); },
+    /* La ricompensa (satellite e attestato) arriva a fine sfida, finita o a
+       tempo scaduto, con almeno i punti minimi; non se la sfida è abbandonata.
+       → { ottenuta, punti, minimo, finita } */
+    ricompensa: function (s) {
+      s = s || leggiSfida();
+      var minimo = sfida.puntiMinimi();
+      var finita = !!s && s.stato !== "in_corso" && s.stato !== "abbandonata";
+      var totale = s ? punti.conto(s).totale : 0;
+      return { ottenuta: finita && totale >= minimo, punti: totale, minimo: minimo, finita: finita };
+    }
   };
 
   /* Nei giochi della sfida il soprannome è quello scelto all'inizio: i giochi e la
@@ -438,7 +450,7 @@
     if (barraEl) barraEl.after(h); else document.body.prepend(h);
     var tempo = h.querySelector(".gs-hud-tempo");
     h.querySelector('[data-azione="salta"]').addEventListener("click", function () {
-      dialogo({ titolo: "Saltare questo gioco?", testo: "Il gioco vale 0 punti e passi al prossimo. Per la ricompensa vanno completati tutti i giochi.",
+      dialogo({ titolo: "Saltare questo gioco?", testo: "Il gioco vale 0 punti e passi al prossimo.",
         azioni: [{ id: "no", etichetta: "Continua a giocare", secondario: true }, { id: "si", etichetta: "Salta" }] })
         .then(function (r) { if (r === "si") vaiAvanti(registra("saltato")); });
     });

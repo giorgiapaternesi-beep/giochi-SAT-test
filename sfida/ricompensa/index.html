@@ -29,7 +29,7 @@
   <!-- chi non ha vinto una sfida -->
   <section class="gs-scheda rc-vuota gs-nascosto" id="nessuna">
     <h2>Nessuna ricompensa, per ora</h2>
-    <p>La ricompensa si ottiene completando tutti i giochi di una sfida entro il tempo.</p>
+    <p id="nessuna-testo">Il satellite e l'attestato si ottengono arrivando alla fine di una sfida.</p>
     <a class="gs-btn" href="../">Vai alla sfida</a>
   </section>
 
@@ -61,7 +61,16 @@
 (function () {
   var G = GiochiSAT, S = GiochiSATSatellite, s = G.sfida.stato();
   var $ = function (id) { return document.getElementById(id); };
-  if (!s || s.stato !== "vinta") { $("nessuna").classList.remove("gs-nascosto"); return; }
+  var premio = G.sfida.ricompensa(s);
+  if (!premio.ottenuta) {
+    $("nessuna-testo").textContent = premio.finita
+      ? "Non hai accumulato abbastanza punti per ricevere l'attestato: ne servivano almeno " + G.punti.formato(premio.minimo) +
+        ", ne hai fatti " + G.punti.formato(premio.punti) + "."
+      : "Il satellite e l'attestato si ottengono arrivando alla fine di una sfida" +
+        (premio.minimo ? " con almeno " + G.punti.formato(premio.minimo) + " punti." : ".");
+    $("nessuna").classList.remove("gs-nascosto");
+    return;
+  }
 
   var scelte = S.valide(s.satellite), file = null;
 
