@@ -1,44 +1,22 @@
 <!doctype html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT-Doku - Giochi SAT</title>
 <script src="../assets/config.js"></script>
 <link rel="stylesheet" href="../assets/css/giochisat.css">
+<link rel="stylesheet" href="stile.css">
 <script src="../assets/js/giochisat.js"></script>
-
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>SAT-Doku - Giochi SAT</title>
-  <style>
-    :root{--blu:#2f6bff;--blu-scuro:#b1c0f2;--testo:#e8e5f5;--grigio:#bab5d9;--bordo:#3d648f;--verde:#15803d;--rosso:#dc2626}
-    *{box-sizing:border-box}html,body{margin:0;padding:0}
-    body{font-family:var(--gs-testo-font);color:var(--testo);min-height:100vh;-webkit-font-smoothing:antialiased}
-    button{font:inherit}.wrap{max-width:660px;margin:0 auto;padding:18px 14px 42px}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-    .identity{display:flex;align-items:center;gap:12px}.mark{width:50px;height:50px;flex:0 0 auto}.top h1{margin:0;color:#b1d2f1;font-size:clamp(27px,7vw,38px);line-height:1}.top p{margin:4px 0 0;color:var(--grigio);font-size:14px;font-weight:700}
-    .home{color:var(--blu-scuro);background:#1c204f;border:2px solid var(--bordo);border-radius:12px;padding:9px 12px;text-decoration:none;font-size:14px;font-weight:800;white-space:nowrap}
-    .card{background:#1c204f;border:2px solid var(--bordo);border-radius:22px;padding:18px;box-shadow:0 14px 34px rgba(38,78,120,0.12)}
-    .status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:13px;font-weight:800}.status span{color:var(--grigio)}.status b{color:var(--blu-scuro)}
-    .board{width:min(100%,560px);aspect-ratio:1;margin:0 auto;display:grid;border:3px solid #173d70;border-radius:14px;overflow:hidden;background:#1c204f;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-    .cell{position:relative;border:0;border-right:1px solid rgba(23,61,112,0.32);border-bottom:1px solid rgba(23,61,112,0.32);padding:0;display:grid;place-items:center;cursor:pointer;color:#e8e5f5;-webkit-tap-highlight-color:transparent}
-    .cell.last-col{border-right:0}.cell.last-row{border-bottom:0}.cell:focus-visible{outline:4px solid #facc15;outline-offset:-4px;z-index:2}.cell.conflict{box-shadow:inset 0 0 0 4px var(--rosso);background:#681e1e!important}.cell.hinted{animation:pulse .75s ease 2}
-    .x{font-size:clamp(19px,6.8vw,38px);font-weight:800;line-height:1;color:rgba(184,207,235,0.58)}
-    .sat{width:78%;height:78%;filter:drop-shadow(0 2px 2px rgba(9,30,66,.25))}.sat .panel{fill:#2563a9}.sat .grid{stroke:#a8d3ff;stroke-width:1}.sat .body{fill:#f6c453;stroke:#805a10;stroke-width:1.5}.sat .dish{fill:#f2f6fb;stroke:#52657b;stroke-width:1.4}.sat .arm{stroke:#52657b;stroke-width:2.2;stroke-linecap:round}
-    .legend{margin:14px 0 0;color:var(--grigio);font-size:14px;line-height:1.45;text-align:center}.legend strong{color:var(--testo)}
-    .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}.btn{border:0;border-radius:13px;padding:12px 8px;font-weight:800;cursor:pointer}.primary{background:var(--blu);color:#ffffff;box-shadow:0 4px 0 #1f4fd6}.secondary{background:#1c204f;color:var(--blu-scuro);border:2px solid var(--bordo)}.btn:active{transform:translateY(2px)}
-    .message{min-height:24px;margin:12px 0 0;text-align:center;font-weight:800;color:var(--rosso)}.message.good{color:var(--verde)}
-    dialog{border:0;border-radius:22px;padding:0;width:min(92vw,500px);color:var(--testo);box-shadow:0 24px 70px rgba(10,34,70,0.35)}dialog::backdrop{background:rgba(15,35,62,0.58)}.modal{padding:24px}.modal h2{margin:0 0 12px;color:#b1d2f1}.modal ul{padding-left:22px;line-height:1.55}.modal .btn{width:100%;margin-top:5px}
-    .win{position:fixed;inset:0;display:none;place-items:center;padding:18px;background:rgba(15,35,62,0.62);z-index:10}.win.show{display:grid}.winbox{width:min(92vw,440px);background:#1c204f;border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,0.3)}.win h2{font-size:30px;color:var(--blu-scuro);margin:0 0 8px}.win p{color:var(--grigio);font-weight:700;line-height:1.45}.win .btn{width:100%;font-size:17px;margin-top:8px}
-    .chooser{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:16px;background:rgba(17,46,82,0.65)}.chooser.hidden{display:none}.choosebox{width:min(94vw,500px);background:#1c204f;border-radius:24px;padding:25px;box-shadow:0 25px 70px rgba(0,0,0,0.3);text-align:center}.choosebox h2{margin:0 0 8px;color:var(--blu-scuro);font-size:28px}.choosebox p{color:var(--grigio);line-height:1.45;margin:0 0 18px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:11px}.levelBtn{border:2px solid var(--bordo);border-radius:17px;background:#1d2254;padding:17px 10px;color:var(--blu-scuro);cursor:pointer}.levelBtn strong{display:block;font-size:19px;margin-bottom:5px}.levelBtn span{font-size:13px;color:var(--grigio);font-weight:700}.levelBtn:hover,.levelBtn:focus-visible{border-color:var(--blu);outline:none}
-    @keyframes pulse{50%{box-shadow:inset 0 0 0 5px #facc15;transform:scale(.93)}}
-    @media(max-width:460px){.wrap{padding:12px 9px 30px}.top{align-items:flex-start}.mark{width:43px;height:43px}.top p{font-size:12px}.home{padding:8px 9px}.card{padding:11px;border-radius:18px}.legend{font-size:13px}.status{font-size:14px}.levels{grid-template-columns:1fr}.choosebox{padding:20px}}
-    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  
-/* regole sempre visibili sopra la griglia */
-.regole{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 12px;padding:0}
-.regole li{padding:4px 11px;border-radius:999px;background:var(--gs-superficie-2);color:var(--gs-testo);font-size:13px;font-weight:600}
-.regole b{color:var(--gs-colore)}
-</style>
-  <script src="../assets/game-stats.js" defer></script>
+<script src="../assets/game-stats.js" defer></script>
+<!--
+  SAT-DOKU da giocare da soli.
+  Questa pagina contiene solo la struttura (griglia, pulsanti, finestre).
+    stile.css → aspetto del gioco
+    gioco.js  → funzionamento del gioco (e gli schemi delle griglie)
+  Le parti comuni a tutti i giochi (barra in alto, sfondo stellato,
+  difficoltà, sfida) sono in assets/.
+-->
 </head>
 <body class="gs" data-gioco="sat-doku" style="--gs-colore:#29C7D9">
 <header class="gs-barra">
@@ -51,24 +29,24 @@
   <main class="wrap">
 
     <section class="card">
+      <!-- riga di stato: livello · satelliti messi · tempo -->
       <div class="status"><span id="levelLabel">Scegli il livello</span><span>Satelliti <b id="count">0</b>/<b id="target">–</b></span><span>Tempo <b id="time">00:00</b></span></div>
       <ul class="regole" aria-label="Regole">
         <li>1 satellite per <b>riga</b></li><li>1 per <b>colonna</b></li><li>1 per <b>area colorata</b></li><li>mai <b>vicini</b>, nemmeno in diagonale</li>
       </ul>
+      <!-- la griglia: le caselle le crea gioco.js -->
       <div class="board" id="board" role="grid" aria-label="Griglia SAT-Doku"></div>
       <p class="legend"><strong>Tocca una casella:</strong> una volta per la X, due per il satellite, tre per cancellare.</p>
       <div class="actions">
         <button class="btn secondary" id="rules">Istruzioni</button>
         <button class="btn secondary" id="hint">Suggerimento</button>
         <button class="btn primary" id="newGame" data-gs-esercitazione>Nuova partita</button>
-        <button class="btn secondary" id="changeLevel" data-gs-esercitazione>Cambia livello</button>
       </div>
       <p class="message" id="message" aria-live="polite"></p>
     </section>
   </main>
 
-  <div class="chooser" id="chooser"><div class="choosebox"><h2>Scegli il livello</h2><p>Posiziona un satellite in ogni riga, colonna e area colorata.</p><div class="levels"><button class="levelBtn" data-mode="base"><strong>Livello base</strong><span>Griglia 4×4 · 4 satelliti</span></button><button class="levelBtn" data-mode="advanced"><strong>Livello avanzato</strong><span>Griglia 5×5 · 5 satelliti</span></button></div></div></div>
-
+  <!-- finestra delle istruzioni -->
   <dialog id="rulesDialog">
     <div class="modal">
       <h2>Come si gioca</h2>
@@ -83,10 +61,12 @@
     </div>
   </dialog>
 
+  <!-- finestra di vittoria (gioco.js la mostra a schema completato) -->
   <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
     <div class="winbox"><h2 id="winTitle">Missione completata!</h2><p id="winText"></p><button class="btn primary" id="again" data-gs-esercitazione>Gioca ancora</button></div>
   </div>
 
+  <!-- disegno del satellite, copiato da gioco.js in ogni casella con il satellite -->
   <template id="satellite">
     <svg class="sat" viewBox="0 0 64 48" aria-hidden="true">
       <g class="grid"><rect class="panel" x="1" y="14" width="19" height="20" rx="2"/><path d="M7 14v20m7-20v20M1 21h19m-19 7h19"/><rect class="panel" x="44" y="14" width="19" height="20" rx="2"/><path d="M50 14v20m7-20v20m-13-13h19m-19 7h19"/></g>
@@ -94,70 +74,6 @@
     </svg>
   </template>
 
-  <script>
-  (()=>{
-    "use strict";
-    const PUZZLES={
-      base:[
-        {r:["AABB","AABB","CDDB","DDDD"],s:[1,3,0,2]},
-        {r:["CAAA","CAAB","CCCB","CCDB"],s:[1,3,0,2]},
-        {r:["AAAB","ACCB","CCCD","CCDD"],s:[1,3,0,2]},
-        {r:["BAAA","BBCA","BBCC","DDDC"],s:[2,0,3,1]},
-        {r:["BAAA","BBAA","BBCC","BDCC"],s:[2,0,3,1]},
-        {r:["AABB","AABB","CDBB","CDDD"],s:[1,3,0,2]},
-        {r:["AAAA","BBCC","DDCC","DDDC"],s:[2,0,3,1]},
-        {r:["BBAC","BBBC","BCCC","BDCC"],s:[2,0,3,1]}
-      ],
-      advanced:[
-        {r:["ACCBB","CCBBB","CCCBB","ECEDD","EEEED"],s:[0,3,1,4,2]},
-        {r:["AABBB","AABBB","CBBBB","BBBBD","EEEDD"],s:[1,3,0,4,2]},
-        {r:["CCABB","CCBBB","CCDDD","CCDDD","CEEED"],s:[2,4,0,3,1]},
-        {r:["CCAAA","CCCBB","ECDDD","ECCDD","EEDDD"],s:[2,4,1,3,0]},
-        {r:["AAABB","AAAAB","CCCBB","DCCEB","CCCEE"],s:[1,4,2,0,3]},
-        {r:["BBAAA","BBCDD","BBCDD","EEEED","EEEED"],s:[3,0,2,4,1]},
-        {r:["BBBAA","BBBBA","DBECA","DBEEE","DEEEE"],s:[4,1,3,0,2]},
-        {r:["BBAAC","BBBBC","BBBBC","DEEBC","EEEEC"],s:[3,1,4,0,2]}
-      ]
-    };
-    const COLORS={A:"#fde68a",B:"#bfdbfe",C:"#bbf7d0",D:"#fecdd3",E:"#ddd6fe",F:"#fed7aa"};
-    const board=document.getElementById("board"), message=document.getElementById("message"), count=document.getElementById("count"), time=document.getElementById("time");
-    let mode="base",n=4,puzzle,states=[],started=0,timer=null,last={base:-1,advanced:-1},finished=false,hints=0;
-    const satMarkup=document.getElementById("satellite").innerHTML;
-    function format(ms){const s=Math.floor(ms/1000),m=Math.floor(s/60);return String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-    function startTimer(){if(started||finished)return;started=Date.now();timer=setInterval(()=>time.textContent=format(Date.now()-started),250);if(window.GiochiSATStats)window.GiochiSATStats.recordPlay("sat-doku")}
-    function stopTimer(){if(timer)clearInterval(timer);timer=null;return started?Date.now()-started:0}
-    function setMessage(text,good=false){message.textContent=text;message.classList.toggle("good",good)}
-    /* perché due satelliti sono in conflitto: una voce per ogni regola */
-    const MOTIVI={riga:"due satelliti sono sulla stessa riga",colonna:"due satelliti sono sulla stessa colonna",area:"due satelliti sono nella stessa area colorata",vicini:"due satelliti si toccano in diagonale: sono troppo vicini e si disturbano"};
-    function spiegaConflitto(motivi){return "Attenzione: "+[...motivi].map(m=>MOTIVI[m]).join("; ")+"."}
-    function render(){
-      const queens=[];states.forEach((v,i)=>{if(v===2)queens.push(i)});
-      const bad=new Set(),motivi=new Set();
-      for(let a=0;a<queens.length;a++)for(let b=a+1;b<queens.length;b++){
-        const i=queens[a],j=queens[b],r1=Math.floor(i/n),c1=i%n,r2=Math.floor(j/n),c2=j%n;
-        const motivo=r1===r2?"riga":c1===c2?"colonna":puzzle.r[r1][c1]===puzzle.r[r2][c2]?"area":(Math.abs(r1-r2)===1&&Math.abs(c1-c2)===1)?"vicini":"";
-        if(motivo){bad.add(i);bad.add(j);motivi.add(motivo)}
-      }
-      [...board.children].forEach((cell,i)=>{cell.innerHTML=states[i]===1?'<span class="x">×</span>':states[i]===2?satMarkup:"";cell.classList.toggle("conflict",bad.has(i));cell.setAttribute("aria-label",`Riga ${Math.floor(i/n)+1}, colonna ${i%n+1}: ${states[i]===1?'esclusa':states[i]===2?'satellite':'vuota'}`)});
-      count.textContent=queens.length;
-      if(bad.size)setMessage(spiegaConflitto(motivi));else if(!finished)setMessage(queens.length===n?"Controllo della costellazione…":"");
-      if(queens.length===n&&!bad.size&&!finished)win();
-    }
-    function win(){finished=true;const elapsed=stopTimer();time.textContent=format(elapsed);setMessage("Schema completato correttamente!",true);document.getElementById("winText").textContent=`Hai posizionato tutti i satelliti in ${format(elapsed)}${hints?` usando ${hints} ${hints===1?'suggerimento':'suggerimenti'}`:" senza suggerimenti"}.`;setTimeout(()=>document.getElementById("win").classList.add("show"),250);GiochiSAT.fineGioco("sat-doku",{punti:elapsed})}
-    function choosePuzzle(){const arr=PUZZLES[mode];let next;do{next=Math.floor(Math.random()*arr.length)}while(arr.length>1&&next===last[mode]);last[mode]=next;puzzle=arr[next]}
-    function newGame(){stopTimer();n=mode==="base"?4:5;choosePuzzle();states=Array(n*n).fill(0);started=0;finished=false;hints=0;time.textContent="00:00";count.textContent="0";document.getElementById("target").textContent=n;document.getElementById("levelLabel").textContent=mode==="base"?"Livello base · 4×4":"Livello avanzato · 5×5";setMessage("");document.getElementById("win").classList.remove("show");board.innerHTML="";board.style.gridTemplateColumns=`repeat(${n},1fr)`;board.setAttribute("aria-label",`Griglia SAT-Doku ${n} per ${n}`);
-      for(let i=0;i<n*n;i++){const r=Math.floor(i/n),c=i%n,cell=document.createElement("button");cell.type="button";cell.className="cell"+(c===n-1?" last-col":"")+(r===n-1?" last-row":"");cell.style.background=COLORS[puzzle.r[r][c]];cell.setAttribute("role","gridcell");cell.addEventListener("click",()=>{if(finished)return;startTimer();states[i]=(states[i]+1)%3;render()});board.appendChild(cell)}render()}
-    function startLevel(selected){mode=selected;document.getElementById("chooser").classList.add("hidden");newGame()}
-    function hint(){if(finished)return;startTimer();const candidates=[];for(let r=0;r<n;r++){const i=r*n+puzzle.s[r];if(states[i]!==2)candidates.push(i)}if(!candidates.length)return;const i=candidates[Math.floor(Math.random()*candidates.length)];states[i]=2;hints++;render();const cell=board.children[i];cell.classList.remove("hinted");void cell.offsetWidth;cell.classList.add("hinted");setMessage("Il satellite suggerito è evidenziato.",true)}
-    document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=()=>startLevel(button.dataset.mode));document.getElementById("newGame").onclick=newGame;document.getElementById("again").onclick=newGame;document.getElementById("hint").onclick=hint;document.getElementById("changeLevel").onclick=()=>{stopTimer();document.getElementById("chooser").classList.remove("hidden")};
-    const dialog=document.getElementById("rulesDialog");document.getElementById("rules").onclick=()=>dialog.showModal();document.getElementById("closeRules").onclick=()=>dialog.close();dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-  (function () {                              // difficoltà: griglia e suggerimenti (vedi assets/config.js)
-  const livello = GiochiSAT.difficolta.parametri("sat-doku") || { griglia: "base", suggerimenti: true };
-  startLevel(livello.griglia);
-  const cambia = document.getElementById("changeLevel"); if (cambia) cambia.hidden = true;
-  const aiuto = document.getElementById("hint"); if (aiuto && !livello.suggerimenti) aiuto.hidden = true;
-})();
-})();
-  </script>
+  <script src="gioco.js"></script>
 </body>
 </html>
