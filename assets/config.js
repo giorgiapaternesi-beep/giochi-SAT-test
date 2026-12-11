@@ -145,6 +145,15 @@ window.GIOCHISAT_CONFIG = Object.freeze({
     metallo: { facile: "bronzo", media: "argento", difficile: "oro" }
   },
 
+  /* --- Quizzone Live (eventi) ------------------------------------------
+     Codice della partita nel database (uguale per giocatori, regia e
+     monitor) e indirizzo della pagina dei giocatori, mostrato dal monitor
+     nel QR code. */
+  quizzoneLive: {
+    sessione: "ARPA2026",
+    indirizzoGiocatori: "https://arpalaziosat.github.io/giochiSAT/quizzone/"
+  },
+
   /* --- Memory: immagine del retro delle carte (segnaposto da sostituire) */
   memory: { retro: "assets/memory/retro.svg" },
 

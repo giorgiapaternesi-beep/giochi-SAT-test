@@ -1,0 +1,195 @@
+/* =====================================================================
+   QUIZZONE LIVE – REGIA (pannello di chi conduce l'evento)
+   Le parti comuni (barra in alto, sfondo stellato, caratteri, colori
+   --gs-…) sono in assets/css/giochisat.css; qui c'è solo la regia.
+
+   INDICE
+     1. Colori e regole di base
+     2. Password
+     3. Stato della partita
+     4. Configurazione (modalità e tempi)
+     5. Pulsanti e messaggi
+     6. Domanda in corso e link utili
+     7. Schermi stretti
+   ===================================================================== */
+
+
+/* =================================================================
+   1. COLORI E REGOLE DI BASE
+   ================================================================= */
+:root {
+  --blu: #1d4ed8;           /* pulsanti e numeri */
+  --rosso: #dc2626;         /* "Termina Quizzone" */
+  --testo: #b8ceea;
+  --muted: #bab5d9;         /* testi secondari */
+  --bordo: #3d638f;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--gs-testo-font);
+  color: var(--testo);
+  min-height: 100vh;
+}
+
+/* colonna centrale della pagina */
+.wrap {
+  max-width: 920px;
+  margin: auto;
+  padding: 22px 18px;
+}
+
+/* un riquadro per ogni parte del pannello */
+.card {
+  background: #1c204f;
+  border: 1.5px solid var(--bordo);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 14px 35px rgba(39, 77, 120, 0.1);
+  margin-bottom: 16px;
+}
+
+
+/* =================================================================
+   2. PASSWORD
+   ================================================================= */
+.password {                          /* campo · "Mostra" */
+  display: flex;
+  gap: 10px;
+}
+.password input,
+.settings select {
+  flex: 1;
+  border: 2px solid var(--bordo);
+  border-radius: 14px;
+  padding: 12px;
+  font: 700 16px var(--gs-testo-font);
+  background: #1c204f;
+}
+
+
+/* =================================================================
+   3. STATO DELLA PARTITA
+   Modalità · stato · domanda · partecipanti · risposte
+   ================================================================= */
+.status {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.s {
+  background: #1e2255;
+  border: 1.5px solid var(--bordo);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+.s b {
+  display: block;
+  font: 700 25px var(--gs-titoli-font);
+  color: var(--blu);
+}
+.s span {
+  font-weight: 800;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* =================================================================
+   4. CONFIGURAZIONE (modalità e tempi)
+   ================================================================= */
+.settings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.field {                             /* etichetta sopra la scelta */
+  display: grid;
+  gap: 6px;
+}
+.field label {
+  font-weight: 800;
+  color: var(--muted);
+  font-size: 13px;
+}
+#saveSettings { margin-top: 15px; }
+
+
+/* =================================================================
+   5. PULSANTI E MESSAGGI
+   ================================================================= */
+.grid {                              /* i quattro comandi, su due colonne */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.btn {
+  border: 0;
+  border-radius: 16px;
+  padding: 15px 18px;
+  font: 700 17px var(--gs-titoli-font);
+  cursor: pointer;
+  background: var(--blu);
+  color: #ffffff;
+}
+.btn.red { background: var(--rosso); }
+.btn.gray { background: #64748b; }
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* messaggi: blu (normale), arancio (avviso), rosso (errore) */
+.msg {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #1c3b5f;
+  color: #b1c0f2;
+  font-weight: 800;
+  margin-top: 12px;
+}
+.warn {
+  background: #60411c;
+  color: #f5bfad;
+}
+.danger {
+  background: #1f2459;
+  color: #f1b1b1;
+}
+
+
+/* =================================================================
+   6. DOMANDA IN CORSO E LINK UTILI
+   ================================================================= */
+.q {
+  font: 700 24px var(--gs-titoli-font);
+  margin: 0 0 8px;
+}
+.muted {
+  color: var(--muted);
+  font-weight: 700;
+}
+.links a {
+  display: block;
+  margin: 6px 0;
+  color: var(--blu);
+  font-weight: 800;
+  word-break: break-all;
+}
+
+
+/* =================================================================
+   7. SCHERMI STRETTI
+   ================================================================= */
+@media (max-width: 700px) {
+  .grid,
+  .status,
+  .settings { grid-template-columns: 1fr 1fr; }
+  .password { flex-direction: column; }
+}
+@media (max-width: 420px) {
+  .status,
+  .settings { grid-template-columns: 1fr; }
+}

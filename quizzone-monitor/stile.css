@@ -1,0 +1,618 @@
+/* =====================================================================
+   QUIZZONE LIVE – MONITOR (schermo grande per il pubblico)
+   Le parti comuni (sfondo stellato, caratteri, colori --gs-…) sono in
+   assets/css/giochisat.css; qui c'è solo ciò che riguarda il monitor.
+   Le misure sono grandi perché la pagina si guarda da lontano.
+
+   INDICE
+     1. Colori e regole di base
+     2. Intestazione: logo, titolo, contatori
+     3. Attesa: QR code e partecipanti collegati
+     4. Domanda aperta e conto alla rovescia
+     5. Partecipanti (chi ha già risposto)
+     6. Risultati della domanda
+     7. Classifica finale: vincitore e podio
+     8. Classifica finale: dal 4° al 10° posto
+     9. Classifica finale: risultato collettivo e domande
+    10. Schermi stretti (fino a 900 px)
+   ===================================================================== */
+
+
+/* =================================================================
+   1. COLORI E REGOLE DI BASE
+   ================================================================= */
+:root {
+  --blu: #1d4ed8;           /* numeri e titoletti */
+  --rosso: #dc2626;         /* conto alla rovescia */
+  --testo: #b7cfeb;
+  --muted: #bab5d9;         /* testi secondari */
+  --bordo: #3d648f;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--gs-testo-font);
+  color: var(--testo);
+  min-height: 100vh;
+}
+
+/* tutta la pagina */
+.wrap {
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px 34px 40px;
+}
+
+/* riquadro di ogni schermata */
+.card {
+  background: #1c204f;
+  border: 1.5px solid var(--bordo);
+  border-radius: 28px;
+  padding: 30px;
+  box-shadow: 0 16px 40px rgba(39, 77, 120, 0.11);
+}
+
+.hidden { display: none !important; }
+.center { text-align: center; }
+
+/* testo piccolo sotto le schermate */
+.sub {
+  font-size: 22px;
+  color: var(--muted);
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+
+/* =================================================================
+   2. INTESTAZIONE: LOGO, TITOLO, CONTATORI
+   ================================================================= */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 22px;
+}
+.brand img {
+  width: 190px;
+  height: 150px;
+  object-fit: contain;
+  background: #1c204f;
+  border-radius: 18px;
+  padding: 8px;
+  box-shadow: 0 10px 28px rgba(22, 48, 79, 0.1);
+}
+.brand .kicker {                     /* "Servizio Attività Produttive e Controlli" */
+  font-size: 28px;
+  font-weight: 900;
+  color: #b0ccf2;
+  line-height: 1.15;
+}
+.brand h1 {
+  font: 700 50px var(--gs-titoli-font);
+  margin: 4px 0 0;
+  line-height: 1.05;
+}
+
+/* partecipanti · risposte ricevute, a destra */
+.topstats {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+}
+.stat {
+  background: #1c204f;
+  border: 1.5px solid var(--bordo);
+  border-radius: 18px;
+  padding: 12px 18px;
+  text-align: center;
+  min-width: 150px;
+}
+.stat b {
+  display: block;
+  font: 700 34px var(--gs-titoli-font);
+  color: var(--blu);
+}
+.stat span {
+  font-weight: 800;
+  color: var(--muted);
+}
+
+
+/* =================================================================
+   3. ATTESA: QR CODE E PARTECIPANTI COLLEGATI
+   ================================================================= */
+.hero {                              /* testo a sinistra, QR code a destra */
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 38px;
+  align-items: center;
+}
+.hero h2 {
+  font: 700 clamp(42px, 5vw, 70px) var(--gs-titoli-font);
+  margin: 0 0 12px;
+}
+.hero p {
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--muted);
+  font-weight: 700;
+}
+.qrbox {
+  display: grid;
+  place-items: center;
+  background: #1c204f;
+  border: 2px solid var(--bordo);
+  border-radius: 24px;
+  padding: 20px;
+}
+.url {                               /* indirizzo della pagina dei partecipanti */
+  font-size: 18px;
+  color: var(--muted);
+  font-weight: 800;
+  margin-top: 12px;
+  word-break: break-all;
+}
+
+
+/* =================================================================
+   4. DOMANDA APERTA E CONTO ALLA ROVESCIA
+   ================================================================= */
+.qno {                               /* "Domanda 1 di 5" */
+  font: 700 24px var(--gs-titoli-font);
+  color: var(--blu);
+  margin-bottom: 10px;
+}
+.question {
+  font: 700 clamp(38px, 4.4vw, 64px) var(--gs-titoli-font);
+  line-height: 1.14;
+  margin: 0 0 22px;
+}
+
+/* le quattro risposte, su due colonne */
+.optgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.opt {
+  border: 2px solid var(--bordo);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 25px;
+  font-weight: 800;
+  background: #1c204f;
+}
+.opt .n {                            /* numero della risposta */
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #1c375f;
+  color: var(--blu);
+  font: 700 27px var(--gs-titoli-font);
+  flex: 0 0 auto;
+}
+
+.countdown {
+  font: 700 42px var(--gs-titoli-font);
+  color: var(--rosso);
+  margin-top: 18px;
+}
+
+
+/* =================================================================
+   5. PARTECIPANTI (chi ha già risposto)
+   Un'etichetta per soprannome: grigia, verde quando ha risposto.
+   ================================================================= */
+.playerPanel {
+  margin-top: 22px;
+  background: #1e2255;
+  border: 1.5px solid var(--bordo);
+  border-radius: 22px;
+  padding: 18px 20px;
+}
+.playerPanel h3 {
+  font: 700 24px var(--gs-titoli-font);
+  margin: 0 0 12px;
+  color: var(--testo);
+}
+.playerChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.playerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1c204f;
+  border: 1.5px solid var(--bordo);
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-weight: 900;
+  font-size: 17px;
+  color: var(--testo);
+}
+.playerChip::before {                /* pallino */
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+.playerChip.answered {
+  background: #1c6239;
+  border-color: #3d8f5b;
+  color: #b4efca;
+}
+.playerChip.answered::before { background: #22c55e; }
+.playersNote {
+  margin-top: 10px;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+/* legenda: ● Ha risposto  ● Deve ancora rispondere */
+.participantLegend {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  color: var(--muted);
+  font-weight: 800;
+}
+.legendDot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.legendDot i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #94a3b8;
+}
+.legendDot.ok i { background: #22c55e; }
+
+
+/* =================================================================
+   6. RISULTATI DELLA DOMANDA
+   Una barra per risposta; la giusta ha il bordo verde.
+   ================================================================= */
+.results {
+  display: grid;
+  gap: 14px;
+}
+.barrow {                            /* numero · testo e barra · percentuale */
+  display: grid;
+  grid-template-columns: 54px 1fr 170px;
+  gap: 14px;
+  align-items: center;
+}
+.barrow .n {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #1c375f;
+  color: var(--blu);
+  display: grid;
+  place-items: center;
+  font: 700 26px var(--gs-titoli-font);
+}
+.barrow .testo {                     /* testo della risposta */
+  font-weight: 900;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.track {                             /* barra vuota */
+  height: 46px;
+  border-radius: 14px;
+  background: #2a4158;
+  overflow: hidden;
+}
+.fill {                              /* parte piena (larghezza = percentuale) */
+  height: 100%;
+  background: linear-gradient(90deg, #2f6bff, #60a5fa);
+  border-radius: 14px;
+  min-width: 0;
+}
+.barrow.correct .track { outline: 4px solid #22c55e; }
+.barrow.correct .n {
+  background: #206e3b;
+  color: #b4efca;
+}
+.pct {
+  font: 700 25px var(--gs-titoli-font);
+  text-align: right;
+}
+
+/* risposta giusta e spiegazione */
+.explain {
+  margin-top: 22px;
+  background: #1c5e31;
+  border: 2px solid #3d8f5a;
+  border-radius: 20px;
+  padding: 20px;
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 800;
+  color: #b4efca;
+}
+
+
+/* =================================================================
+   7. CLASSIFICA FINALE: VINCITORE E PODIO
+   ================================================================= */
+.final { padding: 28px 30px 26px; }
+
+.podiumTitle {                       /* "🏆 Classifica finale" */
+  font: 700 clamp(44px, 5vw, 72px) var(--gs-titoli-font);
+  text-align: center;
+  margin: 0 0 18px;
+  color: #b8ceea;
+}
+
+/* fascia blu del vincitore */
+.winnerBanner {
+  max-width: 980px;
+  margin: 0 auto 24px;
+  padding: 24px 28px;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #1749c6, #2f6bff);
+  box-shadow: 0 16px 36px rgba(29, 78, 216, 0.22);
+  color: #ffffff;
+  text-align: center;
+}
+.winnerBanner small {
+  display: block;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #dce8ff;
+}
+.winnerBanner strong {
+  display: block;
+  font: 700 clamp(34px, 4vw, 52px) var(--gs-titoli-font);
+  color: #ffffff;
+  margin-top: 4px;
+}
+.winnerBanner span {
+  display: block;
+  font-weight: 900;
+  font-size: 20px;
+  color: #ffffff;
+  margin-top: 4px;
+}
+
+/* podio: 2° · 1° (più alto, blu) · 3° */
+.podium {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 1fr;
+  gap: 18px;
+  align-items: end;
+  margin: 0 auto 22px;
+  max-width: 980px;
+}
+.podiumCard {
+  background: #1c204f;
+  border: 1.5px solid #3d638f;
+  border-radius: 24px;
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: none;
+  min-height: 190px;
+}
+.podiumCard.first {
+  background: linear-gradient(180deg, #1c3660, #1f3869);
+  border: 2px solid #2f6bff;
+  transform: translateY(-10px);
+  min-height: 220px;
+}
+.podiumCard.second,
+.podiumCard.third {
+  background: transparent;
+  border: 1.5px solid #3d638f;
+}
+.podiumMedal {
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.podiumPlace {
+  font: 700 22px var(--gs-titoli-font);
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.podiumName {
+  font: 700 clamp(28px, 3vw, 40px) var(--gs-titoli-font);
+  color: #b8ceea;
+  overflow-wrap: anywhere;
+}
+.podiumScore {
+  font-weight: 900;
+  font-size: 22px;
+  color: #819eee;
+  margin-top: 8px;
+}
+.podiumTime {
+  font-weight: 900;
+  font-size: 18px;
+  color: #bab5d9;
+  margin-top: 4px;
+}
+
+
+/* =================================================================
+   8. CLASSIFICA FINALE: DAL 4° AL 10° POSTO
+   Intestazione e righe con le stesse colonne:
+   posizione · soprannome · risposte esatte · tempo totale
+   ================================================================= */
+.restLeaderboard {
+  max-width: 980px;
+  margin: 0 auto 22px;
+  background: #1e2255;
+  border: 1.5px solid var(--bordo);
+  border-radius: 20px;
+  padding: 14px 16px 12px;
+}
+.restLeaderboard h3 {
+  font: 700 24px var(--gs-titoli-font);
+  margin: 0 0 8px;
+}
+.lbHead,
+.lbrow {
+  display: grid;
+  grid-template-columns: 60px minmax(170px, 1fr) 145px 145px;
+  gap: 10px;
+  align-items: center;
+}
+.lbHead {
+  padding: 0 10px 5px;
+  color: var(--muted);
+  font-weight: 900;
+  font-size: 13px;
+}
+.lbHead > :nth-child(n+3) { text-align: right; }   /* "Risposte esatte" e "Tempo totale" */
+.lbrow {
+  background: #1c204f;
+  border: 1px solid var(--bordo);
+  border-radius: 11px;
+  padding: 7px 10px;
+  margin: 4px 0;
+  min-height: 0;
+  font-weight: 900;
+}
+.lbpos {
+  font: 700 18px var(--gs-titoli-font);
+  text-align: center;
+}
+.lbname {
+  font-size: 17px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+.lbscore,
+.lbtime {
+  text-align: right;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+
+/* =================================================================
+   9. CLASSIFICA FINALE: RISULTATO COLLETTIVO E DOMANDE
+   ================================================================= */
+.collectiveGrid {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.collectiveScoreBox,
+.difficultyBox {
+  border: 1.5px solid #3d638f;
+  border-radius: 20px;
+  background: #1c204f;
+  padding: 18px;
+}
+.collectiveScoreBox {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.collectiveScoreBox h3,
+.difficultyBox h3 {
+  font: 700 25px var(--gs-titoli-font);
+  margin: 0 0 8px;
+  color: #b8ceea;
+}
+.score {                             /* percentuale di risposte corrette */
+  font: 700 68px var(--gs-titoli-font);
+  color: #819eee;
+  line-height: 1;
+  margin: 8px 0 4px;
+}
+.scorelabel {
+  font: 800 26px var(--gs-testo-font);
+  color: var(--muted);
+}
+
+/* domanda più facile · domanda più difficile */
+.difficultyRows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.diffItem {
+  border-top: 3px solid #2f6bff;
+  background: #1d2254;
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+.diffItem.hard { border-top-color: #6b7f99; }
+.diffItem small {
+  display: block;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #819eee;
+  margin-bottom: 5px;
+}
+.diffItem.hard small { color: #bab5d9; }
+.diffItem b {
+  display: block;
+  font-size: 17px;
+  color: #b8ceea;
+  line-height: 1.25;
+}
+.diffItem span {
+  display: block;
+  margin-top: 5px;
+  color: #bab5d9;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+
+/* =================================================================
+   10. SCHERMI STRETTI (fino a 900 px)
+   Tutto in una colonna; il podio diventa un elenco 1° · 2° · 3°.
+   ================================================================= */
+@media (max-width: 900px) {
+  .wrap { padding: 18px; }
+  .brand { flex-wrap: wrap; }
+  .brand img { width: 150px; height: 118px; }
+  .brand .kicker { font-size: 22px; }
+  .brand h1 { font-size: 38px; }
+  .topstats { margin-left: 0; width: 100%; }
+  .hero,
+  .optgrid { grid-template-columns: 1fr; }
+
+  .winnerBanner { padding: 20px; }
+  .podium {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  .podiumCard.first { transform: none; order: 1; }
+  .podiumCard.second { order: 2; }
+  .podiumCard.third { order: 3; }
+  .lbHead,
+  .lbrow { grid-template-columns: 46px 1fr 92px 100px; }
+  .collectiveGrid,
+  .difficultyRows { grid-template-columns: 1fr; }
+}
