@@ -12,7 +12,7 @@
 
      GiochiSATSuono.prepara()                       crea l'audio (va chiamato toccando un pulsante)
      GiochiSATSuono.carica(strumento, altezze)      → Promise
-     GiochiSATSuono.suona(strumento, altezze, quando, durata, volume)
+     GiochiSATSuono.suona(strumento, altezze, quando, durata, volume) → { ferma(quando) }
      GiochiSATSuono.programma(eventi, strumento, inizio, volume) → { ferma() }
      GiochiSATSuono.ora()                           tempo dell'audio come lo si sente (s)
      GiochiSATSuono.momento(evento)                 tempo dell'audio di un tocco o di un tasto
@@ -133,11 +133,25 @@
      quando: tempo dell'audio (adesso() = subito); durata in secondi.
      In un accordo ogni nota è più piano, così l'accordo intero non
      copre la melodia.
+     Restituisce { ferma(quando) } per spegnere la nota prima della fine
+     (una nota lunga lasciata presto).
      ================================================================= */
   function suona(strumento, altezze, quando, durata, volume = 1) {
-    if (!contesto) return;
     const rilascio = RILASCIO[strumento] ?? RILASCIO_NORMALE;
     const volumeNota = volume / Math.sqrt(altezze.length);
+    const voci = [];                                        // { sorgente, inviluppo, fine } per ogni nota
+    const suono = {
+      ferma(adesso) {
+        for (const { sorgente, inviluppo, fine } of voci) {
+          if (adesso >= fine) continue;                     // si sta già spegnendo da sola
+          inviluppo.gain.cancelScheduledValues(adesso);
+          inviluppo.gain.setValueAtTime(volumeNota, adesso);
+          inviluppo.gain.linearRampToValueAtTime(0.0001, adesso + rilascio);
+          try { sorgente.stop(adesso + rilascio + 0.05); } catch (_) { /* già fermo */ }
+        }
+      }
+    };
+    if (!contesto) return suono;
     for (const altezza of altezze) {
       const vicina = piuVicina(strumento, altezza);
       const campione = campioni.get(`${strumento}/${vicina}`);
@@ -158,7 +172,9 @@
       sorgente.stop(fine + rilascio + 0.05);
       attivi.add(sorgente);
       sorgente.onended = () => attivi.delete(sorgente);
+      voci.push({ sorgente, inviluppo, fine });
     }
+    return suono;
   }
 
 

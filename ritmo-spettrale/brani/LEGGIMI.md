@@ -32,7 +32,8 @@ re3+fa#3+la3:2 re3+fa#3+la3 | la2+do#3+mi3:2 la2+do#3+mi3 | ...
 
 - **Melodia**: sono le note che si suonano premendo i pulsanti (le note
   troppo vicine per essere premute suonano da sole). Una nota mancata non
-  si sente.
+  si sente. Le note che durano almeno 0,7 secondi diventano note lunghe,
+  da tenere premute: basta scriverle con la loro durata vera.
 - **Accompagnamento**: suona da solo, più piano. Facoltativo; se c'è, deve
   durare quanto la melodia.
 - **Strumenti**: sono le cartelle di `suoni/`: `pianoforte`, `archi`,

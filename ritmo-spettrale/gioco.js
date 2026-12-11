@@ -15,6 +15,8 @@
    (config.js → punti → "ritmo-spettrale" → brani). Si perde se le note
    mancate superano la soglia della difficoltà (livelli → mancateMassime).
    Le note mancate non si sentono: la melodia la suona chi gioca.
+   Le note lunghe (con la coda) si tengono premute fino in fondo: la
+   coda conta come una nota in più, e se si lascia prima è mancata.
 
    Collegamenti con il resto del sito: difficoltà (sezione 1),
    statistiche (sezione 6), fine della partita (sezione 10).
@@ -28,7 +30,7 @@
      6. Inizio della partita
      7. Ogni fotogramma: note che scendono e note mancate
      8. Comandi: tastiera e tocchi
-     9. Giudizio di una nota
+     9. Giudizio di una nota (e delle note lunghe)
     10. Fine della partita
     11. Avvio
    ===================================================================== */
@@ -72,6 +74,7 @@
   /* tempi (secondi) */
   const PERFETTO = 0.07;               // scarto massimo per "Perfetto"
   const BENE = 0.14;                   // scarto massimo per "Bene"; oltre è mancata
+  const LASCIA_PRIMA = 0.2;            // nota lunga: si può lasciare fino a tanto prima della fine
   const CADUTA = 1.8;                  // tempo di una nota dall'alto alla linea
   const ATTESA = 2.4;                  // dal via alla prima battuta del brano
 
@@ -122,6 +125,7 @@
   let brani = [];                      // brani letti da brani/elenco.txt
   let scelto = null;                   // brano scelto
   let partita = null;                  // la partita in corso (vedi sezione 6)
+  let chiTiene = [];                   // per ogni corsia: tasti e dita che la tengono premuta (sezione 8)
 
 
   /* =================================================================
@@ -129,7 +133,8 @@
      ================================================================= */
   function testiScelta() {
     elemento("regola").innerHTML =
-      `Più è difficile il brano, più valgono i punti. Perdi se manchi <b>più del ${Math.round(LIVELLO.mancateMassime * 100)}%</b> delle note.`;
+      `Più è difficile il brano, più valgono i punti. Perdi se manchi <b>più del ${Math.round(LIVELLO.mancateMassime * 100)}%</b> delle note. ` +
+      "Le note con la coda si tengono premute fino in fondo.";
     elemento("tasti").textContent = "Al computer: " + bande.map((b) => b.nomeTasto).join(" · ") +
       (bande.length === 1 ? " (oppure F o J)" : "") + ". Sul telefono: tocca la corsia.";
   }
@@ -196,10 +201,14 @@
   /* =================================================================
      6. INIZIO DELLA PARTITA
      partita = {
-       brano, note (da premere, in ordine di tempo), inizio (tempo
-       dell'audio della prima battuta), prossima (indice della prima nota
-       non ancora sul campo), conteggi, combo, programmi dell'audio
+       brano, note (da premere, in ordine di tempo), totale (note più
+       code delle note lunghe), inizio (tempo dell'audio della prima
+       battuta), prossima (indice della prima nota non ancora sul campo),
+       conteggi, combo, programmi dell'audio
      }
+     Ogni nota: { t, durata, tenuta, corsia, altezze, giudizio, elemento }
+     e, se è lunga, coda (l'elemento), inizioCoda (momento del brano in
+     fondo alla coda), tenendo, esitoCoda ("tenuta" o "lasciata"), suono.
      ================================================================= */
   async function nuovaPartita() {
     if (!scelto) return;
@@ -232,14 +241,23 @@
     elemento("brano-autore").textContent = scelto.autore;
 
     const inizio = S.ora() + ATTESA;
+    const note = daSuonare.map((n) => ({
+      ...n, giudizio: null, elemento: null,
+      coda: null, inizioCoda: n.t, tenendo: false, esitoCoda: null, suono: null      // servono alle note lunghe
+    }));
+    const lunghe = note.filter((n) => n.tenuta).length;
+    chiTiene = bande.map(() => new Set());
     partita = {
       brano: scelto,
       corsie,
-      note: daSuonare.map((n) => ({ ...n, giudizio: null, elemento: null })),
+      note,
+      lunghe,
+      totale: note.length + lunghe,
       inizio,
       prossima: 0,
       perfetti: 0,
       bene: 0,
+      tenute: 0,
       mancati: 0,
       combo: 0,
       comboMigliore: 0,
@@ -250,6 +268,7 @@
         S.programma(automatiche, scelto.strumento, inizio, VOLUME_AUTOMATICHE)
       ]
     };
+    elemento("conto-tenute").hidden = !lunghe;
     aggiornaConti();
     contoAllaRovescia();
     requestAnimationFrame(fotogramma);
@@ -279,12 +298,19 @@
     const p = partita;
     const t = S.ora() - p.inizio;                    // tempo del brano (s)
 
-    /* nuove note sul campo: quelle che arriveranno entro il tempo di caduta */
+    /* nuove note sul campo: quelle che arriveranno entro il tempo di caduta
+       (le lunghe con la coda, che arriva dopo: si crea già tutta) */
     while (p.prossima < p.note.length && p.note[p.prossima].t - t < CADUTA + 0.1) {
       const nota = p.note[p.prossima];
+      const corsia = p.corsie[nota.corsia];
+      if (nota.tenuta) {
+        nota.coda = document.createElement("span");
+        nota.coda.className = "r-coda";
+        corsia.appendChild(nota.coda);
+      }
       const quadrato = document.createElement("span");
       quadrato.className = "r-nota";
-      p.corsie[nota.corsia].appendChild(quadrato);
+      corsia.appendChild(quadrato);
       nota.elemento = quadrato;
       nota.lato = quadrato.offsetWidth;                 // lato del quadrato (px), per centrarlo sulla linea
       p.prossima += 1;
@@ -293,24 +319,43 @@
     /* posizione delle note sul campo, e note passate senza essere premute */
     for (let i = 0; i < p.prossima; i++) {
       const nota = p.note[i];
-      if (!nota.elemento) continue;
+      if (!nota.elemento && !nota.coda) continue;
       const corsia = p.corsie[nota.corsia];
       const linea = altezzaLinea(corsia);
-      const y = linea - (nota.t - t) / CADUTA * linea;
-      nota.elemento.style.transform = `translateY(${(y - nota.lato / 2).toFixed(1)}px)`;
+      const y = (momento) => linea - (momento - t) / CADUTA * linea;   // dove si trova un momento del brano
+
+      /* nota lunga tenuta: il quadrato resta nella cornice e la coda ci entra */
+      if (nota.tenendo) {
+        nota.inizioCoda = t;
+        if (t >= nota.t + nota.tenuta) completaTenuta(nota);
+      }
+      if (nota.elemento) {
+        const yNota = nota.tenendo ? linea : y(nota.t);
+        nota.elemento.style.transform = `translateY(${(yNota - nota.lato / 2).toFixed(1)}px)`;
+        if (yNota > corsia.clientHeight + 40) {           // uscita dal campo
+          nota.elemento.remove();
+          nota.elemento = null;
+        }
+      }
+      if (nota.coda) {
+        const sopra = y(nota.t + nota.tenuta);
+        const sotto = y(nota.inizioCoda);
+        nota.coda.style.transform = `translateY(${sopra.toFixed(1)}px)`;
+        nota.coda.style.height = Math.max(0, sotto - sopra).toFixed(1) + "px";
+        if (sopra > corsia.clientHeight + 40) {
+          nota.coda.remove();
+          nota.coda = null;
+        }
+      }
 
       if (!nota.giudizio && t - nota.t > BENE) giudica(nota, "mancato");
-      if (y > corsia.clientHeight + 40) {                 // uscita dal campo
-        nota.elemento.remove();
-        nota.elemento = null;
-      }
     }
 
     /* avanzamento del brano */
     elemento("avanzamento").style.width = Math.max(0, Math.min(100, t / p.brano.durata * 100)).toFixed(1) + "%";
 
-    /* fine del brano: tutte le note giudicate e musica finita */
-    if (p.note.every((n) => n.giudizio) && t > p.brano.durata + 0.6) {
+    /* fine del brano: tutte le note giudicate (anche le code) e musica finita */
+    if (p.note.every((n) => n.giudizio && (!n.tenuta || n.esitoCoda)) && t > p.brano.durata + 0.6) {
       finePartita(true);
       return;
     }
@@ -321,9 +366,21 @@
   /* =================================================================
      8. COMANDI: TASTIERA E TOCCHI
      Più tasti e più dita insieme funzionano: ogni corsia è separata.
+     chiTiene[corsia] raccoglie chi la tiene premuta ("tasto:Space",
+     "dito:3"): la corsia si lascia quando non la tiene più nessuno.
      ================================================================= */
   function corsiaDelTasto(codice) {
     return bande.findIndex((b) => b.tasti.includes(codice));
+  }
+
+  function giu(corsia, chi, quando) {
+    chiTiene[corsia].add(chi);
+    premi(corsia, quando);
+  }
+
+  function su(corsia, chi, quando) {
+    if (!chiTiene[corsia]?.delete(chi) || chiTiene[corsia].size) return;
+    lascia(corsia, quando);
   }
 
   document.addEventListener("keydown", (e) => {
@@ -332,23 +389,38 @@
     if (corsia < 0) return;
     e.preventDefault();                                   // lo Spazio non fa scorrere la pagina
     if (e.repeat) return;                                 // tasto tenuto giù: conta una volta
-    premi(corsia, S.momento(e));
+    giu(corsia, "tasto:" + e.code, S.momento(e));
   });
   document.addEventListener("keyup", (e) => {
     const corsia = corsiaDelTasto(e.code);
-    if (partita && corsia >= 0) partita.corsie[corsia].classList.remove("premuta");
+    if (partita && corsia >= 0) su(corsia, "tasto:" + e.code, S.momento(e));
   });
 
   campo.addEventListener("pointerdown", (e) => {
     const corsia = e.target.closest(".r-corsia");
     if (!corsia || !partita || partita.finita) return;
     e.preventDefault();
-    premi(Number(corsia.dataset.corsia), S.momento(e));
+    try { corsia.setPointerCapture(e.pointerId); } catch (_) { /* il dito resta sulla sua corsia anche se scivola */ }
+    giu(Number(corsia.dataset.corsia), "dito:" + e.pointerId, S.momento(e));
   });
-  for (const tipo of ["pointerup", "pointercancel", "pointerleave"]) {
-    campo.addEventListener(tipo, (e) => e.target.closest?.(".r-corsia")?.classList.remove("premuta"));
+  for (const tipo of ["pointerup", "pointercancel"]) {
+    campo.addEventListener(tipo, (e) => {
+      if (!partita) return;
+      const corsia = chiTiene.findIndex((chi) => chi.has("dito:" + e.pointerId));
+      if (corsia >= 0) su(corsia, "dito:" + e.pointerId, S.momento(e));
+    });
   }
   campo.addEventListener("contextmenu", (e) => e.preventDefault());   // tocco lungo: niente menu
+
+  /* la finestra perde il fuoco: i tasti lasciati non arriverebbero più */
+  window.addEventListener("blur", () => {
+    if (!partita || partita.finita) return;
+    chiTiene.forEach((chi, corsia) => {
+      if (!chi.size) return;
+      chi.clear();
+      lascia(corsia, S.adesso());
+    });
+  });
 
   /* corsia premuta nel momento "quando" (tempo dell'audio) */
   function premi(corsia, quando) {
@@ -372,9 +444,20 @@
     giudica(migliore, Math.abs(scarto) <= PERFETTO ? "perfetto" : "bene", scarto);
   }
 
+  /* corsia lasciata nel momento "quando": conta solo se si teneva una nota lunga */
+  function lascia(corsia, quando) {
+    const p = partita;
+    p.corsie[corsia].classList.remove("premuta");
+    if (p.finita) return;
+    const nota = p.note.slice(0, p.prossima).find((n) => n.tenendo && n.corsia === corsia);
+    if (!nota) return;
+    if (quando - p.inizio >= nota.t + nota.tenuta - LASCIA_PRIMA) completaTenuta(nota);
+    else lasciataPresto(nota, quando - p.inizio);
+  }
+
 
   /* =================================================================
-     9. GIUDIZIO DI UNA NOTA
+     9. GIUDIZIO DI UNA NOTA (e delle note lunghe)
      ================================================================= */
   function giudica(nota, giudizio, scarto = 0) {
     const p = partita;
@@ -388,15 +471,27 @@
       p.mancati += 1;
       p.combo = 0;
       nota.elemento?.classList.add("mancata");
+      if (nota.tenuta) {                                  // nota lunga: è persa anche la coda
+        p.mancati += 1;
+        nota.esitoCoda = "lasciata";
+        nota.coda?.classList.add("mancata");
+      }
       lampeggia(pulsante, "sbagliato");
       mostraGiudizio(scritta, "mancato", "Mancato");
     } else {
       p[giudizio === "perfetto" ? "perfetti" : "bene"] += 1;
       p.combo += 1;
       p.comboMigliore = Math.max(p.comboMigliore, p.combo);
-      S.suona(p.brano.strumento, nota.altezze, S.adesso(), nota.durata, VOLUME_MELODIA);   // la nota si sente solo se presa
-      nota.elemento?.remove();
-      nota.elemento = null;
+      nota.suono = S.suona(p.brano.strumento, nota.altezze, S.adesso(), nota.durata, VOLUME_MELODIA);   // la nota si sente solo se presa
+      if (nota.tenuta) {                                  // nota lunga: resta nella cornice finché la si tiene
+        nota.tenendo = true;
+        nota.elemento?.classList.add("tenuta");
+        nota.coda?.classList.add("tenuta");
+        pulsante.classList.add("tiene");
+      } else {
+        nota.elemento?.remove();
+        nota.elemento = null;
+      }
       lampeggia(pulsante, "colpito");
       const onda = corsia.querySelector(".r-onda");
       onda.classList.remove("via");
@@ -406,9 +501,53 @@
       else mostraGiudizio(scritta, "bene", "Bene", scarto < 0 ? "un po' presto" : "un po' tardi");
     }
     aggiornaConti();
+    controllaSconfitta();
+  }
 
-    /* troppe note mancate: la partita è persa (non si potrebbe più rimontare) */
-    if (p.mancati > LIVELLO.mancateMassime * p.note.length) finePartita(false);
+  /* nota lunga tenuta fino in fondo (o lasciata negli ultimi LASCIA_PRIMA secondi) */
+  function completaTenuta(nota) {
+    const p = partita;
+    nota.tenendo = false;
+    nota.esitoCoda = "tenuta";
+    p.tenute += 1;
+    p.combo += 1;
+    p.comboMigliore = Math.max(p.comboMigliore, p.combo);
+    nota.elemento?.remove();
+    nota.elemento = null;
+    nota.coda?.remove();
+    nota.coda = null;
+    const corsia = p.corsie[nota.corsia];
+    const pulsante = corsia.querySelector(".r-pulsante");
+    pulsante.classList.remove("tiene");
+    lampeggia(pulsante, "colpito");
+    mostraGiudizio(corsia.querySelector(".r-giudizio"), "tenuta", "Tenuta!");
+    aggiornaConti();
+  }
+
+  /* nota lunga lasciata troppo presto: la nota smette di suonare e la coda è mancata */
+  function lasciataPresto(nota, t) {
+    const p = partita;
+    nota.tenendo = false;
+    nota.esitoCoda = "lasciata";
+    nota.inizioCoda = t;                                  // la coda rimasta scende via
+    nota.suono?.ferma(S.adesso());
+    p.mancati += 1;
+    p.combo = 0;
+    nota.elemento?.remove();
+    nota.elemento = null;
+    nota.coda?.classList.replace("tenuta", "mancata");
+    const corsia = p.corsie[nota.corsia];
+    const pulsante = corsia.querySelector(".r-pulsante");
+    pulsante.classList.remove("tiene");
+    lampeggia(pulsante, "sbagliato");
+    mostraGiudizio(corsia.querySelector(".r-giudizio"), "mancato", "Lasciata", "tienila fino in fondo");
+    aggiornaConti();
+    controllaSconfitta();
+  }
+
+  /* troppe note mancate: la partita è persa (non si potrebbe più rimontare) */
+  function controllaSconfitta() {
+    if (partita.mancati > LIVELLO.mancateMassime * partita.totale) finePartita(false);
   }
 
   function lampeggia(el, classe) {
@@ -429,7 +568,8 @@
     elemento("n-perfetti").textContent = p.perfetti;
     elemento("n-bene").textContent = p.bene;
     elemento("n-mancati").textContent = p.mancati;
-    elemento("punti").textContent = GiochiSAT.punti.formato(punti(p.perfetti + p.bene, p.note.length, p.moltiplicatore));
+    elemento("n-tenute").textContent = p.tenute;
+    elemento("punti").textContent = GiochiSAT.punti.formato(punti(p.perfetti + p.bene + p.tenute, p.totale, p.moltiplicatore));
     elemento("combo").textContent = p.combo >= 2 ? `combo ×${p.combo}` : "";
     let combo = campo.querySelector(".r-combo");
     if (p.combo >= 10) {
@@ -455,19 +595,22 @@
     for (const programma of p.programmi) programma.ferma();
     if (!completato) S.ferma();
 
-    const prese = p.perfetti + p.bene;
-    const totale = p.note.length;
+    const prese = p.perfetti + p.bene + p.tenute;          // le code delle note lunghe contano come note
+    const totale = p.totale;
     const percentuale = Math.round(prese / totale * 100);
+    const lunghe = p.lunghe ? ` e ne hai tenute ${p.tenute} lunghe su ${p.lunghe}` : "";
 
     setTimeout(() => {
       mostra("fine");
       elemento("fine-titolo").textContent = completato ? (p.mancati === 0 ? "Perfetto, nessuna nota mancata!" : "Brano completato!") : "Troppe note mancate";
       elemento("fine-testo").textContent = completato
-        ? `${p.brano.titolo}: hai preso ${prese} note su ${totale} (${percentuale}%).`
+        ? `${p.brano.titolo}: hai preso ${p.perfetti + p.bene} note su ${p.note.length}${lunghe} (${percentuale}%).`
         : `Hai mancato più del ${Math.round(LIVELLO.mancateMassime * 100)}% delle note di ${p.brano.titolo}. Riprova!`;
       elemento("f-perfetti").textContent = p.perfetti;
       elemento("f-bene").textContent = p.bene;
       elemento("f-mancati").textContent = p.mancati;
+      elemento("riga-tenute").hidden = !p.lunghe;
+      elemento("f-tenute").textContent = `${p.tenute}/${p.lunghe}`;
       elemento("f-combo").textContent = p.comboMigliore;
       elemento("fine-punti").textContent = completato
         ? `${GiochiSAT.punti.formato(punti(prese, totale, p.moltiplicatore))} punti · brano ${p.brano.difficolta} ×${virgola(p.moltiplicatore)}`

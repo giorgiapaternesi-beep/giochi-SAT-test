@@ -255,6 +255,13 @@ difficoltà, la partita è persa.
   (`livelli` → `"ritmo-spettrale"`), non da quella del brano.
 - **Brano**: si sceglie dopo la difficoltà. Anche i brani sono facili, medi o
   difficili, ma questo cambia solo il moltiplicatore dei punti.
+- **Note lunghe**: le note che durano almeno 0,7 secondi hanno una coda e si
+  tengono premute finché la coda non è entrata tutta nella cornice; se si
+  lascia prima, la nota smette di suonare. La coda conta come una nota in
+  più (tenuta o mancata). Sono ricavate dalla durata delle note, quindi i
+  brani lenti (Toccata, Notturno) ne hanno molte e quelli veloci (Volo del
+  calabrone, Marcia turca) nessuna. Le soglie sono in `brani.js`
+  (`NOTA_LUNGA`, `STACCO`) e in `gioco.js` (`LASCIA_PRIMA`).
 - **Comandi**: al computer un tasto per banda (1 banda: spazio; 3 bande: F,
   spazio, J; 6 bande: S D F J K L), così se ne premono più insieme; al
   telefono si toccano i pulsanti, anche con più dita.

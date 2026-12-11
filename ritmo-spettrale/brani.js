@@ -6,7 +6,8 @@
        si vedono subito, con il numero della battuta);
      - divide le note della melodia tra le corsie (1, 3 o 6 bande):
        le note gravi a sinistra (rosso), le acute a destra (viola);
-     - lascia suonare da sole le note troppo vicine per essere premute.
+     - lascia suonare da sole le note troppo vicine per essere premute;
+     - segna le note lunghe, da tenere premute.
 
      GiochiSATBrani.leggi(testo)            → brano
      GiochiSATBrani.carica(nomeFile)        → Promise(brano)
@@ -37,6 +38,12 @@
   const STESSA_CORSIA = 0.17;          // stessa corsia: lo stesso dito
   const QUALSIASI = 0.09;              // corsie diverse (tranne gli accordi)
   const MAX_ACCORDO = 2;               // note insieme da premere: una per mano
+
+  /* note lunghe: una nota da premere che dura almeno NOTA_LUNGA secondi
+     si tiene premuta. Si può lasciare STACCO secondi prima della sua
+     fine, così resta il tempo di ripremere la corsia per la nota dopo. */
+  const NOTA_LUNGA = 0.7;
+  const STACCO = 0.25;
 
   const NOTE = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
 
@@ -242,15 +249,13 @@
     return (alt) => corsiaDiIndice.get(alt) ?? 0;
   }
 
-  /*
+  /* Note da premere e note che suonano da sole.
      Le altezze della melodia si dividono in "corsie" parti con lo
      stesso numero di note ciascuna: le più gravi nella prima corsia
      (rosso), le più acute nell'ultima (viola).
-     Le altezze della melodia si dividono in "corsie" parti con lo
-     stesso numero di note ciascuna: le più gravi nella prima corsia
-     (rosso), le più acute nell'ultima (viola).
-     → { daSuonare: [{ t, durata, corsia, altezze }], automatiche: [{ t, durata, altezze }] }
-     ================================================================= */
+     tenuta: per quanti secondi si tiene premuta la nota (0 = nota breve).
+     → { daSuonare: [{ t, durata, tenuta, corsia, altezze }], automatiche: [{ t, durata, altezze }] }
+  */
   function note(brano, corsie) {
     const corsiaDi = divisione(brano.melodia, corsie);
 
@@ -285,7 +290,21 @@
       if (presa) ultima = evento.t;
       if (avanzate.length) automatiche.push({ t: evento.t, durata: evento.durata, altezze: avanzate });
     }
+    segnaLunghe(daSuonare, corsie);
     return { daSuonare, automatiche };
+  }
+
+  /* Note lunghe: si tengono fino a STACCO secondi prima della fine, o
+     prima della nota dopo nella stessa corsia se arriva prima. Se il
+     tempo che resta è troppo poco, la nota resta breve. */
+  function segnaLunghe(daSuonare, corsie) {
+    const dopo = new Array(corsie).fill(Infinity);        // inizio della nota dopo, per corsia
+    for (let i = daSuonare.length - 1; i >= 0; i--) {
+      const nota = daSuonare[i];
+      const spazio = Math.min(nota.durata, dopo[nota.corsia] - nota.t);
+      nota.tenuta = nota.durata >= NOTA_LUNGA && spazio >= NOTA_LUNGA ? spazio - STACCO : 0;
+      dopo[nota.corsia] = nota.t;
+    }
   }
 
 

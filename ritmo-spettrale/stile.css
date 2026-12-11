@@ -165,6 +165,7 @@ body.gs.r-in-partita {
    --d: lato dei pulsanti (li imposta gioco.js secondo le bande)
    ================================================================= */
 .r-campo {
+  --lato-nota: calc(var(--d) - 16px);  /* lato delle note: l'interno del pulsante meno un margine */
   position: relative;
   flex: 1;
   min-height: 0;
@@ -220,15 +221,16 @@ body.gs.r-in-partita {
    5. NOTE (quadrati che scendono; la posizione la dà gioco.js con translate)
    Il lato è quello dell'interno del pulsante meno un piccolo margine:
    nel momento giusto la nota riempie la cornice.
+   Le note lunghe hanno una coda: si tengono premute finché la coda non
+   è entrata tutta nella cornice.
    ================================================================= */
 .r-nota {
-  --lato: calc(var(--d) - 16px);
   position: absolute;
   left: 50%;
   top: 0;
-  width: var(--lato);
+  width: var(--lato-nota);
   aspect-ratio: 1;
-  margin-left: calc(var(--lato) / -2);
+  margin-left: calc(var(--lato-nota) / -2);
   border-radius: 4px;
   background: var(--c);
   box-shadow: 0 0 14px 2px color-mix(in oklab, var(--c) 70%, transparent), inset 0 2px 0 rgb(255 255 255 / .45);
@@ -237,12 +239,35 @@ body.gs.r-in-partita {
   z-index: 2;
 }
 .r-nota.mancata { opacity: .25; }
+/* nota lunga tenuta: il quadrato resta nella cornice e brilla */
+.r-nota.tenuta {
+  box-shadow: 0 0 24px 6px color-mix(in oklab, var(--c) 85%, transparent), inset 0 0 0 3px rgb(255 255 255 / .6);
+}
+
+/* coda della nota lunga (posizione e altezza le dà gioco.js) */
+.r-coda {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(var(--lato-nota) * .4);
+  margin-left: calc(var(--lato-nota) * -.2);
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(to top, var(--c), color-mix(in oklab, var(--c) 40%, transparent));
+  box-shadow: 0 0 10px color-mix(in oklab, var(--c) 50%, transparent);
+  opacity: .85;
+  will-change: transform, height;
+  pointer-events: none;
+  z-index: 1;
+}
+.r-coda.tenuta { opacity: 1; box-shadow: 0 0 18px 4px color-mix(in oklab, var(--c) 80%, transparent); }
+.r-coda.mancata { opacity: .2; }
 
 /* termico: la nota è una macchia di calore */
 .termico .r-nota {
   background: radial-gradient(circle at 50% 50%, #FFF3C4, #FFB300 30%, #FF6D00 55%, #C2185B 80%, #4A148C);
   box-shadow: 0 0 18px 3px rgb(255 109 0 / .55), inset 0 2px 0 rgb(255 255 255 / .4);
 }
+.termico .r-coda { background: linear-gradient(to top, #FFB300, #FF6D00 40%, rgb(194 24 91 / .45)); }
 
 
 /* =================================================================
@@ -267,6 +292,11 @@ body.gs.r-in-partita {
   transition: transform .06s;
 }
 .termico .r-pulsante { border-color: #FF8A3D; }
+/* nota lunga tenuta: la cornice resta accesa */
+.r-pulsante.tiene {
+  box-shadow: 0 0 0 2px rgb(10 8 40 / .55), 0 0 32px 6px color-mix(in oklab, var(--c) 75%, transparent),
+              inset 0 0 14px color-mix(in oklab, var(--c) 60%, transparent);
+}
 /* tenuto premuto */
 .r-corsia.premuta .r-pulsante { transform: scale(.92); }
 /* nota presa: la cornice si accende */
@@ -351,11 +381,12 @@ body.gs.r-in-partita {
   100% { opacity: 0; transform: none; }
 }
 /* sei bande: corsie strette, solo la parola */
-.sei-bande .r-giudizio { font-size: 15px; }
+.sei-bande .r-giudizio { font-size: 12px; }      /* le scritte di due corsie vicine non si sovrappongono */
 .sei-bande .r-giudizio small { display: none; }
 .r-giudizio.perfetto { color: #9CFFB0; }
 .r-giudizio.bene { color: #FFD66B; }
 .r-giudizio.mancato { color: #FF8FB0; }
+.r-giudizio.tenuta { color: #8FE3FF; }
 
 .r-combo {
   position: absolute;
@@ -409,7 +440,7 @@ body.gs.r-in-partita {
 
 .r-numeri {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: 10px;
   margin: 18px 0 0;
 }
