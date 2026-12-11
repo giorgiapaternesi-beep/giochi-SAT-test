@@ -80,7 +80,7 @@
 
   /* volumi */
   const VOLUME_MELODIA = 1;
-  const VOLUME_AUTOMATICHE = 0.75;     // note troppo veloci per essere premute
+  const VOLUME_AUTOMATICHE = 0.9;      // note troppo veloci per essere premute: quasi come la melodia
   const VOLUME_ACCOMPAGNAMENTO = 0.5;
 
   /* brani: nomi dei gruppi e moltiplicatori dei punti (config.js) */
@@ -482,7 +482,10 @@
       p[giudizio === "perfetto" ? "perfetti" : "bene"] += 1;
       p.combo += 1;
       p.comboMigliore = Math.max(p.comboMigliore, p.combo);
-      nota.suono = S.suona(p.brano.strumento, nota.altezze, S.adesso(), nota.durata, VOLUME_MELODIA);   // la nota si sente solo se presa
+      /* la nota si sente solo se presa; se premuta in anticipo suona nel
+         suo momento esatto (come le note automatiche), così il ritmo resta giusto */
+      const momentoEsatto = p.inizio + nota.t - (S.adesso() - S.ora());
+      nota.suono = S.suona(p.brano.strumento, nota.altezze, Math.max(S.adesso(), momentoEsatto), nota.durata, VOLUME_MELODIA);
       if (nota.tenuta) {                                  // nota lunga: resta nella cornice finché la si tiene
         nota.tenendo = true;
         nota.elemento?.classList.add("tenuta");

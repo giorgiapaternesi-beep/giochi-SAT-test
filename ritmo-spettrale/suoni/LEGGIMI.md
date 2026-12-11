@@ -6,57 +6,48 @@ numero MIDI della nota (60 = do centrale, do4; 61 = do#4; 72 = do5…).
 quell'elenco, e se a un brano serve una nota che manca la ottiene dalla più
 vicina alzandola o abbassandola.
 
-| Cartella     | Strumento (General MIDI)   |
-|--------------|----------------------------|
-| `pianoforte` | Acoustic Grand Piano (0)   |
-| `archi`      | String Ensemble 1 (48)     |
-| `pizzicato`  | Pizzicato Strings (45)     |
-| `flauto`     | Flute (73)                 |
-| `violino`    | Violin (40)                |
-| `organo`     | Church Organ (19)          |
+Sono strumenti veri, registrati nota per nota da due raccolte libere:
 
-Le note sono state registrate (senza riverbero, mono, 32 kHz, MP3 48 kbps)
-dalla raccolta di suoni **Fluid R3 GM** di Frank Wen, rilasciata con licenza
-MIT. Il testo della licenza, che va conservato con i file, è qui sotto.
+| Cartella     | Strumento                            | Raccolta                     |
+|--------------|--------------------------------------|------------------------------|
+| `pianoforte` | pianoforte a coda Yamaha C5          | Salamander Grand Piano V3    |
+| `violino`    | violino solo, arco con vibrato       | VSCO 2 Community Edition     |
+| `spiccato`   | violino solo, spiccato (note brevi)  | VSCO 2 Community Edition     |
+| `archi`      | violoncelli e viole, note tenute     | VSCO 2 Community Edition     |
+| `pizzicato`  | violoncelli pizzicati                | VSCO 2 Community Edition     |
+| `flauto`     | flauto, con vibrato                  | VSCO 2 Community Edition     |
+| `organo`     | organo a canne (Rode)                | VSCO 2 Community Edition     |
 
-Dopo la registrazione ogni nota è stata sistemata così:
+## Licenze e crediti
 
-- **stesso volume per tutte le note**: nella raccolta alcune zone della
-  tastiera sono molto più forti di altre (nel pianoforte fino a 8 dB tra
-  due note vicine); ogni nota è stata portata allo stesso volume percepito
-  (misura con pesatura K, quella della loudness), il pizzicato 4 dB sotto
-  perché è secco e si sente di più;
-- **attacco accorciato** negli strumenti tenuti (archi, violino, organo,
-  flauto): la nota parte quando il suono è già quasi pieno, altrimenti
-  arriverebbe in ritardo rispetto al tasto.
+- **Salamander Grand Piano V3** di Alexander Holm, licenza
+  [Creative Commons Attribuzione 3.0](https://creativecommons.org/licenses/by/3.0/)
+  (CC BY 3.0). Si può usare liberamente citando l'autore, come qui.
+  Versione usata: https://github.com/sfzinstruments/SalamanderGrandPiano
+  (strato di dinamica v11). Le note sono state accorciate, rese mono e
+  convertite in MP3.
+- **VSCO 2 Community Edition** di Versilian Studios (registrazioni di Sam
+  Gossner e Simon Dalzell; organo di Simon Dalzell, Ivy Audio), licenza
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): pubblico
+  dominio, si può usare come si vuole. Il credito è gradito, non obbligatorio.
+  https://github.com/sgossner/VSCO-2-CE
 
-Per aggiungere uno strumento o delle note: registrarle allo stesso modo dal
-file `FluidR3_GM.sf2` (pacchetto `fluid-soundfont-gm`, per esempio con
-FluidSynth), metterle nella cartella dello strumento e aggiornare
-`strumenti.json`.
+## Come sono state preparate le note
 
----
+Per ogni nota che serve ai brani: il campione registrato più vicino (le
+raccolte hanno una nota ogni 3-4 semitoni), spostato di altezza di al
+massimo 2 semitoni, poi
 
-Fluid (R3) SoundFont
+- **inizio tagliato** al primo suono; negli strumenti tenuti (violino, archi,
+  flauto, organo) quando il suono è già quasi pieno, altrimenti la nota
+  arriverebbe in ritardo rispetto al tasto;
+- **lunghezza massima** (1-5 secondi secondo lo strumento) con una
+  sfumatura alla fine;
+- **stesso volume percepito per tutte le note** (misura con pesatura K,
+  quella della loudness); il pizzicato 2 dB sotto e lo spiccato 3 dB sotto,
+  perché sono secchi e brevi;
+- mono, 32 kHz, MP3 48 kbps.
 
-Copyright © 2000-2002, 2008 Frank Wen <getfrank@gmail.com>
-
-I hereby release Fluid under the MIT license, as described in COPYING.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Per aggiungere uno strumento o delle note: prepararle allo stesso modo da
+una raccolta con licenza libera, metterle nella cartella dello strumento,
+aggiornare `strumenti.json` e questo file.

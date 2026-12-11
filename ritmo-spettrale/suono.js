@@ -38,9 +38,10 @@
   const ANTICIPO_PROGRAMMA = 0.25;       // secondi: si programmano le note che arrivano entro questo tempo
   const OGNI = 40;                       // millisecondi tra un controllo e l'altro del programma
 
-  /* quanto dura lo spegnimento della nota (secondi): pianoforte e archi
-     pizzicati si spengono dolcemente, gli altri strumenti si fermano prima */
-  const RILASCIO = { pianoforte: 0.35, pizzicato: 0.3, organo: 0.08 };
+  /* quanto dura lo spegnimento della nota (secondi): pianoforte, archi
+     pizzicati e violino spiccato si spengono dolcemente, gli altri si
+     fermano prima */
+  const RILASCIO = { pianoforte: 0.35, pizzicato: 0.3, spiccato: 0.2, organo: 0.08 };
   const RILASCIO_NORMALE = 0.14;
 
   /* volume generale e limitatore: interviene solo sui picchi più forti

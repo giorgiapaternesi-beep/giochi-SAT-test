@@ -265,10 +265,11 @@ difficoltà, la partita è persa.
 - **Comandi**: al computer un tasto per banda (1 banda: spazio; 3 bande: F,
   spazio, J; 6 bande: S D F J K L), così se ne premono più insieme; al
   telefono si toccano i pulsanti, anche con più dita.
-- **Musica**: la suona il browser, nota per nota, con i suoni del pianoforte,
-  degli archi (anche pizzicati), del flauto, del violino e dell'organo. Le note troppo vicine
-  per essere premute suonano da sole, e un accompagnamento leggero suona
-  sotto la melodia.
+- **Musica**: la suona il browser, nota per nota, con strumenti veri
+  registrati nota per nota (pianoforte a coda, violino anche spiccato, archi
+  anche pizzicati, flauto, organo). Le note troppo vicine per essere premute
+  suonano da sole, e un accompagnamento leggero suona sotto la melodia. Una
+  nota premuta in anticipo suona comunque nel suo momento esatto.
 
 È diviso in file con un compito ciascuno:
 
@@ -516,7 +517,9 @@ GiochiSAT.movimentoRidotto        // true se il dispositivo chiede meno animazio
 - Vocabolario di "Parole in orbita": da
   [napolux/paroleitaliane](https://github.com/napolux/paroleitaliane), licenza
   MIT, vedi `LICENZA_DIZIONARIO_ITALIANO.txt`.
-- Suoni di "Ritmo spettrale": dalla raccolta Fluid R3 GM di Frank Wen,
-  licenza MIT, vedi `ritmo-spettrale/suoni/LEGGIMI.md`.
+- Suoni di "Ritmo spettrale": pianoforte dal Salamander Grand Piano V3 di
+  Alexander Holm (licenza CC BY 3.0), gli altri strumenti dalla VSCO 2
+  Community Edition di Versilian Studios (CC0); vedi
+  `ritmo-spettrale/suoni/LEGGIMI.md`.
 - Brani di "Ritmo spettrale": musiche di pubblico dominio, trascritte per il
   gioco.

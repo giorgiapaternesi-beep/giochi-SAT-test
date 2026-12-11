@@ -36,9 +36,10 @@ re3+fa#3+la3:2 re3+fa#3+la3 | la2+do#3+mi3:2 la2+do#3+mi3 | ...
   da tenere premute: basta scriverle con la loro durata vera.
 - **Accompagnamento**: suona da solo, più piano. Facoltativo; se c'è, deve
   durare quanto la melodia.
-- **Strumenti**: sono le cartelle di `suoni/`: `pianoforte`, `archi`,
+- **Strumenti**: sono le cartelle di `suoni/`: `pianoforte`, `violino`,
+  `spiccato` (violino ad arcate brevi, per le melodie veloci), `archi`,
   `pizzicato` (archi pizzicati, adatti a un basso veloce), `flauto`,
-  `violino`, `organo`. Negli accordi ogni nota suona un po' più piano, così
+  `organo`. Negli accordi ogni nota suona un po' più piano, così
   l'accordo non copre la melodia.
 
 ### Note
@@ -78,7 +79,7 @@ tonalità). Una frase può usare altre frasi.
 | `primavera.txt`           | Vivaldi, La primavera                  | medio      | il ritornello con l'eco |
 | `per-elisa.txt`           | Beethoven, Per Elisa                   | medio      | A, B e ripresa |
 | `toccata.txt`             | Bach, Toccata e fuga in re minore      | difficile  | l'apertura della Toccata |
-| `volo-del-calabrone.txt`  | Rimskij-Korsakov, Il volo del calabrone| difficile  | il tema in mi, la, re |
+| `volo-del-calabrone.txt`  | Rimskij-Korsakov, Il volo del calabrone| difficile  | il tema in mi, la, mi |
 | `marcia-turca.txt`        | Mozart, Marcia turca                   | difficile  | la parte A e l'episodio |
 
 Da aggiungere quando ci sarà una partitura verificata: Bizet, Habanera;
