@@ -47,9 +47,11 @@ re3+fa#3+la3:2 re3+fa#3+la3 | la2+do#3+mi3:2 la2+do#3+mi3 | ...
 - Nome italiano, `#` o `b`, ottava: `do4` è il do centrale (MIDI 60),
   `fa#4`, `sib3`, `mib5`.
 - Durata dopo i due punti: `1` semibreve, `2` minima, `4` semiminima,
-  `8` croma, `16` semicroma, `32` biscroma. Un punto `.` (o due `..`)
-  allunga come in partitura; `t` è la terzina (`8t`); `_` lega due durate
-  (`2_8`).
+  `8` croma, `16` semicroma, `32` biscroma, `64` semibiscroma. Un punto
+  `.` (o due `..`) allunga come in partitura; `t` è la terzina (`8t`); `_`
+  lega due durate (`2_8`).
+- Legatura oltre la stanghetta: `~` in fondo alla nota, che continua nella
+  nota uguale dopo la stanghetta (`sib4:4~ | sib4:8`): si suona una volta.
 - Senza durata, una nota dura quanto la precedente.
 - Pausa: `-` con la durata, per esempio `-:8`.
 - Accordo: note unite da `+`, per esempio `re4+fa#4+la4:2`.
@@ -75,35 +77,38 @@ tonalità). Una frase può usare altre frasi.
 |---------------------------|----------------------------------------|------------|---------------|
 | `inno-alla-gioia.txt`     | Beethoven, Inno alla gioia             | facile     | il tema, due volte (la seconda un'ottava sopra) |
 | `il-mattino.txt`          | Grieg, Il mattino (Peer Gynt)          | facile     | il tema in mi, due volte |
-| `notturno.txt`            | Chopin, Notturno op. 9 n. 2            | facile     | la prima frase, tre volte |
-| `primavera.txt`           | Vivaldi, La primavera                  | medio      | la prima parte del ritornello, quattro volte |
-| `per-elisa.txt`           | Beethoven, Per Elisa                   | medio      | A, B e ripresa |
-| `toccata.txt`             | Bach, Toccata e fuga in re minore      | difficile  | l'apertura della Toccata, due volte |
+| `notturno.txt`            | Chopin, Notturno op. 9 n. 2            | facile     | battute 1-8 |
+| `primavera.txt`           | Vivaldi, La primavera                  | medio      | il ritornello d'apertura, battute 1-13 |
+| `per-elisa.txt`           | Beethoven, Per Elisa                   | medio      | A A B A B A, fino all'episodio in fa |
+| `toccata.txt`             | Bach, Toccata e fuga in re minore      | difficile  | battute 1-12 |
 | `volo-del-calabrone.txt`  | Rimskij-Korsakov, Il volo del calabrone| difficile  | il tema in mi, la, mi, tre volte |
-| `marcia-turca.txt`        | Mozart, Marcia turca                   | difficile  | A A B A B A |
+| `marcia-turca.txt`        | Mozart, Marcia turca                   | difficile  | la prima sezione, A A B A' B A' |
 
 ### Quanto sono fedeli
 
-I brani sono stati scritti a memoria, non copiati da una partitura: vanno
-confrontati con una partitura vera. Le parti aggiunte per il gioco (passaggi
-in altre tonalità, ripetizioni diverse dall'originale) sono state tolte;
-restano ripetizioni dell'originale e queste semplificazioni o incertezze:
+Sei brani sono stati controllati nota per nota sulle partiture libere del
+[Mutopia Project](https://www.mutopiaproject.org/) (compilate con LilyPond
+e confrontate con un programma) e riscritti dove non tornavano:
 
-- **Inno alla gioia**: la ripetizione un'ottava sopra è del gioco; manca
-  l'attacco anticipato (sincopato) della ripresa che c'è in Beethoven.
-- **Il mattino**: il tema viene da una trascrizione in lettere; da
-  controllare i dettagli (per esempio il re# nella quarta battuta).
-- **Notturno**: melodia senza gli abbellimenti; l'armonia della seconda
-  battuta (sotto il si bemolle lungo) è incerta.
-- **La primavera**: c'è solo la prima parte del ritornello.
-- **Per Elisa**: manca il passaggio che collega l'episodio B alla ripresa.
-- **Toccata**: l'apertura è semplificata; la chiusa (re minore con il do#)
-  è approssimata.
-- **Il volo del calabrone**: la discesa iniziale è semplificata (cromatica
-  diritta) e la risalita che chiude ogni giro è del gioco.
-- **Marcia turca**: la parte A dopo l'episodio finisce come la prima volta
-  (in mi minore); nell'originale potrebbe chiudere in la minore. Il finale
-  sul la è del gioco.
+- **Per Elisa, Marcia turca, La primavera, Notturno, Toccata**: le note e i
+  ritmi della melodia sono quelli della partitura; l'accompagnamento è la
+  mano sinistra (o il basso) della partitura. Tolti solo gli abbellimenti
+  più rapidi (acciaccature, trilli, gruppetti, mordenti nel Notturno); nella
+  Toccata i mordenti sono scritti per esteso, le corone sono rese allungando
+  note e pause e nel Prestissimo c'è solo la mano destra (la sinistra la
+  raddoppia all'ottava). Nel Notturno il basso dura un ottavo (al pianoforte
+  lo terrebbe il pedale).
+- **Inno alla gioia**: la melodia coincide con quella della partitura Mutopia
+  (una versione corale del tema). La ripetizione un'ottava sopra e gli
+  accordi dell'accompagnamento sono del gioco.
+
+Due brani non hanno una partitura nel Mutopia Project e sono ancora scritti
+a memoria, da controllare:
+
+- **Il mattino**: il tema viene da una trascrizione in lettere (per esempio
+  il re# nella quarta battuta è da verificare); accordi degli archi del gioco.
+- **Il volo del calabrone**: il tema è quello giusto, ma la discesa iniziale
+  è semplificata e la risalita che chiude ogni giro è del gioco.
 
 Da aggiungere quando ci sarà una partitura verificata: Bizet, Habanera;
 Verdi, Brindisi (La traviata); Brahms, Danza ungherese n. 5; Čajkovskij,

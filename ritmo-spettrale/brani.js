@@ -51,8 +51,10 @@
   /* =================================================================
      2. NOTE E DURATE
      Nota: nome italiano, # o b, ottava (do4 = do centrale = MIDI 60).
-     Durata: 1 2 4 8 16 32 (semibreve … biscroma), "." o ".." per i
-     punti, "t" per le terzine; più durate legate con "_" (es. 4_16).
+     Durata: 1 2 4 8 16 32 64 (semibreve … semibiscroma), "." o ".." per
+     i punti, "t" per le terzine; più durate legate con "_" (es. 4_16).
+     Una nota che finisce con "~" continua nella nota uguale che segue,
+     anche oltre la stanghetta (legatura: si suona una volta sola).
      Durate in semiminime (1 = un quarto).
      ================================================================= */
   function altezza(testo) {
@@ -65,7 +67,7 @@
   function durata(testo) {
     let totale = 0;
     for (const parte of testo.split("_")) {
-      const m = /^(1|2|4|8|16|32)(\.{0,2})(t?)$/.exec(parte);
+      const m = /^(1|2|4|8|16|32|64)(\.{0,2})(t?)$/.exec(parte);
       if (!m) return null;
       let d = 4 / Number(m[1]);
       if (m[2].length >= 1) d += d / 2;
@@ -120,6 +122,7 @@
     let ultimaDurata = 1;
     let inizioBattuta = 0;
     let battuta = 1;
+    let legata = null;                                      // evento che continua nella nota uguale che segue (~)
 
     const lunghezze = [];                                   // durata di ogni battuta, per il controllo finale
     for (const pezzo of testo.split(/\s+/).filter(Boolean)) {
@@ -129,7 +132,8 @@
         battuta += 1;
         continue;
       }
-      const [note, valore] = pezzo.split(":");
+      const lega = pezzo.endsWith("~");
+      const [note, valore] = (lega ? pezzo.slice(0, -1) : pezzo).split(":");
       let d = ultimaDurata;
       if (valore !== undefined) {
         d = durata(valore);
@@ -143,9 +147,16 @@
         const altezze = note.split("+").map((n) => n.startsWith("[") ? Number(n.slice(1, -1)) : altezza(n));
         if (altezze.some((a) => a === null || Number.isNaN(a))) {
           errori.push(`${nomeVoce}, battuta ${battuta}: nota "${note}" non valida`);
+        } else if (legata && legata.altezze.join() === altezze.join()) {
+          legata.durata += d;                               // legatura: la nota continua
+          legata = lega ? legata : null;
         } else {
-          eventi.push({ inizio: tempo, durata: d, altezze });
+          const evento = { inizio: tempo, durata: d, altezze };
+          eventi.push(evento);
+          legata = lega ? evento : null;
         }
+      } else {
+        legata = null;
       }
       tempo += d;
     }

@@ -1,7 +1,8 @@
 # MARCIA TURCA – Wolfgang Amadeus Mozart
-# Sonata K 331, III movimento "Rondò alla turca" (1783): la parte A in
-# la minore ripetuta, poi due volte l'episodio in do con il ritorno di A,
-# come nell'originale (|: A :| |: B A :|).
+# Sonata K 331, III movimento "Rondò alla turca" (1783): la prima sezione
+# come nell'originale, |: A :| |: B A' :|, fino all'episodio in la
+# maggiore. Controllato sulla partitura del Mutopia Project: melodia
+# della mano destra (con le terze), mano sinistra nell'accompagnamento.
 
 titolo: Marcia turca
 autore: W. A. Mozart
@@ -14,26 +15,35 @@ misura: 2/4
 
 @spunto = si4:16 la4 sol#4 la4
 @a1 = do5:8 -:8 re5:16 do5 si4 do5 | mi5:8 -:8 fa5:16 mi5 re#5 mi5 | si5:16 la5 sol#5 la5 si5 la5 sol#5 la5 | do6:4 la5:8 do6:8 |
-# seconda frase: l'ultima battuta resta aperta (la completa lo spunto o una pausa)
-@a2 = si5:8 la5 sol5 la5 | si5:8 la5 sol5 la5 | si5:8 la5 sol5 fa#5 | mi5:4
-@b = mi5:8 fa5 sol5 sol5 | la5:16 sol5 fa5 mi5 re5:4 | mi5:8 fa5 sol5 sol5 | la5:16 sol5 fa5 mi5 re5:4 | do5:8 re5 mi5 mi5 | fa5:16 mi5 re5 do5 @spunto |
+# seconda frase di A: va in mi minore; l'ultima battuta resta aperta
+@a2 = si5:8 fa#5+la5 mi5+sol5 fa#5+la5 | si5:8 fa#5+la5 mi5+sol5 fa#5+la5 | si5:8 fa#5+la5 mi5+sol5 re#5+fa#5 | mi5:4
+# levare dell'episodio B (seconda metà della battuta)
+@verso_b = do5+mi5:8 re5+fa5
+# episodio B in do maggiore, a terze; l'ultima battuta resta aperta
+@b = mi5+sol5:8 mi5+sol5 la5:16 sol5 fa5 mi5 | si4+re5:4 do5+mi5:8 re5+fa5 | mi5+sol5:8 mi5+sol5 la5:16 sol5 fa5 mi5 | si4+re5:4 la4+do5:8 si4+re5 | do5+mi5:8 do5+mi5 fa5:16 mi5 re5 do5 | sol#4+si4:4 la4+do5:8 si4+re5 | do5+mi5:8 do5+mi5 fa5:16 mi5 re5 do5 | sol#4+si4:4
+# ritorno di A: le prime tre battute uguali, poi la chiusa in la minore
+@ritorno = do5:8 -:8 re5:16 do5 si4 do5 | mi5:8 -:8 fa5:16 mi5 re#5 mi5 | si5:16 la5 sol#5 la5 si5 la5 sol#5 la5 | do6:4 la5:8 si5:8 | do6:8 si5 la5 sol#5 | la5:8 mi5 fa5 re5 | do5:4 si4:8. la4:32 si4 | la4:4
 
-@a1_s = la3:4 do4+mi4 | la3:4 do4+mi4 | la3:4 do4+mi4 | la3:4 do4+mi4 |
-@a2_s = mi3:4 sol3+si3 | mi3:4 sol3+si3 | si2:4 -:8 re#3+fa#3+la3:8 | mi3:4
-@b_s = do3:4 mi3+sol3 | sol2:4 si2+re3+fa3 | do3:4 mi3+sol3 | sol2:4 si2+re3+fa3 | la2:4 do3+mi3 | mi2:4 sol#2+si2+re3 |
+# mano sinistra: il basso e l'accordo ribattuto (in A), le ottave spezzate (in B)
+@a1_s = la3:8 do4+mi4 do4+mi4 do4+mi4 | la3:8 do4+mi4 do4+mi4 do4+mi4 | la3:8 do4+mi4 la3 do4+mi4 | la3:8 do4+mi4 do4+mi4 do4+mi4 |
+@a2_s = mi3:8 si3+mi4 si3+mi4 si3+mi4 | mi3:8 si3+mi4 si3+mi4 si3+mi4 | mi3:8 si3+mi4 si2 si3 | mi3:4
+@b_s = do3:8 do4 mi3 mi4 | sol3:4 -:4 | do3:8 do4 mi3 mi4 | sol3:4 -:4 | la2:8 la3 do3 do4 | mi3:4 -:4 | la2:8 la3 do3 do4 | mi3:4
+@ritorno_s = la3:8 do4+mi4 do4+mi4 do4+mi4 | la3:8 do4+mi4 do4+mi4 do4+mi4 | la3:8 do4+mi4 la3 do4+mi4 | fa3:8 la3+re#4 la3+re#4 la3+re#4 | mi3:8 la3+mi4 re3 fa3+si3 | do3:8 mi3+la3 re3 fa3+si3 | mi3+la3:8 mi3+la3 mi3+sol#3 mi3+sol#3 | la2+la3:4
 
 [melodia]
 @spunto |
-@a1 @a2 @spunto | @a1 @a2 -:4 |
-@b
-@a1 @a2 -:4 |
-@b
-@a1 la5:4 -:4 |
+@a1 @a2 @spunto |
+@a1 @a2 @verso_b |
+@b @spunto |
+@ritorno @verso_b |
+@b @spunto |
+@ritorno -:4 |
 
 [accompagnamento]
 -:4 |
-@a1_s @a2_s -:4 | @a1_s @a2_s -:4 |
-@b_s
 @a1_s @a2_s -:4 |
-@b_s
-@a1_s la2+la3:4 -:4 |
+@a1_s @a2_s -:4 |
+@b_s -:4 |
+@ritorno_s -:4 |
+@b_s -:4 |
+@ritorno_s -:4 |

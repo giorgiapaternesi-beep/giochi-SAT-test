@@ -1,6 +1,9 @@
 # NOTTURNO OP. 9 N. 2 – Fryderyk Chopin
-# Notturno in mi bemolle maggiore (1832): la prima frase (battute 1-4),
-# tre volte. Accompagnamento: basso e accordo per ogni gruppo di tre crome.
+# Notturno in mi bemolle maggiore (1832): le battute 1-8 (il tema e la
+# sua prima ripresa con gli abbellimenti), dalla partitura del Mutopia
+# Project. Tolti solo gli abbellimenti più rapidi (trillo, acciaccature,
+# gruppetti); nell'ultima battuta il mi bemolle è tenuto per chiudere.
+# Mano sinistra di Chopin: il basso e i due accordi per ogni movimento.
 
 titolo: Notturno op. 9 n. 2
 autore: F. Chopin
@@ -8,28 +11,29 @@ opera: Notturno in mi bemolle maggiore
 difficolta: facile
 strumento: pianoforte
 accompagnamento: pianoforte
-tempo: 80          # in 12/8: una croma = 160
+tempo: 66          # in 12/8: una croma = 132, come nella partitura
 misura: 12/8
-
-@m1 = sol5:2 fa5:8 sol5:4 fa5:8 mib5:4. sib4:8 |
-@m2 = sol5:4 do5:8 do6:4 sol5:8 sib5:4. lab5:4. |
-@m3 = sol5:4 fa5:8 sol5:4 re5:8 mib5:4. do5:4. |
-@m4 = sib4:4. re6:16 do6 sib5 lab5 sol5 lab5 do5:8 re5 mib5:4. sib4:8 |
-@m4fine = sib4:4. re6:16 do6 sib5 lab5 sol5 lab5 do5:8 re5 mib5:4. -:8 |
-@frase = @m1 @m2 @m3 @m4
-
-@mib = mib2:4. sol3+sib3+mib4 sib2 sol3+sib3+mib4 |
-@s2 = do3:4. sol3+do4+mib4 lab2 lab3+do4+mib4 |
-@s3 = sib2:4. sol3+sib3+mib4 do3 sol3+do4+mib4 |
-@s4 = sib2:4. fa3+lab3+re4 sib2 sol3+sib3+mib4 |
-@frase_s = @mib @s2 @s3 @s4
 
 [melodia]
 sib4:8 |
-@frase @frase @m1 @m2 @m3 @m4fine
-mib5+sol5+sib5:2. |
+sol5:2 fa5:8 sol5:8 fa5:4. mib5:4 sib4:8 |
+sol5:4 do5:8 do6:4 sol5:8 sib5:4. lab5:4 sol5:8 |
+fa5:4. sol5:4 re5:8 mib5:4. do5:4. |
+sib4:8 re6:8 do6:8 sib5:16 lab5:16 sol5:16 lab5:16 do5:16 re5:16 mib5:4. -:4 sib4:8 |
+sol5:4. fa5:16 sol5:16 fa5:16 mi5:16 fa5:16 sol5:16 fa5:16 -:16 mib5:4_16 fa5:16 mib5:16 re5:16 mib5:16 fa5:16 |
+sol5:16 si4:16 do5:16 reb5:16 do5:16 fa5:16 mi5:16 lab5:16 sol5:16 reb6:16 do6:16 sol5:16 sib5:4. lab5:4 sol5:8 |
+fa5:4. sol5:16 -:16 sol5:8 re5:8 mib5:4. do5:4. |
+sib4:8 re6:8 do6:8 sib5:16 lab5:16 sol5:16 lab5:16 do5:16 re5:16 mib5:2 re5:8 mib5:8~ |
+mib5:2. |
 
 [accompagnamento]
 -:8 |
-@frase_s @frase_s @frase_s
+mib2:8 sol3+mib4:8 sib3+mib4+sol4:8 mib3:8 lab3+re4:8 si3+re4+lab4:8 mib2:8 sol3+mib4:8 sib3+mib4+sol4:8 re2:8 sol3+mib4:8 sib3+mib4+sol4:8 |
+do2:8 sol3+mi4:8 sib3+mi4+sol4:8 do3:8 sol3+mi4:8 do4+mi4+sib4:8 fa2:8 fa3+reb4:8 sib3+reb4+mi4:8 fa2:8 fa3+do4:8 lab3+do4+fa4:8 |
+sib2:8 fa3+re4:8 sib3+re4+lab4:8 si2:8 sol3+fa4:8 re4+fa4+sol4:8 do3:8 sol3+mib4:8 do4+mib4+sol4:8 la2:8 fa#3+mib4:8 do4+mib4+fa#4:8 |
+sib2:8 fa3+mib4:8 sib3+mib4+lab4:8 sib1:8 fa3+re4:8 sib3+lab4:8 mib2:8 sol3+mib4:8 sib3+mib4+sol4:8 mib3:8 sol3+mib4:8 sib3+mib4+sol4:8 |
+mib3:8 sol3+mib4:8 sib3+mib4+sol4:8 mib3:8 lab3+re4:8 si3+re4+lab4:8 mib3:8 sol3+mib4:8 sib3+mib4+sol4:8 re3:8 sol3+mib4:8 sib3+mib4+sol4:8 |
+do3:8 sol3+mi4:8 sib3+mi4+sol4:8 do3:8 sol3+mi4:8 do4+mi4+sib4:8 fa2:8 fa3+reb4:8 sib3+reb4+mi4:8 fa2:8 fa3+do4:8 lab3+do4+fa4:8 |
+sib2:8 fa3+re4:8 sib3+re4+lab4:8 si2:8 sol3+fa4:8 re4+fa4+sol4:8 do3:8 sol3+mib4:8 do4+mib4+sol4:8 la2:8 fa#3+mib4:8 do4+mib4+fa#4:8 |
+sib2:8 fa3+mib4:8 sib3+mib4+lab4:8 sib1:8 fa3+re4:8 sib3+lab4:8 mib2:8 sol3+mib4:8 sib3+mib4+sol4:8 mib3:8 sol3+mib4:8 sib3+mib4+sol4:8 |
 mib2+mib3+sol3+sib3:2. |
