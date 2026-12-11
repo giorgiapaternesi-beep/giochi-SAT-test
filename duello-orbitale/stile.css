@@ -1,0 +1,570 @@
+/* =====================================================================
+   DUELLO ORBITALE – aspetto del gioco
+   Le parti comuni (barra in alto, sfondo stellato, caratteri, colori
+   --gs-…) sono in assets/css/giochisat.css; qui c'è solo ciò che
+   riguarda questo gioco.
+
+   INDICE
+     1. Colori e regole di base
+     2. Schermata iniziale (nomi e modalità)
+     3. Campo di gioco: i due pannelli dei giocatori
+     4. Sensori e pulsante "Punta e trascina"
+     5. Arena: pianeta, evento da inquadrare, raggi e mirini
+     6. Messaggi e cartello del turno
+     7. Risultato finale
+     8. Schermi stretti o in verticale, movimento ridotto
+   ===================================================================== */
+
+
+/* =================================================================
+   1. COLORI E REGOLE DI BASE
+   ================================================================= */
+:root {
+  --ink: #b8cbeb;           /* testo */
+  --muted: #bab5d9;         /* testi secondari */
+  --line: #3d628f;          /* bordi */
+  --p1: #2563eb;            /* giocatore blu */
+  --p2: #f97316;            /* giocatore arancione */
+}
+
+* { box-sizing: border-box; }
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overscroll-behavior: none;
+}
+body {
+  font-family: var(--gs-testo-font);
+  color: var(--ink);
+  touch-action: manipulation;       /* niente zoom col doppio tocco */
+  -webkit-user-select: none;
+  user-select: none;
+}
+button,
+input { font: inherit; }
+
+.hidden { display: none !important; }
+
+/* tutta la pagina sotto la barra comune */
+.shell {
+  min-height: calc(100vh - var(--gs-alto-barra, 68px));
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* riquadro centrale (schermata iniziale e risultato) */
+.screen {
+  width: min(760px, 96vw);
+  margin: auto;
+  background: #1c204f;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 20px 60px rgba(2, 6, 23, 0.502);
+}
+.screen h2 {
+  text-align: center;
+  color: #b1d2f1;
+  font-size: clamp(25px, 5vw, 38px);
+  margin: 3px 0 9px;
+}
+.screen > p {
+  text-align: center;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.btn {
+  border: 0;
+  border-radius: 14px;
+  background: #2f6bff;
+  color: #ffffff;
+  font-weight: 900;
+  padding: 14px 22px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+
+/* =================================================================
+   2. SCHERMATA INIZIALE (nomi e modalità)
+   ================================================================= */
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin: 22px 0;
+}
+.mode {
+  border: 2px solid var(--line);
+  border-radius: 17px;
+  background: #1e2255;
+  padding: 17px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.mode:hover,
+.mode:focus-visible {
+  border-color: #60a5fa;
+  outline: none;
+}
+.mode b {
+  display: block;
+  color: #b1d2f1;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.mode span {
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.names label { font-weight: 800; }
+.names input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  border: 2px solid var(--line);
+  border-radius: 11px;
+  padding: 11px;
+}
+.p1txt { color: var(--p1); }
+.p2txt { color: var(--p2); }
+
+.help {
+  margin-top: 18px;
+  background: #1b395e;
+  border-radius: 14px;
+  padding: 13px;
+  color: #e8e5f5;
+  line-height: 1.4;
+}
+
+
+/* =================================================================
+   3. CAMPO DI GIOCO: I DUE PANNELLI DEI GIOCATORI
+   Blu a sinistra, arena al centro, arancione a destra.
+   --pc = colore del giocatore (nel pannello)
+   ================================================================= */
+#game {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(185px, 1fr) minmax(330px, 2.25fr) minmax(185px, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.player {
+  border: 3px solid var(--pc);
+  background: #1d2254;
+  border-radius: 20px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.player.locked {                      /* sensore sbagliato: bloccato per 2 secondi */
+  filter: grayscale(0.4);
+  opacity: 0.62;
+}
+.player.winner {                      /* ha inquadrato l'evento */
+  box-shadow:
+    0 0 0 5px #facc15,
+    0 0 35px rgba(250, 204, 21, 0.667);
+}
+.player h2 {
+  font-size: clamp(17px, 2vw, 26px);
+  margin: 0;
+  color: var(--pc);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.score {
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 900;
+  color: var(--pc);
+  margin: 2px 0;
+}
+.satellite {
+  height: 100px;
+  position: relative;
+  margin: 2px 0;
+}
+.satellite svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* messaggio sotto i pulsanti del giocatore */
+.pmsg {
+  min-height: 37px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  margin: 8px 0 0;
+  color: #e8e5f5;
+}
+
+
+/* =================================================================
+   4. SENSORI E PULSANTE "PUNTA E TRASCINA"
+   ================================================================= */
+.sensors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: auto;                   /* in fondo al pannello */
+}
+.sensor {
+  min-height: 52px;
+  border: 2px solid #3d638f;
+  border-radius: 11px;
+  background: #1c204f;
+  color: #e8e5f5;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 7px 4px;
+  touch-action: manipulation;
+}
+.sensor.selected {
+  background: var(--pc);
+  border-color: var(--pc);
+  color: #ffffff;
+}
+.sensor:disabled { opacity: 0.55; }
+
+/* si preme qui e si trascina il raggio fino all'evento */
+.aimpad {
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pc);
+  color: #ffffff;
+  padding: 11px 6px;
+  font-weight: 900;
+  cursor: grab;
+  touch-action: none;
+}
+.aimpad:active {
+  cursor: grabbing;
+  filter: brightness(0.9);
+}
+
+
+/* =================================================================
+   5. ARENA: PIANETA, EVENTO DA INQUADRARE, RAGGI E MIRINI
+   Le posizioni sono in percentuale dell'arena (le mette gioco.js).
+   ================================================================= */
+.arena {
+  position: relative;
+  border: 2px solid #49639f;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #163d86, #09163d 72%);
+  touch-action: none;
+  min-height: 460px;
+}
+.stars {                              /* puntini di sfondo */
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#1c204f 1px, transparent 1px);
+  background-size: 41px 41px;
+  opacity: 0.22;
+}
+
+/* in alto: evento N di 6, nome dell'evento, secondi rimasti */
+.hud {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 8px;
+  z-index: 5;
+  text-align: center;
+  color: #ffffff;
+}
+.round {
+  font-weight: 800;
+  color: #d7e3ff;
+  font-size: 13px;
+}
+.event-name {
+  display: table;                     /* largo quanto il testo, centrato */
+  margin: 5px auto 7px;
+  padding: 7px 16px;
+  border: 3px solid #facc15;
+  border-radius: 999px;
+  background: #1c204f;
+  color: #b2c9f0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.533);
+  font-size: clamp(19px, 2.3vw, 29px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+.timer {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #1c204f;
+  color: #b4c3ef;
+  font-size: 25px;
+  font-weight: 900;
+  border: 4px solid #3d5a8f;
+}
+
+/* il pianeta: oceano, tre continenti e due nuvole */
+.earth {
+  position: absolute;
+  width: min(78%, 430px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 27%, #85d0ff 0, #3185df 42%, #0c4c9a 75%, #092b65 100%);
+  box-shadow:
+    0 0 0 8px rgba(137, 216, 255, 0.188),
+    0 0 35px rgba(69, 170, 255, 0.4);
+  overflow: hidden;
+}
+.land {
+  position: absolute;
+  background: #47b86c;
+  border-radius: 47% 53% 45% 55%;
+}
+.land.a { width: 44%; height: 28%; left: 10%; top: 25%; transform: rotate(-13deg); }
+.land.b { width: 31%; height: 38%; right: 14%; bottom: 15%; transform: rotate(19deg); }
+.land.c { width: 17%; height: 14%; right: 8%; top: 25%; }
+.cloud {
+  position: absolute;
+  width: 28%;
+  height: 7%;
+  border-radius: 999px;
+  background: rgba(28, 32, 79, 0.651);
+  filter: blur(1px);
+}
+.cloud.a { left: 18%; top: 19%; }
+.cloud.b { right: 5%; top: 52%; }
+
+/* l'evento da inquadrare: cerchio giallo che pulsa, con l'icona */
+.target {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 4px solid #facc15;
+  background: rgba(28, 32, 79, 0.6);
+  box-shadow:
+    0 0 0 7px rgba(250, 204, 21, 0.208),
+    0 0 25px #facc15;
+  animation: pulse 1s infinite;
+}
+.target span { font-size: 36px; }
+.target::after {                      /* anello che si allarga */
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border: 3px solid #facc15;
+  border-radius: 50%;
+  animation: ring 1s infinite;
+}
+@keyframes pulse {
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+@keyframes ring {
+  to { transform: scale(1.35); opacity: 0; }
+}
+
+/* raggio dal satellite al punto scelto */
+.beam {
+  position: absolute;
+  height: 5px;
+  transform-origin: 0 50%;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 999px;
+  opacity: 0.9;
+}
+.beam.p1 { background: var(--p1); box-shadow: 0 0 12px var(--p1); }
+.beam.p2 { background: var(--p2); box-shadow: 0 0 12px var(--p2); }
+
+/* mirino nel punto scelto */
+.cross {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--pc);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+}
+.cross::before,
+.cross::after {
+  content: "";
+  position: absolute;
+  background: var(--pc);
+}
+.cross::before { width: 64px; height: 3px; left: -12px; top: 19px; }   /* linea orizzontale */
+.cross::after { height: 64px; width: 3px; top: -12px; left: 19px; }    /* linea verticale */
+
+
+/* =================================================================
+   6. MESSAGGI E CARTELLO DEL TURNO
+   ================================================================= */
+
+/* messaggio in basso nell'arena */
+.center-msg {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  background: #1c204f;
+  color: #e8e5f5;
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-weight: 900;
+  text-align: center;
+  max-width: 92%;
+}
+
+/* tocchi alternati: cartello "Turno di …" sopra l'arena (--tc = colore del giocatore) */
+.turn-banner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 18, 45, 0.867);
+  z-index: 9;
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+}
+.turn-card {
+  max-width: 420px;
+  background: #102454;
+  border: 2px solid #7994d8;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.533);
+}
+.turn-event {
+  display: block;
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  border: 3px solid #facc15;
+  border-radius: 999px;
+  background: #1c204f;
+  color: #b2c9f0;
+  font-size: clamp(20px, 3vw, 27px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+.turn-banner strong {
+  display: block;
+  font-size: clamp(28px, 5vw, 48px);
+  color: var(--tc);
+}
+.turn-banner span {
+  display: block;
+  margin: 10px 0 16px;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #dce7ff;
+}
+.turn-start {
+  border: 0;
+  border-radius: 14px;
+  padding: 13px 22px;
+  background: #1c204f;
+  color: #b2c9f0;
+  font-weight: 900;
+  font-size: 18px;
+  cursor: pointer;
+}
+.turn-start:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+
+/* =================================================================
+   7. RISULTATO FINALE
+   ================================================================= */
+.final-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.final-score {
+  border: 3px solid var(--pc);
+  border-radius: 17px;
+  text-align: center;
+  padding: 15px;
+}
+.final-score b {
+  display: block;
+  font-size: 38px;
+  color: var(--pc);
+}
+.final-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.final-actions a { text-decoration: none; }
+
+
+/* =================================================================
+   8. SCHERMI STRETTI O IN VERTICALE, MOVIMENTO RIDOTTO
+   L'arena va sopra, i due pannelli affiancati sotto.
+   ================================================================= */
+@media (max-width: 780px), (orientation: portrait) {
+  .shell { padding: 7px; }
+  #game {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(360px, 1fr) auto;
+  }
+  .arena {
+    grid-column: 1/3;
+    grid-row: 1;
+    min-height: 360px;
+  }
+  .player {
+    grid-row: 2;
+    min-height: 240px;
+  }
+  .satellite { display: none; }
+  .sensors { margin-top: 5px; }
+  .pmsg { min-height: 30px; }
+  .earth { width: min(72%, 330px); }
+  .screen { padding: 17px; }
+  .mode-grid,
+  .names { grid-template-columns: 1fr; }
+}
+
+/* chi ha chiesto meno movimento nelle impostazioni del dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
