@@ -59,6 +59,9 @@ window.GIOCHISAT_CONFIG = Object.freeze({
     { id: "prato-stellato",     nome: "Prato stellato",      tipo: "single", colore: "#9BE15D", percorso: "prato-stellato/",
       descrizione: "Non tutto quello che luccica è una stella.",
       icona: '<path d="M12 3c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5C8.1 10.8 11.3 7.6 12 3z"/>' },
+    { id: "ritmo-spettrale",    nome: "Ritmo spettrale",     tipo: "single", colore: "#E879F9", percorso: "ritmo-spettrale/",
+      descrizione: "Suona la musica classica premendo le bande del sensore a tempo.",
+      icona: '<rect x="3.5" y="3.5" width="4" height="4" rx="1"/><rect x="10" y="8" width="4" height="4" rx="1"/><rect x="16.5" y="12.5" width="4" height="4" rx="1"/><path d="M3 20.5h18"/>' },
 
     { id: "quizzone",           nome: "Quizzone Live",       tipo: "multi",  colore: "#9B7BFF", percorso: "quizzone/",
       descrizione: "Tutti insieme durante gli eventi: cinque domande e risultati in diretta.",
@@ -121,6 +124,11 @@ window.GIOCHISAT_CONFIG = Object.freeze({
       facile:    { colonne: 8,  righe: 8,  satelliti: 10, descrizione: "Campo 8×8, 10 satelliti" },
       media:     { colonne: 12, righe: 9,  satelliti: 18, descrizione: "Campo 12×9, 18 satelliti" },
       difficile: { colonne: 16, righe: 10, satelliti: 30, descrizione: "Campo 16×10, 30 satelliti" }
+    },
+    "ritmo-spettrale": {              // bande del sensore (pulsanti) e parte di note mancate oltre cui si perde
+      facile:    { bande: 1, mancateMassime: 0.7, descrizione: "Sensore termico: 1 banda. Perdi oltre il 70% di note mancate" },
+      media:     { bande: 3, mancateMassime: 0.5, descrizione: "Sensore multispettrale: 3 bande. Perdi oltre il 50% di note mancate" },
+      difficile: { bande: 6, mancateMassime: 0.3, descrizione: "Sensore iperspettrale: 6 bande. Perdi oltre il 30% di note mancate" }
     }
   },
   difficoltaPredefinita: "media",
@@ -136,9 +144,9 @@ window.GIOCHISAT_CONFIG = Object.freeze({
        Una sfida abbandonata non dà mai l'attestato. */
     puntiMinimiAttestato: 0,
     difficolta: {
-      facile:    { nome: "Facile",    giochi: 8, minuti: 60, descrizione: "Pochi pezzi e coppie, domande facili, tempi larghi e nessun conto alla rovescia nei quiz." },
-      media:     { nome: "Media",     giochi: 8, minuti: 60, descrizione: "Griglie più grandi, domande un po' più impegnative e un po' di tempo nei quiz." },
-      difficile: { nome: "Difficile", giochi: 8, minuti: 60, descrizione: "Tanti pezzi, domande difficili, tempi stretti e nessun aiuto." }
+      facile:    { nome: "Facile",    giochi: 9, minuti: 60, descrizione: "Pochi pezzi e coppie, domande facili, tempi larghi e nessun conto alla rovescia nei quiz." },
+      media:     { nome: "Media",     giochi: 9, minuti: 60, descrizione: "Griglie più grandi, domande un po' più impegnative e un po' di tempo nei quiz." },
+      difficile: { nome: "Difficile", giochi: 9, minuti: 60, descrizione: "Tanti pezzi, domande difficili, tempi stretti e nessun aiuto." }
     }
   },
 
@@ -148,7 +156,9 @@ window.GIOCHISAT_CONFIG = Object.freeze({
          giusto) si prende la parte delle risposte giuste al primo colpo
          (4 giuste su 5 = 4/5 del valore);
        - in Parole in orbita la parte delle parole trovate, con tutti i
-         punti da "obiettivo" parole in su.
+         punti da "obiettivo" parole in su;
+       - in Ritmo spettrale la parte delle note prese, moltiplicata per la
+         difficoltà del brano scelto ("brani": facile, medio, difficile).
      Se la sfida è completata in tempo, ogni minuto avanzato vale
      "minutoAvanzato" punti. Alla fine tutto si moltiplica per la difficoltà. */
   punti: {
@@ -160,7 +170,8 @@ window.GIOCHISAT_CONFIG = Object.freeze({
       "sat-doku":           { valore: 100 },
       "memory":             { valore: 80 },
       "puzzle-satelliti":   { valore: 60 },
-      "prato-stellato":     { valore: 60 }
+      "prato-stellato":     { valore: 60 },
+      "ritmo-spettrale":    { valore: 100, brani: { facile: 0.7, medio: 1, difficile: 1.3 } }
     },
     minutoAvanzato: 5,
     difficolta: { facile: 1, media: 1.5, difficile: 2 }

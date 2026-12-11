@@ -1,0 +1,10 @@
+# Brani di Ritmo spettrale, nell'ordine in cui compaiono nella scelta.
+# Un nome di file per riga (i file sono in questa cartella).
+inno-alla-gioia.txt
+il-mattino.txt
+notturno.txt
+primavera.txt
+per-elisa.txt
+toccata.txt
+volo-del-calabrone.txt
+marcia-turca.txt

@@ -649,7 +649,8 @@
       ms: s.inizioGioco ? Date.now() - s.inizioGioco : null,
       punti: info.punti ?? null,
       giuste: info.giuste ?? null,
-      totale: info.totale ?? null
+      totale: info.totale ?? null,
+      moltiplicatore: info.moltiplicatore ?? null      // del gioco (es. difficoltà del brano in Ritmo spettrale)
     });
     s.indice += 1;
     s.inizioGioco = null;
@@ -744,6 +745,8 @@
   /* Da chiamare in ogni gioco quando la partita finisce.
      completato:false = partita persa (es. tempo del gioco scaduto): nella
      sfida vale 0 punti e si passa al gioco successivo, senza riprovare.
+     giuste/totale: i punti sono in proporzione; moltiplicatore: in più,
+     deciso dal gioco (es. la difficoltà del brano in Ritmo spettrale).
      Nella sfida compare la finestra per passare al gioco successivo
      (ritardo: millisecondi per lasciar vedere l'ultima mossa). */
   function fineGioco(id, info) {
@@ -805,7 +808,8 @@
      10. PUNTI DELLA SFIDA (regole in config.js → punti)
        - ogni gioco completato vale il suo "valore"; nei giochi che
          contano le risposte (giuste/totale, o giuste/obiettivo) se ne
-         prende la parte
+         prende la parte; un gioco può aggiungere il suo moltiplicatore
+         (es. la difficoltà del brano in Ritmo spettrale)
        - sfida completata in tempo: punti per ogni minuto avanzato
        - tutto moltiplicato per la difficoltà
      I punti di ogni riga sono già moltiplicati: la somma fa il totale.
@@ -821,6 +825,7 @@
       let valore = g.valore || 0;
       const su = g.obiettivo || r.totale;
       if (r.giuste != null && su) valore *= Math.min(1, Math.max(0, r.giuste / su));
+      if (r.moltiplicatore) valore *= r.moltiplicatore;
       return valore;
     },
 

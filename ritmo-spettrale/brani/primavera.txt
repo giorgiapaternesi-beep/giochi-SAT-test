@@ -1,0 +1,33 @@
+# LA PRIMAVERA – Antonio Vivaldi
+# Le quattro stagioni, concerto n. 1 RV 269, I movimento (1725): il
+# ritornello con la sua eco, in mi maggiore e poi in si maggiore.
+
+titolo: La primavera
+autore: A. Vivaldi
+opera: Le quattro stagioni
+difficolta: medio
+strumento: violino
+accompagnamento: archi
+tempo: 100
+misura: 4/4
+
+# il ritornello: due battute uguali e la chiusa (l'ultima battuta resta
+# aperta: la completa la nota che porta al ritornello seguente)
+@t = sol#5:8 sol#5 sol#5 fa#5:16 mi5 si5:4. si5:16 la5 | sol#5:8 sol#5 sol#5 fa#5:16 mi5 si5:4. si5:16 la5 | sol#5:8 la5:16 si5 la5:8 sol#5 fa#5:4 -:8
+
+# il basso: semiminime ribattute, come nei concerti barocchi
+@t_s = mi3:4 mi3 mi3 mi3 | mi3:4 mi3 mi3 mi3 | mi3:4 si2 si2 si2:8
+
+[melodia]
+mi5:8 |
+@t mi5:8 | @t si4:8 |
+@t^-5 si4:8 | @t^-5 mi5:8 |
+@t mi5:8 | @t mi5:8 |
+@t -:8 | mi5:1 |
+
+[accompagnamento]
+-:8 |
+@t_s -:8 | @t_s -:8 |
+@t_s^-5 -:8 | @t_s^-5 -:8 |
+@t_s -:8 | @t_s -:8 |
+@t_s -:8 | mi2+mi3:1 |

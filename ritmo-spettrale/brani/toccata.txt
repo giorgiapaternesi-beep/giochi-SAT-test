@@ -1,0 +1,31 @@
+# TOCCATA E FUGA IN RE MINORE – Johann Sebastian Bach
+# BWV 565: l'apertura della Toccata. Il motivo con il mordente in tre
+# ottave, l'accordo che si costruisce sul re del pedale e la chiusa;
+# la seconda volta all'ottava, a due mani.
+
+titolo: Toccata e fuga in re minore
+autore: J. S. Bach
+opera: BWV 565
+difficolta: difficile
+strumento: organo
+accompagnamento: organo
+tempo: 58
+misura: 4/4
+
+@motivo = la5:32 sol5 la5:8. -:4 sol5:32 fa5 mi5 re5 do#5:16 re5:4 -:16 |
+@costruzione = do#4:8 mi4 sol4 sib4 do#5 mi5 sol5 sib5 |
+@chiusa = re4+fa4+la4+re5:2 -:4 la4+re5:8 la4+do#5 | re4+fa4+la4+re5:1 |
+@apertura = @motivo @motivo^-12 @motivo^-24 @costruzione @chiusa
+
+# la seconda volta il motivo è a ottave (due note insieme)
+@motivo2 = la4+la5:32 sol4+sol5 la4+la5:8. -:4 sol4+sol5:32 fa4+fa5 mi4+mi5 re4+re5 do#4+do#5:16 re4+re5:4 -:16 |
+@apertura2 = @motivo2 @motivo2^-12 @costruzione @costruzione^12 @chiusa
+
+# il pedale: re grave tenuto
+@pedale = -:1 | -:1 | re2:1 | re2:1 | re2:1 | re2:1 |
+
+[melodia]
+@apertura @apertura2
+
+[accompagnamento]
+@pedale @pedale

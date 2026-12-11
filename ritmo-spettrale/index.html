@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ritmo spettrale – Giochi SAT</title>
+
+  <!--
+    RITMO SPETTRALE
+    Le note scendono lungo le corsie: si tocca il pulsante (o si preme il
+    tasto) quando la nota ci passa sopra. Le corsie sono le bande del
+    sensore: 1 (termico), 3 (multispettrale) o 6 (iperspettrale), secondo
+    la difficoltà. Questa pagina contiene solo la struttura.
+      stile.css → aspetto
+      brani.js  → lettura dei brani (cartella brani/) e note per corsia
+      suono.js  → strumenti (cartella suoni/) e audio
+      gioco.js  → scelta del brano, partita, giudizio, fine
+  -->
+
+  <!-- parti comuni dei Giochi SAT: impostazioni, stile e funzioni -->
+  <script src="../assets/config.js"></script>
+  <link rel="stylesheet" href="../assets/css/giochisat.css">
+  <script src="../assets/js/giochisat.js"></script>
+
+  <!-- stile di questo gioco -->
+  <link rel="stylesheet" href="stile.css">
+
+  <!-- conteggio anonimo delle partite -->
+  <script src="../assets/game-stats.js" defer></script>
+</head>
+
+<!-- data-gioco: quale gioco è (per le parti comuni); --gs-colore: il suo colore -->
+<body class="gs" data-gioco="ritmo-spettrale" style="--gs-colore:#E879F9">
+
+  <!-- Barra in alto, uguale in tutti i Giochi SAT -->
+  <header class="gs-barra">
+    <a class="gs-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></a>
+    <div class="gs-titolo"><i aria-hidden="true"></i><h1>Ritmo spettrale</h1></div>
+    <button class="gs-nome" type="button" aria-label="Cambia soprannome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Soprannome</span></button>
+    <img class="gs-logo" src="../assets/logo-arpa-lazio.jpg" alt="ARPA Lazio">
+  </header>
+
+  <!-- 1. SCELTA DEL BRANO: i brani li elenca gioco.js da brani/elenco.txt -->
+  <main class="gs-pagina r-scelta" id="scelta">
+    <h2>Scegli il brano</h2>
+    <p class="r-regola" id="regola"></p>
+    <p class="r-tasti" id="tasti"></p>
+    <div class="r-elenco" id="elenco-brani"><p class="r-attesa">Carico i brani…</p></div>
+    <div class="r-piede"><button type="button" class="gs-btn" id="suona" disabled>Suona ▸</button></div>
+  </main>
+
+  <!-- 2. PARTITA: brano e punti, le corsie (le crea gioco.js), i conteggi -->
+  <section class="r-partita gs-nascosto" id="partita">
+    <div class="r-info">
+      <div class="r-brano">
+        <b id="brano-titolo"></b><span id="brano-autore"></span>
+        <div class="r-avanzamento" aria-hidden="true"><i id="avanzamento"></i></div>
+      </div>
+      <div class="r-punti"><b id="punti">0</b><small id="combo"></small></div>
+    </div>
+    <div class="r-campo" id="campo"></div>
+    <div class="r-conti" aria-live="off">
+      <span>Perfetti <b id="n-perfetti">0</b></span>
+      <span>Bene <b id="n-bene">0</b></span>
+      <span>Mancati <b id="n-mancati">0</b></span>
+    </div>
+  </section>
+
+  <!-- 3. FINE DELLA PARTITA.
+       data-gs-esercitazione = visibile solo in Esercitazione: nella Sfida si passa al gioco successivo -->
+  <main class="gs-pagina r-fine gs-nascosto" id="fine">
+    <section class="gs-scheda">
+      <h2 id="fine-titolo"></h2>
+      <p id="fine-testo"></p>
+      <dl class="r-numeri">
+        <div><dt>Perfetti</dt><dd id="f-perfetti"></dd></div>
+        <div><dt>Bene</dt><dd id="f-bene"></dd></div>
+        <div><dt>Mancati</dt><dd id="f-mancati"></dd></div>
+        <div><dt>Combo migliore</dt><dd id="f-combo"></dd></div>
+      </dl>
+      <p class="r-punteggio" id="fine-punti"></p>
+      <div class="r-piede">
+        <button type="button" class="gs-btn" id="ancora" data-gs-esercitazione>Suona di nuovo</button>
+        <button type="button" class="gs-btn gs-secondario" id="cambia" data-gs-esercitazione>Cambia brano</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- il gioco -->
+  <script src="brani.js"></script>
+  <script src="suono.js"></script>
+  <script src="gioco.js"></script>
+</body>
+</html>

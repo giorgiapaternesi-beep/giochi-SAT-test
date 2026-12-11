@@ -1,0 +1,81 @@
+# Brani di Ritmo spettrale
+
+Ogni brano è un file di testo in questa cartella; `elenco.txt` dice quali
+brani compaiono nel gioco e in che ordine (un nome di file per riga).
+Il gioco legge i file da solo: per aggiungere un brano basta scrivere il
+file e aggiungerlo a `elenco.txt`. Si usano solo musiche di **pubblico
+dominio** (compositori morti da più di 70 anni), trascritte dalla partitura
+originale e non da arrangiamenti moderni: i suoni li produce il gioco, quindi
+non servono registrazioni.
+
+## Com'è fatto un file
+
+```
+# commento: "#" seguito da uno spazio
+titolo: Inno alla gioia
+autore: L. van Beethoven
+opera: Sinfonia n. 9
+difficolta: facile          # facile, medio o difficile: moltiplicatore dei punti
+strumento: pianoforte       # strumento della melodia (cartella in suoni/)
+accompagnamento: archi      # strumento dell'accompagnamento
+tempo: 104                  # semiminime (quarti) al minuto
+misura: 4/4
+
+@a = fa#4:4 fa#4 sol4 la4 | la4 sol4 fa#4 mi4 |      # una frase con un nome
+
+[melodia]
+@a @a^12 re4:1 |
+
+[accompagnamento]
+re3:2 la2 | la2:2 mi3 | ...
+```
+
+- **Melodia**: sono le note che si suonano premendo i pulsanti (le note
+  troppo vicine per essere premute suonano da sole). Una nota mancata non
+  si sente.
+- **Accompagnamento**: suona da solo, più piano. Facoltativo; se c'è, deve
+  durare quanto la melodia.
+
+### Note
+
+- Nome italiano, `#` o `b`, ottava: `do4` è il do centrale (MIDI 60),
+  `fa#4`, `sib3`, `mib5`.
+- Durata dopo i due punti: `1` semibreve, `2` minima, `4` semiminima,
+  `8` croma, `16` semicroma, `32` biscroma. Un punto `.` (o due `..`)
+  allunga come in partitura; `t` è la terzina (`8t`); `_` lega due durate
+  (`2_8`).
+- Senza durata, una nota dura quanto la precedente.
+- Pausa: `-` con la durata, per esempio `-:8`.
+- Accordo: note unite da `+`, per esempio `re4+fa#4+la4:2`.
+
+### Battute
+
+`|` chiude una battuta. Il gioco controlla che ogni battuta duri quanto la
+misura (la prima, cioè l'anacrusi, e l'ultima possono essere più corte): se
+c'è un errore il brano non compare nel gioco, così gli errori di
+trascrizione si trovano subito. Per controllare un brano sul proprio
+computer: aprire la console del browser sulla pagina del gioco e scrivere
+`GiochiSATBrani.carica("nome.txt").then(b => console.log(b.errori))`.
+
+### Frasi ripetute
+
+`@nome = …` su una riga definisce una frase; `@nome` la ripete, `@nome^12`
+la ripete un'ottava sopra, `@nome^-5` cinque semitoni sotto (cambio di
+tonalità). Una frase può usare altre frasi.
+
+## Brani presenti
+
+| File                      | Brano                                  | Difficoltà | Cosa contiene |
+|---------------------------|----------------------------------------|------------|---------------|
+| `inno-alla-gioia.txt`     | Beethoven, Inno alla gioia             | facile     | il tema, due volte |
+| `il-mattino.txt`          | Grieg, Il mattino (Peer Gynt)          | facile     | il tema in mi, in si, in mi |
+| `notturno.txt`            | Chopin, Notturno op. 9 n. 2            | facile     | la prima frase, tre volte |
+| `primavera.txt`           | Vivaldi, La primavera                  | medio      | il ritornello con l'eco |
+| `per-elisa.txt`           | Beethoven, Per Elisa                   | medio      | A, B e ripresa |
+| `toccata.txt`             | Bach, Toccata e fuga in re minore      | difficile  | l'apertura della Toccata |
+| `volo-del-calabrone.txt`  | Rimskij-Korsakov, Il volo del calabrone| difficile  | il tema in mi, la, re |
+| `marcia-turca.txt`        | Mozart, Marcia turca                   | difficile  | la parte A e l'episodio |
+
+Da aggiungere quando ci sarà una partitura verificata: Bizet, Habanera;
+Verdi, Brindisi (La traviata); Brahms, Danza ungherese n. 5; Čajkovskij,
+Danza della fata confetto e Danza dei piccoli cigni.

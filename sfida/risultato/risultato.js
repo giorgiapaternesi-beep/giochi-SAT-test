@@ -77,8 +77,12 @@
     const r = s.risultati[i];
     const gioco = G.gioco(id) || { nome: id };
     const esito = r ? r.esito : "mancante";
-    /* nei giochi a risposte: quante giuste */
-    const dettaglio = r && r.esito === "completato" && r.giuste != null && r.totale ? ` (${r.giuste}/${r.totale})` : "";
+    /* nei giochi a risposte: quante giuste; e il moltiplicatore del gioco, se c'è (es. brano difficile ×1,3) */
+    const completato = r && r.esito === "completato";
+    const parti = [];
+    if (completato && r.giuste != null && r.totale) parti.push(`${r.giuste}/${r.totale}`);
+    if (completato && r.moltiplicatore && r.moltiplicatore !== 1) parti.push(`×${String(r.moltiplicatore).replace(".", ",")}`);
+    const dettaglio = parti.length ? ` (${parti.join(", ")})` : "";
     return `<li class="tappa ${esito}"><span class="n">${i + 1}</span><span>${G.testo(gioco.nome + dettaglio)}</span>` +
       `<span class="stato">${ETICHETTE[esito] || "Non giocato"}</span><span class="pt">+${G.punti.formato(conto.giochi[i])}</span></li>`;
   });

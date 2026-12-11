@@ -57,11 +57,13 @@ giochiSAT/
 │   └── multiplayer/           Elenco dei giochi multiplayer
 │
 ├── memory/  missione-satellite/  quiz-terra/  sensore-adatto/
-├── puzzle-satelliti/  sat-doku/  parole-in-orbita/  prato-stellato/   ← singleplayer
+├── puzzle-satelliti/  sat-doku/  parole-in-orbita/  prato-stellato/
+├── ritmo-spettrale/                                     ← singleplayer
 │   ognuno con: index.html (le schermate) · stile.css (l'aspetto) ·
 │   gioco.js (il funzionamento).
 │   prato-stellato/ ha anche campo.js (le regole); missione-satellite/ ha
-│   immagini/ (i "dati dal satellite" delle anomalie)
+│   immagini/ (i "dati dal satellite" delle anomalie); ritmo-spettrale/ ha
+│   brani.js e brani/ (i brani), suono.js e suoni/ (le note degli strumenti)
 │   (quiz-terra/ è il Quizzone da soli: la cartella ha tenuto il vecchio
 │    nome per non rompere link, QR e statistiche; quiz-terra/controllo/ è
 │    la pagina che controlla il file delle domande)
@@ -100,8 +102,6 @@ del file; nomi e commenti sono in italiano. Fanno eccezione `404.html`, che
 deve funzionare da qualunque indirizzo e tiene tutto al suo interno, e i due
 file di rinvio nella radice.
 
-```
-
 I due file `.html` nella radice (`missione_satellite_gioco2.html`,
 `quiz_osserva_la_terra_gioco1.html`) rinviano ai vecchi indirizzi: si possono
 eliminare quando nessun QR o link li usa più.
@@ -109,7 +109,7 @@ eliminare quando nessun QR o link li usa più.
 ## Cosa si cambia da `assets/config.js`
 
 - **Regole della sfida** (`sfida.difficolta`): numero di giochi e minuti per
-  ogni difficoltà. Oggi sono impostati per il **play testing** (tutti gli 8 giochi,
+  ogni difficoltà. Oggi sono impostati per il **play testing** (tutti i 9 giochi,
   60 minuti): abbassarli dopo aver misurato i tempi reali.
 - **Difficoltà dei giochi** (`livelli`): per ogni gioco e per ogni difficoltà
   cosa cambia. Ogni voce ha una `descrizione`, che è il testo mostrato sotto
@@ -125,6 +125,7 @@ eliminare quando nessun QR o link li usa più.
   | SAT-Doku | 4×4, suggerimenti | 5×5, suggerimenti | 5×5, senza suggerimenti |
   | Parole in orbita | 4×4, 120 s | 4×4, 90 s | 5×5, 120 s |
   | Prato stellato | campo 8×8, 10 satelliti | 12×9, 18 satelliti | 16×10, 30 satelliti |
+  | Ritmo spettrale | 1 banda (termico), perde oltre il 70% di note mancate | 3 bande (RGB), oltre il 50% | 6 bande (iperspettrale), oltre il 30% |
 
 - **Retro delle carte del Memory** (`memory.retro`): oggi è un segnaposto,
   `assets/memory/retro.svg`. Per cambiarlo basta sostituire il file (stesso
@@ -164,7 +165,7 @@ eliminare quando nessun QR o link li usa più.
 |---|---|
 | Quizzone | 150 |
 | Missione satellite, Il sensore giusto | 120 |
-| Parole in orbita, SAT-Doku | 100 |
+| Parole in orbita, SAT-Doku, Ritmo spettrale | 100 |
 | Memory | 80 |
 | Puzzle della Terra, Prato stellato | 60 |
 
@@ -172,7 +173,9 @@ eliminare quando nessun QR o link li usa più.
 - nei giochi a risposte (Quizzone, Missione satellite, Il sensore giusto) si
   prende la parte delle risposte giuste al primo colpo (4 su 5 = 4/5 dei
   punti); in Parole in orbita la parte delle parole trovate, con tutti i
-  punti da 6 parole in su;
+  punti da 6 parole in su; in Ritmo spettrale la parte delle note prese,
+  moltiplicata per la difficoltà del brano (facile ×0,7, medio ×1,
+  difficile ×1,3: `punti` → `giochi` → `"ritmo-spettrale"` → `brani`);
 - se la sfida è completata in tempo, ogni minuto avanzato vale 5 punti;
 - alla fine tutto si moltiplica per la difficoltà: Facile ×1, Media ×1,5,
   Difficile ×2.
@@ -236,6 +239,42 @@ le stelle volano via e al loro posto compaiono i satelliti.
 
 La difficoltà cambia la grandezza del campo e il numero di satelliti
 (`livelli` → `"prato-stellato"` in `config.js`).
+
+## Ritmo spettrale
+
+Un gioco a ritmo con la musica classica: dei "pixel" quadrati scendono lungo
+le bande del sensore e si preme il pulsante della banda quando il pixel ci
+arriva sopra. Ogni nota è giudicata **Perfetto**, **Bene** o **Mancato**; una
+nota mancata non si sente. Se le note mancate superano la soglia della
+difficoltà, la partita è persa.
+
+- **Difficoltà = bande del sensore**: Facile 1 banda (termico), Media 3 bande
+  (multispettrale R G B), Difficile 6 bande (iperspettrale, dal rosso al
+  viola). La soglia delle note mancate dipende da questa difficoltà
+  (`livelli` → `"ritmo-spettrale"`), non da quella del brano.
+- **Brano**: si sceglie dopo la difficoltà. Anche i brani sono facili, medi o
+  difficili, ma questo cambia solo il moltiplicatore dei punti.
+- **Comandi**: al computer un tasto per banda (1 banda: spazio; 3 bande: F,
+  spazio, J; 6 bande: S D F J K L), così se ne premono più insieme; al
+  telefono si toccano i pulsanti, anche con più dita.
+- **Musica**: la suona il browser, nota per nota, con i suoni del pianoforte,
+  degli archi, del flauto, del violino e dell'organo. Le note troppo vicine
+  per essere premute suonano da sole, e un accompagnamento leggero suona
+  sotto la melodia.
+
+È diviso in file con un compito ciascuno:
+
+- `brani.js`: legge i file dei brani e divide le note fra le bande;
+- `suono.js`: carica e suona le note (l'orologio del gioco è quello
+  dell'audio, così note e musica restano allineate);
+- `gioco.js`: scelta del brano, campo, tasti e tocchi, giudizio, esito;
+- `stile.css`: l'aspetto.
+
+**Aggiungere un brano**: un file di testo in `ritmo-spettrale/brani/` e una
+riga in `brani/elenco.txt`; il formato (note, durate, battute, frasi
+ripetute) è spiegato in `brani/LEGGIMI.md`. Il gioco controlla che ogni
+battuta abbia la durata giusta e non mostra i brani con errori.
+**Aggiungere uno strumento**: `ritmo-spettrale/suoni/LEGGIMI.md`.
 
 ## Domande del Quizzone
 
@@ -360,6 +399,9 @@ GiochiSAT.fineGioco("id-del-gioco", { completato: true, giuste: 4, totale: 5 });
   saltato o lasciato a metà, anche ricaricando la pagina.
 - `giuste` / `totale` (facoltativi): nei giochi a risposte i punti sono in
   proporzione.
+- `moltiplicatore` (facoltativo): moltiplica i punti del gioco, per esempio
+  per la difficoltà del brano in Ritmo spettrale (`{ moltiplicatore: 1.3 }`).
+  La pagina del risultato lo mostra accanto al gioco.
 - Nella Sfida la finestra *Prossimo gioco* compare dopo 0,4 secondi (per
   lasciar vedere l'ultima mossa); si può cambiare con `{ ritardo: millisecondi }`.
 
@@ -443,10 +485,16 @@ GiochiSAT.movimentoRidotto        // true se il dispositivo chiede meno animazio
   carica sempre l'ultima 2.x): sostituire `@2` con la versione esatta in uso.
 - Far scrivere la classifica del Memory tramite una funzione con controlli,
   come già avviene per Quizzone e sfida del sensore.
-- **Statistiche del Prato stellato**: la pagina delle statistiche ora prende
-  l'elenco dei giochi da `config.js`, ma il database potrebbe accettare solo
-  i giochi abilitati (come era successo per SAT-Doku e Parole in orbita con
-  gli script `supabase_aggiunta_*.sql`): va abilitato `prato-stellato`.
+- **Statistiche del Prato stellato e di Ritmo spettrale**: la pagina delle
+  statistiche prende l'elenco dei giochi da `config.js`, ma il database
+  potrebbe accettare solo i giochi abilitati (come era successo per SAT-Doku
+  e Parole in orbita con gli script `supabase_aggiunta_*.sql`): vanno
+  abilitati `prato-stellato` e `ritmo-spettrale`.
+- **Ritmo spettrale**: ascoltare i brani e correggere le note che non
+  tornano (Notturno, Primavera, Toccata e Volo del calabrone sono estratti
+  ricostruiti e vanno controllati sulla partitura); aggiungere Habanera,
+  Brindisi, Danza ungherese n. 5, Fata confetto e Piccoli cigni partendo da
+  partiture verificate (vedi `ritmo-spettrale/brani/LEGGIMI.md`).
 - Ricontrollare le domande nuove del Quizzone (segnate `# nuova`) e
   aggiungere quelle del Quizzone Live.
 - Sostituire il retro delle carte del Memory e, se si vuole, le immagini
@@ -460,3 +508,7 @@ GiochiSAT.movimentoRidotto        // true se il dispositivo chiede meno animazio
 - Vocabolario di "Parole in orbita": da
   [napolux/paroleitaliane](https://github.com/napolux/paroleitaliane), licenza
   MIT, vedi `LICENZA_DIZIONARIO_ITALIANO.txt`.
+- Suoni di "Ritmo spettrale": dalla raccolta Fluid R3 GM di Frank Wen,
+  licenza MIT, vedi `ritmo-spettrale/suoni/LEGGIMI.md`.
+- Brani di "Ritmo spettrale": musiche di pubblico dominio, trascritte per il
+  gioco.

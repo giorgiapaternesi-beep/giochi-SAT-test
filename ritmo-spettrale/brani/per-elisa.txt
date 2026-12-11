@@ -1,0 +1,33 @@
+# PER ELISA – Ludwig van Beethoven
+# Bagatella WoO 59 (1810): tema A con le due chiuse, episodio B, ripresa.
+# Mano destra nella melodia, mano sinistra nell'accompagnamento.
+
+titolo: Per Elisa
+autore: L. van Beethoven
+opera: Bagatella WoO 59
+difficolta: medio
+strumento: pianoforte
+accompagnamento: pianoforte
+tempo: 60
+misura: 3/8
+
+@tema = mi5:16 re#5 mi5 si4 re5 do5 | la4:8 -:16 do4 mi4 la4 | si4:8 -:16 mi4 sol#4 si4 | do5:8 -:16 mi4 mi5 re#5 | mi5:16 re#5 mi5 si4 re5 do5 | la4:8 -:16 do4 mi4 la4 | si4:8 -:16 mi4 do5 si4 |
+@volta1 = la4:4 mi5:16 re#5 |
+@volta2 = la4:8 -:16 si4 do5 re5 |
+@b = mi5:8. sol4:16 fa5 mi5 | re5:8. fa4:16 mi5 re5 | do5:8. mi4:16 re5 do5 | si4:8 -:16 mi4 mi5 re#5 |
+
+@tema_s = -:4. | la2:16 mi3 la3 -:16 -:8 | mi2:16 mi3 sol#3 -:16 -:8 | la2:16 mi3 la3 -:16 -:8 | -:4. | la2:16 mi3 la3 -:16 -:8 | mi2:16 mi3 sol#3 -:16 -:8 |
+@volta_s = la2:16 mi3 la3 -:16 -:8 |
+@b_s = do3:16 sol3 do4 -:16 -:8 | sol2:16 sol3 si3 -:16 -:8 | la2:16 mi3 la3 -:16 -:8 | mi2:16 mi3 mi4 -:16 -:8 |
+
+[melodia]
+mi5:16 re#5 |
+@tema @volta1 @tema @volta2 @b
+@tema @volta1 @tema @volta2 @b
+@tema la4:4. |
+
+[accompagnamento]
+-:8 |
+@tema_s @volta_s @tema_s @volta_s @b_s
+@tema_s @volta_s @tema_s @volta_s @b_s
+@tema_s la2:4. |

@@ -1,0 +1,32 @@
+# INNO ALLA GIOIA – Ludwig van Beethoven
+# Sinfonia n. 9, IV movimento (1824): il tema, due volte (la seconda
+# un'ottava sopra). Formato del file: vedi LEGGIMI.md
+
+titolo: Inno alla gioia
+autore: L. van Beethoven
+opera: Sinfonia n. 9
+difficolta: facile
+strumento: pianoforte
+accompagnamento: archi
+tempo: 104
+misura: 4/4
+
+# --- frasi della melodia ---
+@a = fa#4:4 fa#4 sol4 la4 | la4 sol4 fa#4 mi4 | re4 re4 mi4 fa#4 |
+@chiusa1 = fa#4:4. mi4:8 mi4:2 |
+@chiusa2 = mi4:4. re4:8 re4:2 |
+@b = mi4:4 mi4 fa#4 re4 | mi4:4 fa#4:8 sol4 fa#4:4 re4 | mi4:4 fa#4:8 sol4 fa#4:4 mi4 | re4:4 mi4 la3:2 |
+@tema = @a @chiusa1 @a @chiusa2 @b @a @chiusa2
+
+# --- accompagnamento: il basso, una nota ogni mezza battuta ---
+@a_s = re3:2 la2 | la2:2 mi3 | re3:2 la2 |
+@chiusa1_s = la2:2 mi3 |
+@chiusa2_s = la2:2 re3 |
+@b_s = la2:2 mi3 | la2:2 re3 | la2:2 mi3 | re3:2 la2 |
+@tema_s = @a_s @chiusa1_s @a_s @chiusa2_s @b_s @a_s @chiusa2_s
+
+[melodia]
+@tema @tema^12
+
+[accompagnamento]
+@tema_s @tema_s
