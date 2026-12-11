@@ -1,75 +1,88 @@
-(function () {
+/* =====================================================================
+   GIOCHISAT – CONTEGGIO DELLE PARTITE (per la pagina Statistiche)
+   Ogni gioco, quando inizia una partita, chiama
+     window.GiochiSATStats.recordPlay("id-del-gioco")
+   e il database (Supabase) aggiunge 1 ai contatori del gioco e del sito.
+
+   Si conta al massimo una volta per giorno, per mese e in totale per
+   ogni browser: chi rigioca dieci volte di fila conta una volta sola.
+   Il browser ricorda cosa ha già contato in localStorage.
+   Nessun dato personale: solo il nome del gioco e quali contatori
+   aumentare.
+
+   INDICE
+     1. Impostazioni
+     2. Giorno e mese (ora italiana)
+     3. Conteggio di una partita
+   ===================================================================== */
+
+(() => {
   "use strict";
 
-  const SUPABASE_URL = GIOCHISAT_CONFIG.supabaseUrl;
-  const SUPABASE_KEY = GIOCHISAT_CONFIG.supabaseKey;
-  const STORAGE_PREFIX = "giochisat_stats_v1";
+  /* =================================================================
+     1. IMPOSTAZIONI
+     ================================================================= */
+  const { supabaseUrl, supabaseKey } = GIOCHISAT_CONFIG;
+  const PREFISSO = "giochisat_stats_v1";        // inizio delle chiavi in localStorage
 
-  function localDateParts() {
-    const now = new Date();
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Europe/Rome",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    }).formatToParts(now).reduce((out, part) => {
-      out[part.type] = part.value;
-      return out;
-    }, {});
+
+  /* =================================================================
+     2. GIORNO E MESE (ora italiana) → { giorno: "2026-12-11", mese: "2026-12" }
+     ================================================================= */
+  function oggi() {
+    const parti = Object.fromEntries(
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Rome",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date()).map((p) => [p.type, p.value])
+    );
     return {
-      day: `${parts.year}-${parts.month}-${parts.day}`,
-      month: `${parts.year}-${parts.month}`
+      giorno: `${parti.year}-${parti.month}-${parti.day}`,
+      mese: `${parti.year}-${parti.month}`
     };
   }
 
-  async function recordPlay(gameId) {
-    if (!gameId || !/^[a-z0-9-]+$/.test(gameId)) return false;
 
-    const period = localDateParts();
-    const keys = {
-      gameDay: `${STORAGE_PREFIX}:game:${gameId}:day:${period.day}`,
-      gameMonth: `${STORAGE_PREFIX}:game:${gameId}:month:${period.month}`,
-      gameAll: `${STORAGE_PREFIX}:game:${gameId}:all`,
-      siteDay: `${STORAGE_PREFIX}:site:day:${period.day}`,
-      siteMonth: `${STORAGE_PREFIX}:site:month:${period.month}`,
-      siteAll: `${STORAGE_PREFIX}:site:all`
-    };
+  /* =================================================================
+     3. CONTEGGIO DI UNA PARTITA → Promise(true se tutto a posto)
+     ================================================================= */
+  async function recordPlay(idGioco) {
+    if (!idGioco || !/^[a-z0-9-]+$/.test(idGioco)) return false;
 
-    const payload = {
-      p_game_id: gameId,
-      p_count_game_day: !localStorage.getItem(keys.gameDay),
-      p_count_game_month: !localStorage.getItem(keys.gameMonth),
-      p_count_game_all: !localStorage.getItem(keys.gameAll),
-      p_count_site_day: !localStorage.getItem(keys.siteDay),
-      p_count_site_month: !localStorage.getItem(keys.siteMonth),
-      p_count_site_all: !localStorage.getItem(keys.siteAll)
-    };
+    /* per ogni contatore: chiave in localStorage e nome del campo per il database */
+    const { giorno, mese } = oggi();
+    const contatori = [
+      [`${PREFISSO}:game:${idGioco}:day:${giorno}`, "p_count_game_day"],
+      [`${PREFISSO}:game:${idGioco}:month:${mese}`, "p_count_game_month"],
+      [`${PREFISSO}:game:${idGioco}:all`, "p_count_game_all"],
+      [`${PREFISSO}:site:day:${giorno}`, "p_count_site_day"],
+      [`${PREFISSO}:site:month:${mese}`, "p_count_site_month"],
+      [`${PREFISSO}:site:all`, "p_count_site_all"]
+    ];
 
-    if (!Object.values(payload).some(value => value === true)) return true;
+    /* true = questo browser non l'ha ancora contato */
+    const richiesta = { p_game_id: idGioco };
+    for (const [chiave, campo] of contatori) richiesta[campo] = !localStorage.getItem(chiave);
+
+    if (!contatori.some(([, campo]) => richiesta[campo])) return true;    // tutto già contato
 
     try {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/game_record_play`, {
+      const risposta = await fetch(`${supabaseUrl}/rest/v1/rpc/game_record_play`, {
         method: "POST",
         headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(payload),
-        keepalive: true
+        body: JSON.stringify(richiesta),
+        keepalive: true                          // arriva anche se si cambia pagina subito
       });
-      if (!response.ok) return false;
-      Object.entries(keys).forEach(([name, key]) => {
-        const flag = {
-          gameDay: "p_count_game_day",
-          gameMonth: "p_count_game_month",
-          gameAll: "p_count_game_all",
-          siteDay: "p_count_site_day",
-          siteMonth: "p_count_site_month",
-          siteAll: "p_count_site_all"
-        }[name];
-        if (payload[flag]) localStorage.setItem(key, "1");
-      });
+      if (!risposta.ok) return false;
+      for (const [chiave, campo] of contatori) {
+        if (richiesta[campo]) localStorage.setItem(chiave, "1");
+      }
       return true;
     } catch (_) {
       return false;

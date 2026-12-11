@@ -1,17 +1,30 @@
 /* =====================================================================
-   GiochiSAT – configurazione comune
+   GIOCHISAT – CONFIGURAZIONE COMUNE
    Unico file da modificare per: database, elenco dei giochi, regole
-   della modalità Sfida (punti e attestato compresi), Terra della home.
+   della modalità Sfida (punti e attestato compresi), Quizzone Live,
+   immagini di Memory e Puzzle, Terra della home.
+   Ogni pagina lo carica per primo; lo legge come GIOCHISAT_CONFIG.
+
+   INDICE
+     1. Database (Supabase)
+     2. Catalogo dei giochi
+     3. Difficoltà di ogni gioco
+     4. Modalità Sfida
+     5. Punti della Sfida
+     6. Attestato della Sfida
+     7. Quizzone Live (eventi)
+     8. Memory e Puzzle: immagini
+     9. Terra della home
    ===================================================================== */
 window.GIOCHISAT_CONFIG = Object.freeze({
 
-  /* --- Database (Supabase) -------------------------------------------
+  /* --- 1. Database (Supabase) ----------------------------------------
      La chiave "publishable" è pensata per pagine pubbliche: la sicurezza
      dei dati dipende dalle regole (RLS) e dalle funzioni in Supabase. */
   supabaseUrl: "https://tbjbtghzzqfximtjhutk.supabase.co",
   supabaseKey: "sb_publishable_uzkoqY4PTm6VSd1fugUuPQ_VHb-wEVS",
 
-  /* --- Catalogo dei giochi -------------------------------------------
+  /* --- 2. Catalogo dei giochi ----------------------------------------
      tipo: "single" = un giocatore (entra nella Sfida e in Esercitazione)
            "multi"  = più giocatori (solo in Esercitazione)
      colore: usato per pallini, bordi e pulsanti del gioco. */
@@ -41,10 +54,11 @@ window.GIOCHISAT_CONFIG = Object.freeze({
       descrizione: "Sfida online un'altra persona su sei problemi ambientali." }
   ],
 
-  /* --- Difficoltà ----------------------------------------------------
+  /* --- 3. Difficoltà di ogni gioco -----------------------------------
      Ogni gioco singleplayer ha tre difficoltà. In Esercitazione si sceglie
-     in cima al gioco; nella Sfida si sceglie una volta sola all'inizio e
-     vale per tutti i giochi. Qui sotto cosa cambia per ogni gioco. */
+     in una finestra prima di aprire il gioco; nella Sfida si sceglie una
+     volta sola all'inizio e vale per tutti i giochi. Durante la partita
+     non si cambia. Qui sotto cosa cambia per ogni gioco. */
   difficolta: {
     facile:    { nome: "Facile" },
     media:     { nome: "Media" },
@@ -94,7 +108,7 @@ window.GIOCHISAT_CONFIG = Object.freeze({
   },
   difficoltaPredefinita: "media",
 
-  /* --- Modalità Sfida ------------------------------------------------
+  /* --- 4. Modalità Sfida ---------------------------------------------
      giochi: quanti giochi "single" vengono estratti a caso.
      minuti: tempo totale per completarli tutti.
      VALORI DA PLAY TESTING: tutti i giochi e tempo abbondante.
@@ -111,7 +125,7 @@ window.GIOCHISAT_CONFIG = Object.freeze({
     }
   },
 
-  /* --- Punti della Sfida ----------------------------------------------
+  /* --- 5. Punti della Sfida -------------------------------------------
      Ogni gioco completato vale "valore" punti (saltato, perso o lasciato a metà vale 0):
        - nei giochi a risposte (Quizzone, Missione satellite, Il sensore
          giusto) si prende la parte delle risposte giuste al primo colpo
@@ -135,7 +149,7 @@ window.GIOCHISAT_CONFIG = Object.freeze({
     difficolta: { facile: 1, media: 1.5, difficile: 2 }
   },
 
-  /* --- Attestato della Sfida (formato storie di Instagram, 1080x1920) ---
+  /* --- 6. Attestato della Sfida (formato storie di Instagram, 1080x1920)
      metallo: colore di cornice, stelle e scritte per ogni difficoltà.
      nomeSatellite: {nome} diventa il soprannome. */
   attestato: {
@@ -145,7 +159,7 @@ window.GIOCHISAT_CONFIG = Object.freeze({
     metallo: { facile: "bronzo", media: "argento", difficile: "oro" }
   },
 
-  /* --- Quizzone Live (eventi) ------------------------------------------
+  /* --- 7. Quizzone Live (eventi) --------------------------------------
      Codice della partita nel database (uguale per giocatori, regia e
      monitor) e indirizzo della pagina dei giocatori, mostrato dal monitor
      nel QR code. */
@@ -154,10 +168,11 @@ window.GIOCHISAT_CONFIG = Object.freeze({
     indirizzoGiocatori: "https://arpalaziosat.github.io/giochiSAT/quizzone/"
   },
 
-  /* --- Memory: immagine del retro delle carte (segnaposto da sostituire) */
+  /* --- 8. Memory e Puzzle: immagini -----------------------------------
+     Memory: immagine del retro delle carte (segnaposto da sostituire). */
   memory: { retro: "assets/memory/retro.svg" },
 
-  /* --- Puzzle: immagini tra cui viene scelta quella da ricomporre.
+  /* Puzzle: immagini tra cui viene scelta quella da ricomporre.
      file: null = il disegno originale del gioco. Le altre vanno in
      assets/puzzle/ e vengono ritagliate in formato 5:4 (es. 1000x800). */
   puzzle: {
@@ -168,7 +183,7 @@ window.GIOCHISAT_CONFIG = Object.freeze({
     ]
   },
 
-  /* --- Terra della home ------------------------------------------------
+  /* --- 9. Terra della home ---------------------------------------------
      Il render di Blender già zoomato e inclinato, con la trasparenza e il
      satellite (vedi assets/terra/LEGGIMI.md): subito un'immagine ferma, poi
      il video. Misure in pixel del render.
