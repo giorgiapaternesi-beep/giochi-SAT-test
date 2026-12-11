@@ -42,41 +42,46 @@ Servizio Attività Produttive e Controlli di ARPA Lazio.
 
 ```
 giochiSAT/
-├── index.html                 Home
-├── 404.html                   Pagina per gli indirizzi sbagliati
-├── sfida/                     Modalità sfida: soprannome e difficoltà
-│   ├── risultato/             Com'è andata, con i punti gioco per gioco
+├── index.html                 Home (home.css · home.js)
+├── 404.html                   Pagina per gli indirizzi sbagliati (tutto al suo interno)
+├── sfida/                     Modalità sfida: soprannome e difficoltà (stile.css · sfida.js)
+│   ├── risultato/             Com'è andata, con i punti gioco per gioco (stile.css · risultato.js)
 │   └── ricompensa/            Il tuo satellite e l'attestato:
+│                              stile.css · ricompensa.js (i due passi della pagina)
 │                              satellite.js (pezzi e disegno) · costruttore.js (scelte)
 │                              selettore-colore.js (colore esatto, HSV)
-│                              attestato.js (immagine PNG) · ricompensa.css
-├── esercitazione/            Tutti i giochi, singleplayer e multiplayer (voce "Esercitati" della home)
+│                              attestato.js (immagine PNG)
+├── esercitazione/             Tutti i giochi, singleplayer e multiplayer (voce "Esercitati" della home)
+│   │                          stile.css · elenco.js comuni alle tre pagine
 │   ├── singleplayer/          Elenco dei giochi singleplayer
 │   └── multiplayer/           Elenco dei giochi multiplayer
 │
 ├── memory/  missione-satellite/  quiz-terra/  sensore-adatto/
 ├── puzzle-satelliti/  sat-doku/  parole-in-orbita/  prato-stellato/   ← singleplayer
 │   ognuno con: index.html (le schermate) · stile.css (l'aspetto) ·
-│   gioco.js (il funzionamento, in sezioni numerate con l'indice in cima).
+│   gioco.js (il funzionamento).
 │   prato-stellato/ ha anche campo.js (le regole); missione-satellite/ ha
 │   immagini/ (i "dati dal satellite" delle anomalie)
 │   (quiz-terra/ è il Quizzone da soli: la cartella ha tenuto il vecchio
-│    nome per non rompere link, QR e statistiche)
+│    nome per non rompere link, QR e statistiche; quiz-terra/controllo/ è
+│    la pagina che controlla il file delle domande)
 ├── quizzone/  duello-orbitale/  sensore-sfida/          ← multiplayer
+│   anche loro con index.html · stile.css · gioco.js
 │
-├── quizzone-monitor/          Schermo pubblico del Quizzone (con QR code)
-├── quizzone-regia/            Regia del Quizzone (password)
-├── statistiche/               Statistiche di utilizzo (password)
-├── classifica-memory/         Classifica del Memory per i monitor
+├── quizzone-monitor/          Schermo pubblico del Quizzone, con QR code (stile.css · monitor.js)
+├── quizzone-regia/            Regia del Quizzone, con password (stile.css · regia.js)
+├── statistiche/               Statistiche di utilizzo, con password (stile.css · statistiche.js)
+├── classifica-memory/         Classifica del Memory per i monitor (stile.css · classifica.js)
 │
 ├── assets/
-│   ├── config.js              ★ Configurazione: database, giochi, regole della sfida
+│   ├── config.js              ★ Configurazione: database, giochi, regole della sfida, Quizzone Live
 │   ├── css/giochisat.css      Stile comune (colori, cielo, barra, pulsanti)
-│   ├── js/giochisat.js        Script comune (cielo stellato, soprannome, sfida)
+│   ├── js/giochisat.js        Script comune (cielo stellato, soprannome, sfida, punti)
+│   ├── js/terra-video.js      Terra della home (immagine ferma, poi video)
+│   ├── js/domande.js          Lettura delle domande (usato dal Quizzone e dal controllo)
 │   ├── fonts/                 Font Poppins ospitato sul sito + licenza
 │   ├── terra/                 Terra della home: immagine ferma e video trasparente (due grandezze)
 │   ├── quiz/domande.txt       ★ Domande del Quizzone da soli (si modificano qui)
-│   ├── js/domande.js          Lettura delle domande (usato dal Quizzone e dal controllo)
 │   ├── memory/retro.svg       Retro delle carte del Memory (segnaposto da sostituire)
 │   ├── puzzle/                Immagini extra del Puzzle della Terra
 │   ├── satellite/             ★ Pezzi del satellite da costruire (catalogo.js + pezzi/*.svg)
@@ -84,6 +89,16 @@ giochiSAT/
 │   └── parole-italiane-giochisat.js   Vocabolario di "Parole in orbita"
 ├── immagini/                  Carte del Memory
 └── docs/                      Istruzioni storiche degli aggiornamenti
+```
+
+**Come è scritto il codice.** Ogni pagina tiene separate le tre parti:
+`index.html` contiene solo la struttura, il file `.css` l'aspetto e il file
+`.js` il funzionamento. Ogni file si apre con un commento che dice a cosa
+serve e un **indice** delle sezioni, numerate nello stesso ordine nel resto
+del file; nomi e commenti sono in italiano. Fanno eccezione `404.html`, che
+deve funzionare da qualunque indirizzo e tiene tutto al suo interno, e i due
+file di rinvio nella radice.
+
 ```
 
 I due file `.html` nella radice (`missione_satellite_gioco2.html`,
@@ -129,6 +144,10 @@ eliminare quando nessun QR o link li usa più.
 - **Punti minimi per l'attestato** (`sfida` → `puntiMinimiAttestato`): sotto
   questa soglia, a fine sfida niente satellite né attestato. Ora è 0 (lo
   ricevono tutti), valore per le prove.
+- **Quizzone Live** (`quizzoneLive`): codice della partita nel database
+  (`sessione`, uguale per partecipanti, regia e monitor) e indirizzo della
+  pagina dei partecipanti, mostrato dal monitor nel QR code
+  (`indirizzoGiocatori`).
 - **Attestato** (`attestato`): intestazione, hashtag, testo del riquadro del
   satellite e metallo per difficoltà (bronzo, argento, oro).
 - **Video della Terra** (`terraVideo`): file, misure del render (pianeta,
@@ -268,9 +287,9 @@ Ogni pagina carica, nell'`<head>` e in quest'ordine:
 <script src="../assets/js/giochisat.js"></script>
 ```
 
-I giochi singleplayer caricano poi il proprio `stile.css` subito dopo
-`giochisat.css` e, in fondo alla pagina, il proprio `gioco.js`. La pagina
-`index.html` contiene solo le schermate.
+Ogni pagina carica poi il proprio `stile.css` subito dopo `giochisat.css`
+e, in fondo alla pagina, il proprio script (`gioco.js` nei giochi). La
+pagina `index.html` contiene solo le schermate.
 
 Ogni pagina ha `<body class="gs" data-gioco="id-del-gioco" style="--gs-colore:#...">`
 seguito dalla barra comune `<header class="gs-barra">` (copiarla da un gioco).
