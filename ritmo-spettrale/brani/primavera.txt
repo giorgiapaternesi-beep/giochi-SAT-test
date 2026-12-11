@@ -1,6 +1,6 @@
 # LA PRIMAVERA – Antonio Vivaldi
-# Le quattro stagioni, concerto n. 1 RV 269, I movimento (1725): il
-# ritornello con la sua eco, in mi maggiore e poi in si maggiore.
+# Le quattro stagioni, concerto n. 1 RV 269, I movimento (1725): la
+# prima parte del ritornello, in mi maggiore, ripetuta come la sua eco.
 
 titolo: La primavera
 autore: A. Vivaldi
@@ -20,14 +20,10 @@ misura: 4/4
 
 [melodia]
 mi5:8 |
-@t mi5:8 | @t si4:8 |
-@t^-5 si4:8 | @t^-5 mi5:8 |
 @t mi5:8 | @t mi5:8 |
-@t -:8 | mi5:1 |
+@t mi5:8 | @t -:8 | mi5:1 |
 
 [accompagnamento]
 -:8 |
 @t_s -:8 | @t_s -:8 |
-@t_s^-5 -:8 | @t_s^-5 -:8 |
-@t_s -:8 | @t_s -:8 |
-@t_s -:8 | mi2+mi3:1 |
+@t_s -:8 | @t_s -:8 | mi2+mi3:1 |

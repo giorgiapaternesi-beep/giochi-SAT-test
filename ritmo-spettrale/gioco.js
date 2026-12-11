@@ -601,7 +601,7 @@
     const prese = p.perfetti + p.bene + p.tenute;          // le code delle note lunghe contano come note
     const totale = p.totale;
     const percentuale = Math.round(prese / totale * 100);
-    const lunghe = p.lunghe ? ` e ne hai tenute ${p.tenute} lunghe su ${p.lunghe}` : "";
+    const lunghe = p.lunghe ? `, note lunghe tenute ${p.tenute} su ${p.lunghe}` : "";
 
     setTimeout(() => {
       mostra("fine");

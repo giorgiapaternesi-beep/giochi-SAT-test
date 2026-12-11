@@ -499,9 +499,9 @@ GiochiSAT.movimentoRidotto        // true se il dispositivo chiede meno animazio
   potrebbe accettare solo i giochi abilitati (come era successo per SAT-Doku
   e Parole in orbita con gli script `supabase_aggiunta_*.sql`): vanno
   abilitati `prato-stellato` e `ritmo-spettrale`.
-- **Ritmo spettrale**: ascoltare i brani e correggere le note che non
-  tornano (Notturno, Primavera, Toccata e Volo del calabrone sono estratti
-  ricostruiti e vanno controllati sulla partitura); aggiungere Habanera,
+- **Ritmo spettrale**: confrontare tutti i brani con una partitura vera:
+  sono scritti a memoria (l'elenco delle incertezze è in
+  `ritmo-spettrale/brani/LEGGIMI.md`, "Quanto sono fedeli"); aggiungere Habanera,
   Brindisi, Danza ungherese n. 5, Fata confetto e Piccoli cigni partendo da
   partiture verificate (vedi `ritmo-spettrale/brani/LEGGIMI.md`).
 - Ricontrollare le domande nuove del Quizzone (segnate `# nuova`) e

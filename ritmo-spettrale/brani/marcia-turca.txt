@@ -1,6 +1,7 @@
 # MARCIA TURCA – Wolfgang Amadeus Mozart
 # Sonata K 331, III movimento "Rondò alla turca" (1783): la parte A in
-# la minore con la sua seconda frase, ripresa dopo l'episodio in do.
+# la minore ripetuta, poi due volte l'episodio in do con il ritorno di A,
+# come nell'originale (|: A :| |: B A :|).
 
 titolo: Marcia turca
 autore: W. A. Mozart
@@ -25,7 +26,7 @@ misura: 2/4
 @spunto |
 @a1 @a2 @spunto | @a1 @a2 -:4 |
 @b
-@a1 @a2 @spunto | @a1 @a2 -:4 |
+@a1 @a2 -:4 |
 @b
 @a1 la5:4 -:4 |
 
@@ -33,6 +34,6 @@ misura: 2/4
 -:4 |
 @a1_s @a2_s -:4 | @a1_s @a2_s -:4 |
 @b_s
-@a1_s @a2_s -:4 | @a1_s @a2_s -:4 |
+@a1_s @a2_s -:4 |
 @b_s
 @a1_s la2+la3:4 -:4 |

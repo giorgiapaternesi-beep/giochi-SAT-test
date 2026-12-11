@@ -1,6 +1,6 @@
 # IL MATTINO – Edvard Grieg
-# Peer Gynt, suite n. 1 op. 46 (1888): il tema del flauto in mi
-# maggiore, poi in si maggiore, poi di nuovo in mi.
+# Peer Gynt, suite n. 1 op. 46 (1888): il tema in mi maggiore, due
+# volte (nell'originale lo suonano il flauto e poi l'oboe).
 
 titolo: Il mattino
 autore: E. Grieg
@@ -22,7 +22,7 @@ misura: 6/8
 @frase_s = @s1 @s2
 
 [melodia]
-@frase @frase^-5 @frase mi5:2. |
+@frase @frase mi5:2. |
 
 [accompagnamento]
-@frase_s @frase_s^-5 @frase_s @mi |
+@frase_s @frase_s @mi |

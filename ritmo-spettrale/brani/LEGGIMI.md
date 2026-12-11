@@ -73,14 +73,37 @@ tonalità). Una frase può usare altre frasi.
 
 | File                      | Brano                                  | Difficoltà | Cosa contiene |
 |---------------------------|----------------------------------------|------------|---------------|
-| `inno-alla-gioia.txt`     | Beethoven, Inno alla gioia             | facile     | il tema, due volte |
-| `il-mattino.txt`          | Grieg, Il mattino (Peer Gynt)          | facile     | il tema in mi, in si, in mi |
+| `inno-alla-gioia.txt`     | Beethoven, Inno alla gioia             | facile     | il tema, due volte (la seconda un'ottava sopra) |
+| `il-mattino.txt`          | Grieg, Il mattino (Peer Gynt)          | facile     | il tema in mi, due volte |
 | `notturno.txt`            | Chopin, Notturno op. 9 n. 2            | facile     | la prima frase, tre volte |
-| `primavera.txt`           | Vivaldi, La primavera                  | medio      | il ritornello con l'eco |
+| `primavera.txt`           | Vivaldi, La primavera                  | medio      | la prima parte del ritornello, quattro volte |
 | `per-elisa.txt`           | Beethoven, Per Elisa                   | medio      | A, B e ripresa |
-| `toccata.txt`             | Bach, Toccata e fuga in re minore      | difficile  | l'apertura della Toccata |
-| `volo-del-calabrone.txt`  | Rimskij-Korsakov, Il volo del calabrone| difficile  | il tema in mi, la, mi |
-| `marcia-turca.txt`        | Mozart, Marcia turca                   | difficile  | la parte A e l'episodio |
+| `toccata.txt`             | Bach, Toccata e fuga in re minore      | difficile  | l'apertura della Toccata, due volte |
+| `volo-del-calabrone.txt`  | Rimskij-Korsakov, Il volo del calabrone| difficile  | il tema in mi, la, mi, tre volte |
+| `marcia-turca.txt`        | Mozart, Marcia turca                   | difficile  | A A B A B A |
+
+### Quanto sono fedeli
+
+I brani sono stati scritti a memoria, non copiati da una partitura: vanno
+confrontati con una partitura vera. Le parti aggiunte per il gioco (passaggi
+in altre tonalità, ripetizioni diverse dall'originale) sono state tolte;
+restano ripetizioni dell'originale e queste semplificazioni o incertezze:
+
+- **Inno alla gioia**: la ripetizione un'ottava sopra è del gioco; manca
+  l'attacco anticipato (sincopato) della ripresa che c'è in Beethoven.
+- **Il mattino**: il tema viene da una trascrizione in lettere; da
+  controllare i dettagli (per esempio il re# nella quarta battuta).
+- **Notturno**: melodia senza gli abbellimenti; l'armonia della seconda
+  battuta (sotto il si bemolle lungo) è incerta.
+- **La primavera**: c'è solo la prima parte del ritornello.
+- **Per Elisa**: manca il passaggio che collega l'episodio B alla ripresa.
+- **Toccata**: l'apertura è semplificata; la chiusa (re minore con il do#)
+  è approssimata.
+- **Il volo del calabrone**: la discesa iniziale è semplificata (cromatica
+  diritta) e la risalita che chiude ogni giro è del gioco.
+- **Marcia turca**: la parte A dopo l'episodio finisce come la prima volta
+  (in mi minore); nell'originale potrebbe chiudere in la minore. Il finale
+  sul la è del gioco.
 
 Da aggiungere quando ci sarà una partitura verificata: Bizet, Habanera;
 Verdi, Brindisi (La traviata); Brahms, Danza ungherese n. 5; Čajkovskij,
