@@ -1,0 +1,53 @@
+/* =====================================================================
+   ESERCITAZIONE – aspetto delle tre pagine
+     esercitazione/               tutti i giochi, divisi in due gruppi
+     esercitazione/singleplayer/  solo i giochi singleplayer
+     esercitazione/multiplayer/   solo i giochi multiplayer
+   L'elenco dei giochi (.gs-elenco, .gs-gioco) e il resto delle parti
+   comuni sono in assets/css/giochisat.css.
+
+   INDICE
+     1. Presentazione
+     2. Gruppi (pagina con tutti i giochi)
+     3. Piede (link all'altro elenco)
+   ===================================================================== */
+
+
+/* =================================================================
+   1. PRESENTAZIONE
+   ================================================================= */
+.intro { margin: 4px 0 18px; }
+.intro h2 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 4vw, 30px);
+}
+.intro p {
+  margin: 0;
+  color: var(--gs-testo-2);
+}
+
+
+/* =================================================================
+   2. GRUPPI (pagina con tutti i giochi): titolo e frase sotto
+   ================================================================= */
+.gruppo {
+  margin: 26px 0 10px;
+  font-size: 20px;
+}
+.gruppo + p {
+  margin: -4px 0 12px;
+  color: var(--gs-testo-2);
+  font-size: 15px;
+}
+
+
+/* =================================================================
+   3. PIEDE (link all'altro elenco)
+   ================================================================= */
+.piede {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}

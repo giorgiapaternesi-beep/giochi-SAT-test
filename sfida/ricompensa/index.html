@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#090B2A">
   <link rel="icon" href="../../assets/logo-arpa-lazio.jpg">
   <link rel="stylesheet" href="../../assets/css/giochisat.css">
-  <link rel="stylesheet" href="ricompensa.css">
+  <link rel="stylesheet" href="stile.css">
   <script src="../../assets/config.js"></script>
   <script src="../../assets/js/giochisat.js"></script>
   <script src="../../assets/satellite/catalogo.js"></script>
@@ -16,6 +16,17 @@
   <script src="selettore-colore.js"></script>
   <script src="costruttore.js"></script>
   <script src="attestato.js"></script>
+  <!--
+    RICOMPENSA DELLA SFIDA: costruire il satellite e ritirare l'attestato.
+    Questa pagina contiene solo la struttura.
+      stile.css            → aspetto
+      ricompensa.js        → i due passi della pagina
+      satellite.js         → pezzi, scelte e disegno del satellite
+      costruttore.js       → interfaccia per scegliere pezzi e colori
+      selettore-colore.js  → selettore del colore esatto
+      attestato.js         → immagine dell'attestato (1080x1920)
+    Pezzi del satellite: assets/satellite/ (catalogo.js e LEGGIMI.md).
+  -->
 </head>
 <body class="gs" style="--gs-colore:#FFC93C">
 <header class="gs-barra">
@@ -57,79 +68,6 @@
     </div>
   </section>
 </main>
-<script>
-(function () {
-  var G = GiochiSAT, S = GiochiSATSatellite, s = G.sfida.stato();
-  var $ = function (id) { return document.getElementById(id); };
-  var premio = G.sfida.ricompensa(s);
-  if (!premio.ottenuta) {
-    $("nessuna-testo").textContent = premio.finita
-      ? "Non hai accumulato abbastanza punti per ricevere l'attestato: ne servivano almeno " + G.punti.formato(premio.minimo) +
-        ", ne hai fatti " + G.punti.formato(premio.punti) + "."
-      : "Il satellite e l'attestato si ottengono arrivando alla fine di una sfida" +
-        (premio.minimo ? " con almeno " + G.punti.formato(premio.minimo) + " punti." : ".");
-    $("nessuna").classList.remove("gs-nascosto");
-    return;
-  }
-
-  var scelte = S.valide(s.satellite), file = null;
-
-  /* passo 1: il costruttore (le scelte restano salvate nella sfida) */
-  $("passo-satellite").classList.remove("gs-nascosto");
-  S.carica().then(function () {
-    GiochiSATCostruttore.avvia($("costruttore"), {
-      scelte: scelte, usati: s.coloriUsati,
-      alCambio: function (nuove, usati) { scelte = nuove; G.sfida.annota({ satellite: scelte, coloriUsati: usati }); }
-    });
-    $("avanti").disabled = false;
-  }).catch(function () {
-    $("costruttore").innerHTML = '<p class="gs-errore">Non riesco a caricare i pezzi del satellite. Controlla la connessione e ricarica la pagina.</p>';
-  });
-
-  /* il soprannome serve per l'attestato: se manca si chiede */
-  function soprannome() {
-    var n = G.sfida.stato().nome || G.nome.get();
-    if (n) return Promise.resolve(n);
-    return G.nome.chiedi({ titolo: "Il nome per l'attestato", testo: "Scegli un soprannome di fantasia, non il tuo nome vero: comparirà sull'attestato." })
-      .then(function (v) { if (v) G.sfida.annota({ nome: v }); return v; });
-  }
-
-  /* passo 2: l'attestato */
-  $("avanti").addEventListener("click", function () {
-    soprannome().then(function (nome) {
-      if (!nome) return;
-      var b = $("avanti"); b.disabled = true; b.textContent = "Sto creando l'attestato…";
-      var sf = G.sfida.stato(), R = S.catalogo.riquadro;
-      return GiochiSATAttestato.crea({
-        nome: nome, difficolta: sf.difficolta, nomeDifficolta: (G.sfida.regole()[sf.difficolta] || {}).nome || sf.difficolta,
-        punti: G.punti.conto(sf).totale, data: new Date(sf.fine || Date.now()),
-        satellite: S.svg(scelte), proporzioni: [R[2], R[3]]
-      }).then(function (r) {
-        if (file && file.url) URL.revokeObjectURL(file.url);
-        file = r;
-        $("attestato").src = r.url;
-        $("scarica").href = r.url;
-        $("scarica").download = "attestato-giochisat-" + nome.replace(/[^\p{L}\p{N}]+/gu, "-") + ".png";
-        var condivisibile = new File([r.blob], $("scarica").download, { type: "image/png" });
-        var puo = navigator.canShare && navigator.canShare({ files: [condivisibile] });
-        $("condividi").classList.toggle("gs-nascosto", !puo);
-        $("condividi").onclick = function () {
-          navigator.share({ files: [condivisibile], title: "Il mio attestato Giochi SAT" }).catch(function () { /* condivisione annullata */ });
-        };
-        $("passo-satellite").classList.add("gs-nascosto");
-        $("passo-attestato").classList.remove("gs-nascosto");
-        window.scrollTo({ top: 0, behavior: G.movimentoRidotto ? "auto" : "smooth" });
-      }).catch(function () {
-        G.dialogo({ titolo: "Qualcosa non va", testo: "Non sono riuscito a creare l'attestato. Riprova tra un momento." });
-      }).then(function () { b.disabled = false; b.textContent = "Crea l'attestato ✦"; });
-    });
-  });
-
-  $("modifica").addEventListener("click", function () {
-    $("passo-attestato").classList.add("gs-nascosto");
-    $("passo-satellite").classList.remove("gs-nascosto");
-  });
-})();
-</script>
+<script src="ricompensa.js"></script>
 </body>
 </html>

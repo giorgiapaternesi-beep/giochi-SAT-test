@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="../../assets/css/giochisat.css">
   <script src="../../assets/config.js"></script>
   <script src="../../assets/js/giochisat.js"></script>
-  <style>
-.intro{margin:4px 0 18px}.intro h2{margin:0 0 6px;font-size:clamp(24px,4vw,30px)}.intro p{margin:0;color:var(--gs-testo-2)}
-.piede{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-</style>
+  <link rel="stylesheet" href="../stile.css">
+  <!--
+    ESERCITAZIONE: solo i giochi singleplayer. Questa pagina contiene solo la struttura.
+      ../stile.css → aspetto (comune alle tre pagine di Esercitazione)
+      ../elenco.js → riempie l'elenco dai giochi di assets/config.js
+  -->
 </head>
 <body class="gs" style="--gs-colore:#5CC8FF">
 <header class="gs-barra">
@@ -25,12 +27,10 @@
 <main class="gs-pagina">
 
   <section class="intro"><h2>Esercitati: singleplayer</h2><p>Allenati sui giochi della modalità sfida, uno alla volta. Scegli il gioco e poi la difficoltà: resterà la stessa per tutta la partita.</p></section>
-  <ul class="gs-elenco" id="elenco"></ul>
+  <ul class="gs-elenco" id="elenco" data-tipo="single"></ul>
   <noscript><p class="gs-scheda">Per giocare serve JavaScript attivo nel browser.</p></noscript>
   <div class="piede"><a class="gs-btn gs-secondario" href="../multiplayer/">Vai ai giochi multiplayer</a></div>
 </main>
-<script>
-GiochiSAT.elencoGiochi(document.getElementById("elenco"), "single");
-</script>
+<script src="../elenco.js"></script>
 </body>
 </html>

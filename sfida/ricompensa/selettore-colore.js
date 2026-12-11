@@ -1,33 +1,60 @@
 /* =====================================================================
-   GiochiSAT – selettore di colore HSV
+   RICOMPENSA – SELETTORE DI COLORE HSV
    Un quadrato per saturazione e luminosità, una barra per la tinta, il
    codice del colore e, sotto, i colori scelti in precedenza.
 
-     var sel = GiochiSATSelettoreColore.crea(contenitore, {
+     const sel = GiochiSATSelettoreColore.crea(contenitore, {
        colore: "#RRGGBB",
-       alCambio: function (colore, definitivo) {}   // definitivo: false mentre si trascina
+       usati: ["#RRGGBB", …],
+       alCambio(colore, definitivo) {}   // definitivo: false mentre si trascina
      });
      sel.imposta("#RRGGBB")      cambia il colore mostrato (senza avvisare)
      sel.usati(["#RRGGBB", …])   aggiorna i colori scelti in precedenza
+
+   INDICE
+     1. Conversioni tra colori
+     2. Selettore: struttura
+     3. Selettore: aggiornamento
+     4. Comandi (puntatore, tastiera, tinta, codice, colori usati)
    ===================================================================== */
-(function () {
+
+(() => {
   "use strict";
 
+  /* =================================================================
+     1. CONVERSIONI TRA COLORI
+     h: tinta 0-360; s, v: saturazione e luminosità 0-1
+     ================================================================= */
   function hsvInHex(h, s, v) {
-    var f = function (n) { var k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
-    return "#" + [f(5), f(3), f(1)].map(function (x) { return ("0" + Math.round(x * 255).toString(16)).slice(-2); }).join("").toUpperCase();
+    const canale = (n) => {
+      const k = (n + h / 60) % 6;
+      return v - v * s * Math.max(0, Math.min(k, 4 - k, 1));
+    };
+    return "#" + [canale(5), canale(3), canale(1)]
+      .map((x) => ("0" + Math.round(x * 255).toString(16)).slice(-2))
+      .join("").toUpperCase();
   }
+
   function hexInHsv(hex) {
-    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
-    var max = Math.max(r, g, b), d = max - Math.min(r, g, b), h = 0;
+    const r = parseInt(hex.slice(1, 3), 16) / 255;
+    const g = parseInt(hex.slice(3, 5), 16) / 255;
+    const b = parseInt(hex.slice(5, 7), 16) / 255;
+    const max = Math.max(r, g, b);
+    const d = max - Math.min(r, g, b);
+    let h = 0;
     if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
     return { h: (h * 60 + 360) % 360, s: max ? d / max : 0, v: max };
   }
-  function valido(hex) { return /^#[0-9a-f]{6}$/i.test(hex); }
-  function limita(x) { return Math.max(0, Math.min(1, x)); }
 
+  const valido = (hex) => /^#[0-9a-f]{6}$/i.test(hex);
+  const limita = (x) => Math.max(0, Math.min(1, x));
+
+
+  /* =================================================================
+     2. SELETTORE: STRUTTURA
+     ================================================================= */
   function crea(contenitore, o) {
-    var hsv = hexInHsv(valido(o.colore) ? o.colore : "#FFFFFF");
+    let hsv = hexInHsv(valido(o.colore) ? o.colore : "#FFFFFF");
     contenitore.innerHTML =
       '<div class="sc">' +
       '  <div class="sc-campo" tabindex="0" role="slider" aria-label="Saturazione e luminosità (frecce per cambiarle)"><span class="sc-pomo"></span></div>' +
@@ -36,58 +63,114 @@
       '    <label class="sc-codice"><span>Codice</span><input type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Codice del colore"></label></div>' +
       '  <p class="sc-et">Colori scelti prima</p><div class="sc-usati"></div>' +
       "</div>";
-    var campo = contenitore.querySelector(".sc-campo"), pomo = contenitore.querySelector(".sc-pomo"),
-        tinta = contenitore.querySelector(".sc-tinta"), anteprima = contenitore.querySelector(".sc-anteprima"),
-        codice = contenitore.querySelector(".sc-codice input"), usati = contenitore.querySelector(".sc-usati");
+    const campo = contenitore.querySelector(".sc-campo");
+    const pomo = contenitore.querySelector(".sc-pomo");
+    const tinta = contenitore.querySelector(".sc-tinta");
+    const anteprima = contenitore.querySelector(".sc-anteprima");
+    const codice = contenitore.querySelector(".sc-codice input");
+    const riquadroUsati = contenitore.querySelector(".sc-usati");     // colori scelti prima
 
-    function hex() { return hsvInHex(hsv.h, hsv.s, hsv.v); }
+
+    /* =================================================================
+       3. SELETTORE: AGGIORNAMENTO
+       ================================================================= */
+    const hex = () => hsvInHex(hsv.h, hsv.s, hsv.v);
+
     function mostra() {
-      var c = hex();
-      campo.style.setProperty("--tinta", "hsl(" + Math.round(hsv.h) + " 100% 50%)");
-      pomo.style.left = hsv.s * 100 + "%"; pomo.style.top = (1 - hsv.v) * 100 + "%"; pomo.style.background = c;
-      campo.setAttribute("aria-valuetext", "saturazione " + Math.round(hsv.s * 100) + "%, luminosità " + Math.round(hsv.v * 100) + "%");
+      const c = hex();
+      campo.style.setProperty("--tinta", `hsl(${Math.round(hsv.h)} 100% 50%)`);
+      pomo.style.left = hsv.s * 100 + "%";
+      pomo.style.top = (1 - hsv.v) * 100 + "%";
+      pomo.style.background = c;
+      campo.setAttribute("aria-valuetext", `saturazione ${Math.round(hsv.s * 100)}%, luminosità ${Math.round(hsv.v * 100)}%`);
       tinta.value = Math.round(hsv.h);
       anteprima.style.background = c;
-      if (document.activeElement !== codice) codice.value = c;
-      usati.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-colore") === c)); });
+      if (document.activeElement !== codice) codice.value = c;        // non si cambia mentre si scrive
+      riquadroUsati.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-colore") === c)));
     }
-    function avvisa(definitivo) { mostra(); if (o.alCambio) o.alCambio(hex(), definitivo); }
+
+    function avvisa(definitivo) {
+      mostra();
+      if (o.alCambio) o.alCambio(hex(), definitivo);
+    }
+
+
+    /* =================================================================
+       4. COMANDI
+       ================================================================= */
 
     /* quadrato: trascinare con dito o mouse */
     function daPuntatore(e) {
-      var r = campo.getBoundingClientRect();
-      hsv.s = limita((e.clientX - r.left) / r.width); hsv.v = 1 - limita((e.clientY - r.top) / r.height);
+      const r = campo.getBoundingClientRect();
+      hsv.s = limita((e.clientX - r.left) / r.width);
+      hsv.v = 1 - limita((e.clientY - r.top) / r.height);
       avvisa(false);
     }
-    var trascino = false;
-    campo.addEventListener("pointerdown", function (e) { trascino = true; campo.setPointerCapture(e.pointerId); campo.focus(); daPuntatore(e); e.preventDefault(); });
-    campo.addEventListener("pointermove", function (e) { if (trascino) daPuntatore(e); });
-    function fineTrascino() { if (trascino) { trascino = false; avvisa(true); } }
+    let trascino = false;
+    campo.addEventListener("pointerdown", (e) => {
+      trascino = true;
+      campo.setPointerCapture(e.pointerId);
+      campo.focus();
+      daPuntatore(e);
+      e.preventDefault();
+    });
+    campo.addEventListener("pointermove", (e) => { if (trascino) daPuntatore(e); });
+    function fineTrascino() {
+      if (!trascino) return;
+      trascino = false;
+      avvisa(true);
+    }
     campo.addEventListener("pointerup", fineTrascino);
     campo.addEventListener("pointercancel", fineTrascino);
+
     /* …o con la tastiera: frecce (con Maiusc passi più lunghi) */
-    campo.addEventListener("keydown", function (e) {
-      var passo = e.shiftKey ? 0.1 : 0.02, d = { ArrowLeft: [-passo, 0], ArrowRight: [passo, 0], ArrowUp: [0, passo], ArrowDown: [0, -passo] }[e.key];
-      if (!d) return;
-      e.preventDefault(); hsv.s = limita(hsv.s + d[0]); hsv.v = limita(hsv.v + d[1]); avvisa(true);
-    });
-    tinta.addEventListener("input", function () { hsv.h = Number(tinta.value); avvisa(false); });
-    tinta.addEventListener("change", function () { avvisa(true); });
-    codice.addEventListener("change", function () {
-      var v = codice.value.trim(); if (v[0] !== "#") v = "#" + v;
-      if (valido(v)) { hsv = hexInHsv(v); avvisa(true); } else codice.value = hex();
-    });
-    usati.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-colore]"); if (!b) return;
-      hsv = hexInHsv(b.getAttribute("data-colore")); avvisa(true);
+    campo.addEventListener("keydown", (e) => {
+      const passo = e.shiftKey ? 0.1 : 0.02;
+      const direzione = { ArrowLeft: [-passo, 0], ArrowRight: [passo, 0], ArrowUp: [0, passo], ArrowDown: [0, -passo] }[e.key];
+      if (!direzione) return;
+      e.preventDefault();
+      hsv.s = limita(hsv.s + direzione[0]);
+      hsv.v = limita(hsv.v + direzione[1]);
+      avvisa(true);
     });
 
-    var api = {
-      imposta: function (c) { if (valido(c)) { hsv = hexInHsv(c); mostra(); } },
-      usati: function (elenco) {
-        usati.innerHTML = elenco.length ? elenco.map(function (c) {
-          return '<button type="button" data-colore="' + c + '" style="--c:' + c + '" aria-label="Colore ' + c + '"></button>';
-        }).join("") : '<span class="sc-vuoto">Qui compaiono i colori che scegli.</span>';
+    /* barra della tinta */
+    tinta.addEventListener("input", () => {
+      hsv.h = Number(tinta.value);
+      avvisa(false);
+    });
+    tinta.addEventListener("change", () => avvisa(true));
+
+    /* codice scritto a mano (anche senza #); se non va bene torna quello di prima */
+    codice.addEventListener("change", () => {
+      let v = codice.value.trim();
+      if (v[0] !== "#") v = "#" + v;
+      if (valido(v)) {
+        hsv = hexInHsv(v);
+        avvisa(true);
+      } else {
+        codice.value = hex();
+      }
+    });
+
+    /* colori scelti prima */
+    riquadroUsati.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-colore]");
+      if (!b) return;
+      hsv = hexInHsv(b.getAttribute("data-colore"));
+      avvisa(true);
+    });
+
+    const api = {
+      imposta(c) {
+        if (!valido(c)) return;
+        hsv = hexInHsv(c);
+        mostra();
+      },
+      usati(elenco) {
+        riquadroUsati.innerHTML = elenco.length
+          ? elenco.map((c) => `<button type="button" data-colore="${c}" style="--c:${c}" aria-label="Colore ${c}"></button>`).join("")
+          : '<span class="sc-vuoto">Qui compaiono i colori che scegli.</span>';
         mostra();
       }
     };
@@ -95,5 +178,5 @@
     return api;
   }
 
-  window.GiochiSATSelettoreColore = { crea: crea, hsvInHex: hsvInHex, hexInHsv: hexInHsv };
+  window.GiochiSATSelettoreColore = { crea, hsvInHex, hexInHsv };
 })();

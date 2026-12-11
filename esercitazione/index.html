@@ -10,18 +10,7 @@
   <link rel="stylesheet" href="../assets/css/giochisat.css">
   <script src="../assets/config.js"></script>
   <script src="../assets/js/giochisat.js"></script>
-  <!--
-    ESERCITAZIONE: tutti i giochi in una pagina, divisi in singleplayer e
-    multiplayer. Gli elenchi si costruiscono da assets/config.js → giochi
-    (GiochiSAT.elencoGiochi); toccando un gioco singleplayer si sceglie
-    la difficoltà. Le pagine singleplayer/ e multiplayer/ mostrano un
-    elenco solo.
-  -->
-  <style>
-.intro{margin:4px 0 18px}.intro h2{margin:0 0 6px;font-size:clamp(24px,4vw,30px)}.intro p{margin:0;color:var(--gs-testo-2)}
-.gruppo{margin:26px 0 10px;font-size:20px}
-.gruppo + p{margin:-4px 0 12px;color:var(--gs-testo-2);font-size:15px}
-</style>
+  <link rel="stylesheet" href="stile.css">
 </head>
 <body class="gs" style="--gs-colore:#5CC8FF">
 <header class="gs-barra">
@@ -36,17 +25,14 @@
 
   <h3 class="gruppo" id="singleplayer">Singleplayer</h3>
   <p>I giochi della modalità sfida, uno alla volta. Scegli il gioco e poi la difficoltà.</p>
-  <ul class="gs-elenco" id="elenco-single"></ul>
+  <ul class="gs-elenco" id="elenco-single" data-tipo="single"></ul>
 
   <h3 class="gruppo" id="multiplayer">Multiplayer</h3>
   <p>Giochi da fare in compagnia: sullo stesso schermo, online in due o tutti insieme durante gli eventi.</p>
-  <ul class="gs-elenco" id="elenco-multi"></ul>
+  <ul class="gs-elenco" id="elenco-multi" data-tipo="multi"></ul>
 
   <noscript><p class="gs-scheda">Per giocare serve JavaScript attivo nel browser.</p></noscript>
 </main>
-<script>
-GiochiSAT.elencoGiochi(document.getElementById("elenco-single"), "single");
-GiochiSAT.elencoGiochi(document.getElementById("elenco-multi"), "multi");
-</script>
+<script src="elenco.js"></script>
 </body>
 </html>

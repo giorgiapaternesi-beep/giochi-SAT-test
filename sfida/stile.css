@@ -1,0 +1,136 @@
+/* =====================================================================
+   MODALITÀ SFIDA – pagina di partenza: aspetto
+   Le parti comuni (barra, schede, pulsanti, campo del soprannome…)
+   sono in assets/css/giochisat.css.
+
+   INDICE
+     1. Sfida in corso
+     2. Presentazione
+     3. Scelta della difficoltà
+     4. Soprannome e regole
+     5. Pulsante "Inizia la sfida"
+   ===================================================================== */
+
+
+/* =================================================================
+   1. SFIDA IN CORSO (riquadro in alto, se c'è una sfida a metà)
+   ================================================================= */
+.in-corso {
+  margin-bottom: 18px;
+  border-color: rgb(255 201 60 / .5);
+}
+.in-corso h2 { margin: 0 0 4px; font-size: 20px; }
+.in-corso p { margin: 0 0 12px; color: var(--gs-testo-2); }
+.riga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+/* =================================================================
+   2. PRESENTAZIONE
+   ================================================================= */
+.intro { margin: 4px 0 18px; }
+.intro h2 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 4vw, 30px);
+}
+.intro p {
+  margin: 0;
+  color: var(--gs-testo-2);
+}
+
+
+/* =================================================================
+   3. SCELTA DELLA DIFFICOLTÀ
+   Una scheda per difficoltà; il pallino del radio è nascosto e la
+   scheda scelta si colora di giallo.
+   ================================================================= */
+.difficolta {
+  border: 0;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.difficolta legend {
+  font: 700 18px var(--gs-titoli-font);
+  margin-bottom: 10px;
+}
+#scelte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.opz {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: var(--gs-r-scheda);
+  background: var(--gs-vetro);
+  border: 2px solid var(--gs-bordo);
+  cursor: pointer;
+  box-shadow: var(--gs-ombra);
+}
+.opz input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.opz b { font: 700 19px var(--gs-titoli-font); }
+.opz .dati {                        /* "8 giochi, 60 minuti" */
+  font-size: 14px;
+  color: var(--gs-giallo);
+  font-weight: 600;
+}
+.opz .descr {
+  font-size: 14px;
+  color: var(--gs-testo-2);
+}
+.opz:has(input:checked) {
+  border-color: var(--gs-giallo);
+  background: color-mix(in oklab, var(--gs-vetro) 80%, var(--gs-giallo));
+}
+.opz:has(input:focus-visible) {
+  outline: 3px solid var(--gs-giallo);
+  outline-offset: 3px;
+}
+
+
+/* =================================================================
+   4. SOPRANNOME E REGOLE ("Come funziona", si apre toccandolo)
+   ================================================================= */
+.nome {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.regole summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.regole ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  color: var(--gs-testo-2);
+  display: grid;
+  gap: 6px;
+}
+
+
+/* =================================================================
+   5. PULSANTE "INIZIA LA SFIDA"
+   ================================================================= */
+.piede {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.grande {
+  min-width: 240px;
+  font-size: 19px;
+}
