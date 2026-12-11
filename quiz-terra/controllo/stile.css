@@ -1,0 +1,91 @@
+/* =====================================================================
+   CONTROLLO DOMANDE DEL QUIZZONE – aspetto
+   Pagina di servizio. Le parti comuni (barra, schede, pulsanti…) sono
+   in assets/css/giochisat.css.
+
+   INDICE
+     1. Esito del controllo
+     2. Tabella "bastano?"
+     3. Elenco delle domande
+     4. Pulsanti
+   ===================================================================== */
+
+
+/* =================================================================
+   1. ESITO DEL CONTROLLO
+   ================================================================= */
+.ck h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 4vw, 28px);
+}
+.ck p { margin: 0 0 12px; }
+.ck code {
+  font-size: .95em;
+  color: var(--gs-azzurro);
+}
+.ck-sezione { margin-top: 16px; }
+
+/* tutto bene (verde) / da correggere (rosa) */
+.ck-ok {
+  color: var(--gs-verde);
+  font-weight: 700;
+}
+.ck-ko {
+  color: var(--gs-rosa);
+  font-weight: 700;
+}
+.ck-errori li { margin-bottom: 4px; }
+
+
+/* =================================================================
+   2. TABELLA "BASTANO?" (una riga per difficoltà della partita)
+   ================================================================= */
+.ck table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 4px;
+  font-size: 15px;
+}
+.ck th,
+.ck td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--gs-bordo);
+  text-align: left;
+  vertical-align: top;
+}
+.ck th {
+  color: var(--gs-testo-2);
+  font-weight: 600;
+}
+
+
+/* =================================================================
+   3. ELENCO DELLE DOMANDE (si apre per difficoltà)
+   ================================================================= */
+.ck details {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--gs-superficie);
+}
+.ck summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.ck ol {
+  margin: 10px 0 0;
+  padding-left: 22px;
+}
+.ck ol li { margin-bottom: 6px; }
+.ck small { color: var(--gs-testo-2); }
+
+
+/* =================================================================
+   4. PULSANTI
+   ================================================================= */
+.ck-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}

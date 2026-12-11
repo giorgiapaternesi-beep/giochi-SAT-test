@@ -1,0 +1,126 @@
+/* =====================================================================
+   CLASSIFICA MEMORY – aspetto
+   Pagina da mostrare su un monitor durante gli eventi: tre classifiche
+   affiancate (Difficile, Media, Facile). Le parti comuni (barra in alto,
+   cielo stellato, caratteri) sono in assets/css/giochisat.css.
+
+   INDICE
+     1. Colori e pagina
+     2. Titolo
+     3. Le tre classifiche
+     4. Schermi stretti
+   ===================================================================== */
+
+
+/* =================================================================
+   1. COLORI E PAGINA
+   ================================================================= */
+:root {
+  --accent: #2188e8;        /* etichetta della difficoltà */
+  --panel: #1c204f;         /* sfondo delle classifiche */
+}
+
+body { padding: 28px; }
+
+main {
+  width: min(1500px, 100%);
+  margin: auto;
+}
+
+
+/* =================================================================
+   2. TITOLO
+   Nota: queste regole valgono anche per la barra in alto (anche lei è
+   un <header> con un <h1>), che su questa pagina ha il margine sotto
+   e il titolo con interlinea 1.
+   ================================================================= */
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+h1 {
+  font-size: clamp(42px, 6vw, 78px);
+  margin: 0 0 8px;
+  line-height: 1;
+}
+.sub {
+  font-size: clamp(17px, 2vw, 24px);
+  margin: 0;
+}
+
+
+/* =================================================================
+   3. LE TRE CLASSIFICHE
+   ================================================================= */
+.boards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+.panel h2 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: clamp(28px, 3vw, 42px);
+}
+.panel .mode {
+  display: inline-block;
+  min-width: 90px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* tabella: posizione · soprannome · tentativi · tempo */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(15px, 1.6vw, 22px);
+}
+th,
+td {
+  padding: 11px 7px;
+  border-bottom: 1px solid #3d6c8f;
+  text-align: left;
+}
+th:nth-child(1),
+td:nth-child(1) {
+  width: 44px;
+  text-align: center;
+  font-weight: 900;
+}
+th:nth-child(3), td:nth-child(3),
+th:nth-child(4), td:nth-child(4) { text-align: right; }
+tbody tr:first-child { font-weight: 900; }          /* il primo in grassetto */
+
+/* "Caricamento…", "Nessun risultato ancora." */
+.empty {
+  text-align: center;
+  padding: 20px 8px;
+  font-weight: 700;
+  opacity: .8;
+}
+
+/* "Aggiornata alle …" */
+.updated {
+  text-align: right;
+  margin-top: 14px;
+  opacity: .7;
+  font-size: 14px;
+}
+
+
+/* =================================================================
+   4. SCHERMI STRETTI: una classifica sotto l'altra
+   ================================================================= */
+@media (max-width: 1000px) {
+  .boards { grid-template-columns: 1fr; }
+}

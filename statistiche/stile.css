@@ -1,0 +1,163 @@
+/* =====================================================================
+   STATISTICHE – aspetto
+   Pagina riservata: accesso con la password della regia, poi i giocatori
+   per giorno, mese e in totale. Le parti comuni (barra in alto, cielo
+   stellato, caratteri) sono in assets/css/giochisat.css.
+
+   INDICE
+     1. Colori e pagina
+     2. Schede e accesso
+     3. Periodi e riepilogo
+     4. Tabella
+     5. Schermi stretti
+   ===================================================================== */
+
+
+/* =================================================================
+   1. COLORI E PAGINA
+   ================================================================= */
+:root {
+  --blu: #1d4ed8;           /* titoli, numeri, periodo scelto */
+  --blu2: #2f6bff;          /* pulsante "Visualizza" */
+  --muted: #bab5d9;         /* testi secondari */
+  --bordo: #3d638f;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px 16px 50px;
+}
+
+.hidden { display: none !important; }
+
+h2 {
+  color: var(--blu);
+  margin: 4px 0 14px;
+}
+
+
+/* =================================================================
+   2. SCHEDE E ACCESSO
+   ================================================================= */
+.card {
+  background: #1c204f;
+  border: 1.5px solid var(--bordo);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(39, 77, 120, 0.1);
+  margin-bottom: 18px;
+}
+
+.login { display: flex; gap: 10px; }
+.login input {
+  flex: 1;
+  border: 2px solid var(--bordo);
+  border-radius: 14px;
+  padding: 13px;
+  font-size: 17px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 13px 18px;
+  background: var(--blu2);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* "Password non valida…" */
+.msg {
+  margin-top: 12px;
+  color: #f1b1b1;
+  font-weight: 700;
+}
+
+
+/* =================================================================
+   3. PERIODI E RIEPILOGO
+   ================================================================= */
+.periods {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.periods button {
+  border: 2px solid var(--bordo);
+  background: #1c204f;
+  color: var(--blu);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.periods button.on {               /* periodo scelto */
+  background: var(--blu);
+  color: #ffffff;
+  border-color: var(--blu);
+}
+
+/* un riquadro per gioco con i giocatori del periodo più recente */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.stat {
+  background: #1e2255;
+  border: 1.5px solid var(--bordo);
+  border-radius: 16px;
+  padding: 15px;
+}
+.stat b {
+  display: block;
+  font-size: 28px;
+  color: var(--blu);
+}
+.stat span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+
+/* =================================================================
+   4. TABELLA (un periodo per riga, un gioco per colonna)
+   ================================================================= */
+.tableWrap { overflow: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 650px;
+}
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--bordo);
+  text-align: right;
+}
+th:first-child,
+td:first-child { text-align: left; }
+th {
+  color: var(--blu);
+  background: #1e2255;
+}
+
+.note {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+
+/* =================================================================
+   5. SCHERMI STRETTI
+   ================================================================= */
+@media (max-width: 650px) {
+  .login { flex-direction: column; }
+  .summary { grid-template-columns: 1fr 1fr; }
+}

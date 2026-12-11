@@ -6,14 +6,19 @@
   <title>Pagina non trovata – Giochi SAT</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#090B2A">
-  <!-- GitHub Pages mostra questa pagina per ogni indirizzo sbagliato.
-       La radice del sito è il primo pezzo del percorso (il nome del
-       repository): così la pagina funziona anche in un repository di prova. -->
+  <!--
+    PAGINA NON TROVATA
+    GitHub Pages mostra questa pagina per ogni indirizzo sbagliato, a
+    qualunque profondità: per questo script e stile restano qui dentro.
+    Lo script imposta la radice del sito (<base>) prima di caricare il
+    resto: è il primo pezzo del percorso (il nome del repository), così la
+    pagina funziona anche in un repository di prova.
+  -->
   <script>
-    (function () {
-      var primo = location.pathname.split("/")[1];
-      var base = document.createElement("base");
-      base.href = /\.github\.io$/.test(location.hostname) && primo ? "/" + primo + "/" : "/";
+    (() => {
+      const primo = location.pathname.split("/")[1];
+      const base = document.createElement("base");
+      base.href = /\.github\.io$/.test(location.hostname) && primo ? `/${primo}/` : "/";
       document.head.appendChild(base);
     })();
   </script>
@@ -21,9 +26,24 @@
   <script src="assets/config.js"></script>
   <script src="assets/js/giochisat.js"></script>
   <style>
-    .vuoto{min-height:100dvh;display:grid;place-content:center;text-align:center;gap:14px;padding:24px}
-    .vuoto h1{margin:0;font-size:clamp(28px,6vw,40px)}
-    .vuoto p{margin:0 auto;max-width:34ch;color:var(--gs-testo-2)}
+    /* messaggio al centro dello schermo */
+    .vuoto {
+      min-height: 100dvh;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 24px;
+    }
+    .vuoto h1 {
+      margin: 0;
+      font-size: clamp(28px, 6vw, 40px);
+    }
+    .vuoto p {
+      margin: 0 auto;
+      max-width: 34ch;
+      color: var(--gs-testo-2);
+    }
   </style>
 </head>
 <body class="gs">
