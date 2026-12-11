@@ -78,7 +78,7 @@
   /* volumi */
   const VOLUME_MELODIA = 1;
   const VOLUME_AUTOMATICHE = 0.75;     // note troppo veloci per essere premute
-  const VOLUME_ACCOMPAGNAMENTO = 0.42;
+  const VOLUME_ACCOMPAGNAMENTO = 0.5;
 
   /* brani: nomi dei gruppi e moltiplicatori dei punti (config.js) */
   const GRUPPI = [
@@ -185,7 +185,7 @@
       `<span class="r-tasto">${GiochiSAT.testo(b.nomeTasto)}</span>` +
       '<span class="r-onda"></span><span class="r-pulsante"></span><span class="r-giudizio"></span>' +
       "</div>"
-    ).join("") + '<div class="r-linea"></div>';
+    ).join("");
     return [...campo.querySelectorAll(".r-corsia")];
   }
 

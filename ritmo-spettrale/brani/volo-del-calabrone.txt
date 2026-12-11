@@ -7,7 +7,7 @@ autore: N. Rimskij-Korsakov
 opera: La fiaba dello zar Saltan
 difficolta: difficile
 strumento: violino
-accompagnamento: archi
+accompagnamento: pizzicato
 tempo: 132
 misura: 2/4
 

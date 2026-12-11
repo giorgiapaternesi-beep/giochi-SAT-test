@@ -161,7 +161,7 @@ body.gs.r-in-partita {
 
 /* =================================================================
    4. CAMPO E CORSIE
-   --n: quante corsie; --base: distanza della linea dei pulsanti dal fondo;
+   --n: quante corsie; --base: distanza del centro dei pulsanti dal fondo;
    --d: lato dei pulsanti (li imposta gioco.js secondo le bande)
    ================================================================= */
 .r-campo {
@@ -191,27 +191,15 @@ body.gs.r-in-partita {
   cursor: pointer;
   clip-path: inset(0 -80px 0 -80px);   /* le note compaiono dall'alto della corsia (ai lati le scritte possono uscire) */
 }
-/* la riga centrale lungo cui scendono le note */
+/* la riga centrale lungo cui scendono le note (si ferma sopra il pulsante) */
 .r-corsia::after {
   content: "";
   position: absolute;
   left: 50%;
   top: 0;
-  bottom: var(--base);
+  bottom: calc(var(--base) + var(--d) / 2);
   width: 1px;
   background: color-mix(in oklab, var(--c) 30%, transparent);
-}
-
-/* linea del tempo: quando la nota la tocca, è il momento di premere */
-.r-linea {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--base) - 1px);
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .6), transparent);
-  pointer-events: none;
-  z-index: 1;
 }
 
 /* nome della banda in fondo alla corsia */
@@ -230,14 +218,17 @@ body.gs.r-in-partita {
 
 /* =================================================================
    5. NOTE (quadrati che scendono; la posizione la dà gioco.js con translate)
+   Il lato è quello dell'interno del pulsante meno un piccolo margine:
+   nel momento giusto la nota riempie la cornice.
    ================================================================= */
 .r-nota {
+  --lato: calc(var(--d) - 16px);
   position: absolute;
   left: 50%;
   top: 0;
-  width: min(56%, 46px);
+  width: var(--lato);
   aspect-ratio: 1;
-  margin-left: calc(min(56%, 46px) / -2);
+  margin-left: calc(var(--lato) / -2);
   border-radius: 4px;
   background: var(--c);
   box-shadow: 0 0 14px 2px color-mix(in oklab, var(--c) 70%, transparent), inset 0 2px 0 rgb(255 255 255 / .45);
@@ -249,8 +240,6 @@ body.gs.r-in-partita {
 
 /* termico: la nota è una macchia di calore */
 .termico .r-nota {
-  width: 52px;
-  margin-left: -26px;
   background: radial-gradient(circle at 50% 50%, #FFF3C4, #FFB300 30%, #FF6D00 55%, #C2185B 80%, #4A148C);
   box-shadow: 0 0 18px 3px rgb(255 109 0 / .55), inset 0 2px 0 rgb(255 255 255 / .4);
 }
@@ -258,6 +247,8 @@ body.gs.r-in-partita {
 
 /* =================================================================
    6. PULSANTI E TASTI
+   Il pulsante è solo una cornice, con il centro trasparente: si vede la
+   nota entrarci, e quando la riempie è il momento di premere.
    ================================================================= */
 .r-pulsante {
   position: absolute;
@@ -268,28 +259,26 @@ body.gs.r-in-partita {
   height: var(--d);
   border-radius: 10px;
   border: 3px solid var(--c);
-  background: linear-gradient(160deg, color-mix(in oklab, var(--c) 40%, #14123F), #14123F 80%);
-  box-shadow: 0 0 0 5px rgb(20 18 63 / .6), 0 0 22px color-mix(in oklab, var(--c) 60%, transparent);
+  background: transparent;
+  box-shadow: 0 0 0 2px rgb(10 8 40 / .55), 0 0 16px color-mix(in oklab, var(--c) 55%, transparent),
+              inset 0 0 0 2px rgb(10 8 40 / .55), inset 0 0 12px color-mix(in oklab, var(--c) 35%, transparent);
   pointer-events: none;                /* si tocca tutta la corsia */
   z-index: 3;
   transition: transform .06s;
 }
-.termico .r-pulsante {
-  border-color: #FF8A3D;
-  background: radial-gradient(circle at 50% 40%, #FFE082, #FF6D00 35%, #C2185B 65%, #2A0E4F 90%);
-}
+.termico .r-pulsante { border-color: #FF8A3D; }
 /* tenuto premuto */
 .r-corsia.premuta .r-pulsante { transform: scale(.92); }
-/* nota presa: il pulsante si accende */
+/* nota presa: la cornice si accende */
 .r-pulsante.colpito {
-  background: radial-gradient(circle, #fff, var(--c) 45%, color-mix(in oklab, var(--c) 40%, #14123F));
-  box-shadow: 0 0 0 5px rgb(20 18 63 / .6), 0 0 40px 8px color-mix(in oklab, var(--c) 80%, transparent);
+  background: radial-gradient(circle, rgb(255 255 255 / .9), color-mix(in oklab, var(--c) 75%, transparent) 55%, color-mix(in oklab, var(--c) 25%, transparent));
+  box-shadow: 0 0 0 2px rgb(10 8 40 / .55), 0 0 40px 8px color-mix(in oklab, var(--c) 80%, transparent);
 }
-.termico .r-pulsante.colpito { background: radial-gradient(circle, #fff, #FFE082 35%, #FF6D00 60%, #C2185B 85%); }
-/* nota mancata: il bordo diventa rosa */
+.termico .r-pulsante.colpito { background: radial-gradient(circle, #fff, #FFE082 35%, rgb(255 109 0 / .8) 60%, rgb(194 24 91 / .4) 85%); }
+/* nota mancata: la cornice diventa rosa */
 .r-pulsante.sbagliato {
   border-color: var(--gs-rosa);
-  box-shadow: 0 0 0 5px rgb(20 18 63 / .6), 0 0 26px rgb(255 92 138 / .8);
+  box-shadow: 0 0 0 2px rgb(10 8 40 / .55), 0 0 26px rgb(255 92 138 / .8);
 }
 
 /* onda quadrata che si allarga quando si prende una nota */

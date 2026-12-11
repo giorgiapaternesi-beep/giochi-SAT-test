@@ -38,10 +38,16 @@
   const ANTICIPO_PROGRAMMA = 0.25;       // secondi: si programmano le note che arrivano entro questo tempo
   const OGNI = 40;                       // millisecondi tra un controllo e l'altro del programma
 
-  /* quanto dura lo spegnimento della nota (secondi): il pianoforte si
-     spegne più dolcemente, gli strumenti ad arco e a fiato si fermano prima */
-  const RILASCIO = { pianoforte: 0.35, organo: 0.08 };
+  /* quanto dura lo spegnimento della nota (secondi): pianoforte e archi
+     pizzicati si spengono dolcemente, gli altri strumenti si fermano prima */
+  const RILASCIO = { pianoforte: 0.35, pizzicato: 0.3, organo: 0.08 };
   const RILASCIO_NORMALE = 0.14;
+
+  /* volume generale e limitatore: interviene solo sui picchi più forti
+     (per esempio un accordo che cade insieme a una nota della melodia),
+     senza alzare e abbassare il resto della musica */
+  const VOLUME_GENERALE = 1;
+  const LIMITATORE = { threshold: -3, knee: 0, ratio: 20, attack: 0.002, release: 0.12 };
 
 
   /* =================================================================
@@ -56,9 +62,10 @@
   function prepara() {
     if (!contesto) {
       contesto = new (window.AudioContext || window.webkitAudioContext)();
-      const limitatore = contesto.createDynamicsCompressor();   // evita distorsioni negli accordi
+      const limitatore = contesto.createDynamicsCompressor();
+      for (const [nome, valore] of Object.entries(LIMITATORE)) limitatore[nome].value = valore;
       uscita = contesto.createGain();
-      uscita.gain.value = 0.9;
+      uscita.gain.value = VOLUME_GENERALE;
       uscita.connect(limitatore).connect(contesto.destination);
     }
     return contesto.resume();
@@ -123,11 +130,14 @@
 
   /* =================================================================
      4. SUONARE UNA NOTA (o un accordo)
-     quando: tempo dell'audio (adesso() = subito); durata in secondi
+     quando: tempo dell'audio (adesso() = subito); durata in secondi.
+     In un accordo ogni nota è più piano, così l'accordo intero non
+     copre la melodia.
      ================================================================= */
   function suona(strumento, altezze, quando, durata, volume = 1) {
     if (!contesto) return;
     const rilascio = RILASCIO[strumento] ?? RILASCIO_NORMALE;
+    const volumeNota = volume / Math.sqrt(altezze.length);
     for (const altezza of altezze) {
       const vicina = piuVicina(strumento, altezza);
       const campione = campioni.get(`${strumento}/${vicina}`);
@@ -137,13 +147,13 @@
       sorgente.buffer = campione;
       sorgente.playbackRate.value = 2 ** ((altezza - vicina) / 12);   // nota mancante: dalla più vicina
 
-      const volumeNota = contesto.createGain();
+      const inviluppo = contesto.createGain();
       const fine = quando + Math.min(durata, campione.duration);
-      volumeNota.gain.setValueAtTime(volume, quando);
-      volumeNota.gain.setValueAtTime(volume, fine);
-      volumeNota.gain.linearRampToValueAtTime(0.0001, fine + rilascio);
+      inviluppo.gain.setValueAtTime(volumeNota, quando);
+      inviluppo.gain.setValueAtTime(volumeNota, fine);
+      inviluppo.gain.linearRampToValueAtTime(0.0001, fine + rilascio);
 
-      sorgente.connect(volumeNota).connect(uscita);
+      sorgente.connect(inviluppo).connect(uscita);
       sorgente.start(quando);
       sorgente.stop(fine + rilascio + 0.05);
       attivi.add(sorgente);

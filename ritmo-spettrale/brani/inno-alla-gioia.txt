@@ -7,7 +7,7 @@ autore: L. van Beethoven
 opera: Sinfonia n. 9
 difficolta: facile
 strumento: pianoforte
-accompagnamento: archi
+accompagnamento: pianoforte
 tempo: 104
 misura: 4/4
 
@@ -18,11 +18,14 @@ misura: 4/4
 @b = mi4:4 mi4 fa#4 re4 | mi4:4 fa#4:8 sol4 fa#4:4 re4 | mi4:4 fa#4:8 sol4 fa#4:4 mi4 | re4:4 mi4 la3:2 |
 @tema = @a @chiusa1 @a @chiusa2 @b @a @chiusa2
 
-# --- accompagnamento: il basso, una nota ogni mezza battuta ---
-@a_s = re3:2 la2 | la2:2 mi3 | re3:2 la2 |
-@chiusa1_s = la2:2 mi3 |
-@chiusa2_s = la2:2 re3 |
-@b_s = la2:2 mi3 | la2:2 re3 | la2:2 mi3 | re3:2 la2 |
+# --- accompagnamento: accordi del pianoforte, uno ogni mezza battuta ---
+# re maggiore (primo grado) e la maggiore (quinto grado)
+@re = re3+fa#3+la3:2
+@la = la2+do#3+mi3:2
+@a_s = @re @re | @la @la | @re @re |
+@chiusa1_s = @re @la |
+@chiusa2_s = @la @re |
+@b_s = @la @re | @la @re | @la @re | @re @la |
 @tema_s = @a_s @chiusa1_s @a_s @chiusa2_s @b_s @a_s @chiusa2_s
 
 [melodia]

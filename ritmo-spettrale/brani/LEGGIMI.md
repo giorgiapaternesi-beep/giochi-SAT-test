@@ -17,7 +17,7 @@ autore: L. van Beethoven
 opera: Sinfonia n. 9
 difficolta: facile          # facile, medio o difficile: moltiplicatore dei punti
 strumento: pianoforte       # strumento della melodia (cartella in suoni/)
-accompagnamento: archi      # strumento dell'accompagnamento
+accompagnamento: pianoforte # strumento dell'accompagnamento
 tempo: 104                  # semiminime (quarti) al minuto
 misura: 4/4
 
@@ -27,7 +27,7 @@ misura: 4/4
 @a @a^12 re4:1 |
 
 [accompagnamento]
-re3:2 la2 | la2:2 mi3 | ...
+re3+fa#3+la3:2 re3+fa#3+la3 | la2+do#3+mi3:2 la2+do#3+mi3 | ...
 ```
 
 - **Melodia**: sono le note che si suonano premendo i pulsanti (le note
@@ -35,6 +35,10 @@ re3:2 la2 | la2:2 mi3 | ...
   si sente.
 - **Accompagnamento**: suona da solo, più piano. Facoltativo; se c'è, deve
   durare quanto la melodia.
+- **Strumenti**: sono le cartelle di `suoni/`: `pianoforte`, `archi`,
+  `pizzicato` (archi pizzicati, adatti a un basso veloce), `flauto`,
+  `violino`, `organo`. Negli accordi ogni nota suona un po' più piano, così
+  l'accordo non copre la melodia.
 
 ### Note
 

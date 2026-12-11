@@ -244,7 +244,8 @@ La difficoltà cambia la grandezza del campo e il numero di satelliti
 
 Un gioco a ritmo con la musica classica: dei "pixel" quadrati scendono lungo
 le bande del sensore e si preme il pulsante della banda quando il pixel ci
-arriva sopra. Ogni nota è giudicata **Perfetto**, **Bene** o **Mancato**; una
+entra. Il pulsante è solo una cornice, con il centro trasparente: nel
+momento giusto il pixel la riempie. Ogni nota è giudicata **Perfetto**, **Bene** o **Mancato**; una
 nota mancata non si sente. Se le note mancate superano la soglia della
 difficoltà, la partita è persa.
 
@@ -258,7 +259,7 @@ difficoltà, la partita è persa.
   spazio, J; 6 bande: S D F J K L), così se ne premono più insieme; al
   telefono si toccano i pulsanti, anche con più dita.
 - **Musica**: la suona il browser, nota per nota, con i suoni del pianoforte,
-  degli archi, del flauto, del violino e dell'organo. Le note troppo vicine
+  degli archi (anche pizzicati), del flauto, del violino e dell'organo. Le note troppo vicine
   per essere premute suonano da sole, e un accompagnamento leggero suona
   sotto la melodia.
 

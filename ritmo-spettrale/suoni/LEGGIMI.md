@@ -10,6 +10,7 @@ vicina alzandola o abbassandola.
 |--------------|----------------------------|
 | `pianoforte` | Acoustic Grand Piano (0)   |
 | `archi`      | String Ensemble 1 (48)     |
+| `pizzicato`  | Pizzicato Strings (45)     |
 | `flauto`     | Flute (73)                 |
 | `violino`    | Violin (40)                |
 | `organo`     | Church Organ (19)          |
@@ -17,6 +18,17 @@ vicina alzandola o abbassandola.
 Le note sono state registrate (senza riverbero, mono, 32 kHz, MP3 48 kbps)
 dalla raccolta di suoni **Fluid R3 GM** di Frank Wen, rilasciata con licenza
 MIT. Il testo della licenza, che va conservato con i file, è qui sotto.
+
+Dopo la registrazione ogni nota è stata sistemata così:
+
+- **stesso volume per tutte le note**: nella raccolta alcune zone della
+  tastiera sono molto più forti di altre (nel pianoforte fino a 8 dB tra
+  due note vicine); ogni nota è stata portata allo stesso volume percepito
+  (misura con pesatura K, quella della loudness), il pizzicato 4 dB sotto
+  perché è secco e si sente di più;
+- **attacco accorciato** negli strumenti tenuti (archi, violino, organo,
+  flauto): la nota parte quando il suono è già quasi pieno, altrimenti
+  arriverebbe in ritardo rispetto al tasto.
 
 Per aggiungere uno strumento o delle note: registrarle allo stesso modo dal
 file `FluidR3_GM.sf2` (pacchetto `fluid-soundfont-gm`, per esempio con

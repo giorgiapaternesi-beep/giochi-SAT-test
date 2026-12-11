@@ -7,7 +7,7 @@ autore: A. Vivaldi
 opera: Le quattro stagioni
 difficolta: medio
 strumento: violino
-accompagnamento: archi
+accompagnamento: pizzicato
 tempo: 100
 misura: 4/4
 
