@@ -21,7 +21,7 @@ misura: 12/8
 @mib = mib2:4. sol3+sib3+mib4 sib2 sol3+sib3+mib4 |
 @s2 = do3:4. sol3+do4+mib4 lab2 lab3+do4+mib4 |
 @s3 = sib2:4. sol3+sib3+mib4 do3 sol3+do4+mib4 |
-@s4 = sib2:4. fa3+lab3+re4 sib2 fa3+lab3+re4 |
+@s4 = sib2:4. fa3+lab3+re4 sib2 sol3+sib3+mib4 |
 @frase_s = @mib @s2 @s3 @s4
 
 [melodia]

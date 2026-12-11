@@ -18,7 +18,7 @@ misura: 2/4
 @b = mi5:8 fa5 sol5 sol5 | la5:16 sol5 fa5 mi5 re5:4 | mi5:8 fa5 sol5 sol5 | la5:16 sol5 fa5 mi5 re5:4 | do5:8 re5 mi5 mi5 | fa5:16 mi5 re5 do5 @spunto |
 
 @a1_s = la3:4 do4+mi4 | la3:4 do4+mi4 | la3:4 do4+mi4 | la3:4 do4+mi4 |
-@a2_s = mi3:4 sol3+si3 | mi3:4 sol3+si3 | si2:4 re#3+fa#3+la3 | mi3:4
+@a2_s = mi3:4 sol3+si3 | mi3:4 sol3+si3 | si2:4 -:8 re#3+fa#3+la3:8 | mi3:4
 @b_s = do3:4 mi3+sol3 | sol2:4 si2+re3+fa3 | do3:4 mi3+sol3 | sol2:4 si2+re3+fa3 | la2:4 do3+mi3 | mi2:4 sol#2+si2+re3 |
 
 [melodia]

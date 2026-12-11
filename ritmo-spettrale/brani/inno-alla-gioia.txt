@@ -19,10 +19,11 @@ misura: 4/4
 @tema = @a @chiusa1 @a @chiusa2 @b @a @chiusa2
 
 # --- accompagnamento: accordi del pianoforte, uno ogni mezza battuta ---
-# re maggiore (primo grado) e la maggiore (quinto grado)
+# re maggiore (primo grado) e la maggiore (quinto grado), scelti in modo
+# che la nota della melodia sul primo e sul terzo tempo stia nell'accordo
 @re = re3+fa#3+la3:2
 @la = la2+do#3+mi3:2
-@a_s = @re @re | @la @la | @re @re |
+@a_s = @re @la | @la @re | @re @la |
 @chiusa1_s = @re @la |
 @chiusa2_s = @la @re |
 @b_s = @la @re | @la @re | @la @re | @re @la |

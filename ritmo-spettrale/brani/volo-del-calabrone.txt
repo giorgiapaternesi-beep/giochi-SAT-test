@@ -20,7 +20,7 @@ misura: 2/4
 @scesa_s = la2:8 -:8 la2:8 -:8 | mi2:8 -:8 mi2:8 -:8 |
 @m_s = la2:8 -:8 mi3:8 -:8 | la2:8 -:8 mi3:8 -:8 |
 @frase_s = @m_s @m_s
-@salita_s = mi2:8 -:8 mi2:8 -:8 | la2+mi3:8 -:8 -:4 |
+@salita_s = mi2:8 -:8 mi2:8 -:8 | mi2:8 -:8 la2+mi3:8 -:8 |
 @giro_s = @scesa_s @frase_s @frase_s^5 @frase_s^-7 @frase_s @salita_s
 
 [melodia]

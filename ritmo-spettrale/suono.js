@@ -46,7 +46,7 @@
   /* volume generale e limitatore: interviene solo sui picchi più forti
      (per esempio un accordo che cade insieme a una nota della melodia),
      senza alzare e abbassare il resto della musica */
-  const VOLUME_GENERALE = 1;
+  const VOLUME_GENERALE = 0.8;      // le note acute del pianoforte restano sotto la soglia del limitatore
   const LIMITATORE = { threshold: -3, knee: 0, ratio: 20, attack: 0.002, release: 0.12 };
 
 
