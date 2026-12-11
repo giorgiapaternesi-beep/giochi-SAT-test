@@ -25,33 +25,50 @@ window.GIOCHISAT_CONFIG = Object.freeze({
   supabaseKey: "sb_publishable_uzkoqY4PTm6VSd1fugUuPQ_VHb-wEVS",
 
   /* --- 2. Catalogo dei giochi ----------------------------------------
+     Un gioco nuovo si aggiunge qui (vedi README → "Aggiungere un gioco").
+     id:          nome della cartella del gioco e del gioco nel database
+     nome, descrizione: testi delle pagine di Esercitazione
      tipo: "single" = un giocatore (entra nella Sfida e in Esercitazione)
            "multi"  = più giocatori (solo in Esercitazione)
-     colore: usato per pallini, bordi e pulsanti del gioco. */
+     colore:      usato per pallini, bordi e pulsanti del gioco
+     percorso:    cartella del gioco, con la barra finale
+     icona:       disegno dell'icona negli elenchi: il contenuto di un SVG
+                  24x24 fatto di linee (stroke), senza il tag <svg> */
   giochi: [
     { id: "memory",             nome: "Memory Match",        tipo: "single", colore: "#4F7DFF", percorso: "memory/",
-      descrizione: "Trova le coppie di immagini prima che finisca il tempo." },
+      descrizione: "Trova le coppie di immagini prima che finisca il tempo.",
+      icona: '<rect x="3" y="6" width="11" height="14" rx="2"/><rect x="10" y="3" width="11" height="14" rx="2"/>' },
     { id: "missione-satellite", nome: "Missione satellite",  tipo: "single", colore: "#FF5C8A", percorso: "missione-satellite/",
-      descrizione: "Leggi i dati del satellite e scopri quale problema nascondono." },
+      descrizione: "Leggi i dati del satellite e scopri quale problema nascondono.",
+      icona: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 12l6-6"/>' },
     { id: "quiz-terra",         nome: "Quizzone",            tipo: "single", colore: "#2ED3A0", percorso: "quiz-terra/",
-      descrizione: "Cinque domande a sorpresa su satelliti e ambiente." },
+      descrizione: "Cinque domande a sorpresa su satelliti e ambiente.",
+      icona: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8"/><path d="M12 17h.01"/>' },
     { id: "sensore-adatto",     nome: "Il sensore giusto",   tipo: "single", colore: "#FFB238", percorso: "sensore-adatto/",
-      descrizione: "Incendi, alluvioni, frane: scegli il sensore adatto e puntalo." },
+      descrizione: "Incendi, alluvioni, frane: scegli il sensore adatto e puntalo.",
+      icona: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>' },
     { id: "puzzle-satelliti",   nome: "Puzzle della Terra",  tipo: "single", colore: "#FF6B4A", percorso: "puzzle-satelliti/",
-      descrizione: "Ricomponi l'immagine della Terra vista dai satelliti." },
+      descrizione: "Ricomponi l'immagine della Terra vista dai satelliti.",
+      icona: '<path d="M5 8h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3h-3a2 2 0 1 0-4 0H5v-3a2 2 0 1 0 0-4z"/>' },
     { id: "sat-doku",           nome: "SAT-Doku",            tipo: "single", colore: "#29C7D9", percorso: "sat-doku/",
-      descrizione: "Un satellite per riga, colonna e area: mai vicini, nemmeno in diagonale." },
+      descrizione: "Un satellite per riga, colonna e area: mai vicini, nemmeno in diagonale.",
+      icona: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>' },
     { id: "parole-in-orbita",   nome: "Parole in orbita",    tipo: "single", colore: "#C77DFF", percorso: "parole-in-orbita/",
-      descrizione: "Collega le lettere e trova le parole dell'ambiente." },
+      descrizione: "Collega le lettere e trova le parole dell'ambiente.",
+      icona: '<path d="M5 19 12 5l7 14M8 14h8"/>' },
     { id: "prato-stellato",     nome: "Prato stellato",      tipo: "single", colore: "#9BE15D", percorso: "prato-stellato/",
-      descrizione: "Non tutto quello che luccica è una stella." },
+      descrizione: "Non tutto quello che luccica è una stella.",
+      icona: '<path d="M12 3c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5C8.1 10.8 11.3 7.6 12 3z"/>' },
 
     { id: "quizzone",           nome: "Quizzone Live",       tipo: "multi",  colore: "#9B7BFF", percorso: "quizzone/",
-      descrizione: "Tutti insieme durante gli eventi: cinque domande e risultati in diretta." },
+      descrizione: "Tutti insieme durante gli eventi: cinque domande e risultati in diretta.",
+      icona: '<circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>' },
     { id: "duello-orbitale",    nome: "Duello orbitale",     tipo: "multi",  colore: "#FF8A3D", percorso: "duello-orbitale/",
-      descrizione: "In due sullo stesso schermo: chi inquadra prima l'evento?" },
+      descrizione: "In due sullo stesso schermo: chi inquadra prima l'evento?",
+      icona: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c.8-3 2.6-5 5-5s4.2 2 5 5M11 19c.8-3 2.6-5 5-5s4.2 2 5 5"/>' },
     { id: "sensore-sfida",      nome: "Sfida del sensore",   tipo: "multi",  colore: "#FFC93C", percorso: "sensore-sfida/",
-      descrizione: "Sfida online un'altra persona su sei problemi ambientali." }
+      descrizione: "Sfida online un'altra persona su sei problemi ambientali.",
+      icona: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>' }
   ],
 
   /* --- 3. Difficoltà di ogni gioco -----------------------------------

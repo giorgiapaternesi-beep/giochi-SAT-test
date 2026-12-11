@@ -115,15 +115,7 @@
   const trova = (selettore) => document.querySelector(selettore);
   const elemento = (id) => document.getElementById(id);
 
-  /* mescola una copia dell'elenco (mescolamento di Fisher-Yates) */
-  function mescola(elenco) {
-    const copia = elenco.slice();
-    for (let i = copia.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copia[i], copia[j]] = [copia[j], copia[i]];
-    }
-    return copia;
-  }
+  const mescola = GiochiSAT.mescola;              // copia mescolata di un elenco (comune a tutti i giochi)
 
 
   /* =================================================================

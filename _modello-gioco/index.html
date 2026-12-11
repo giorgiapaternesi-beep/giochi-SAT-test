@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ★ titolo della scheda del browser -->
+  <title>Trova il satellite – Giochi SAT</title>
+
+  <!--
+    MODELLO PER UN GIOCO NUOVO
+    Un gioco piccolo ma completo ("Trova il satellite"), da copiare e
+    trasformare nel proprio. Come fare: README → "Aggiungere un gioco".
+    Le righe da cambiare sono segnate con ★.
+      index.html → le schermate (solo struttura)
+      stile.css  → l'aspetto
+      gioco.js   → il funzionamento
+  -->
+
+  <!-- parti comuni dei Giochi SAT: impostazioni, stile e funzioni (non cambiare) -->
+  <script src="../assets/config.js"></script>
+  <link rel="stylesheet" href="../assets/css/giochisat.css">
+  <script src="../assets/js/giochisat.js"></script>
+
+  <!-- stile di questo gioco -->
+  <link rel="stylesheet" href="stile.css">
+
+  <!-- conteggio anonimo delle partite -->
+  <script src="../assets/game-stats.js" defer></script>
+</head>
+
+<!-- ★ data-gioco: l'id del gioco in assets/config.js; --gs-colore: il suo colore -->
+<body class="gs" data-gioco="modello-gioco" style="--gs-colore:#5CC8FF">
+
+  <!-- Barra in alto, uguale in tutti i Giochi SAT (cambiare solo il titolo ★).
+       Il pulsante del soprannome si vede solo durante la Sfida. -->
+  <header class="gs-barra">
+    <a class="gs-home" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></a>
+    <div class="gs-titolo"><i aria-hidden="true"></i><h1>Trova il satellite</h1></div>
+    <button class="gs-nome" type="button" aria-label="Cambia soprannome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Soprannome</span></button>
+    <img class="gs-logo" src="../assets/logo-arpa-lazio.jpg" alt="ARPA Lazio">
+  </header>
+
+  <main class="gs-pagina">
+
+    <!-- 1. SCHERMATA INIZIALE -->
+    <section class="gs-scheda schermata" id="inizio">
+      <h2>Trova il satellite</h2>
+      <p>Tra le stelle si nasconde un satellite: trovalo e toccalo. Cinque turni.</p>
+      <!-- es. "Facile: 9 caselle, senza tempo" (lo scrive gioco.js) -->
+      <p class="livello" id="livello"></p>
+      <button type="button" class="gs-btn" id="via">Inizia</button>
+    </section>
+
+    <!-- 2. PARTITA: turno, tempo (se c'è) e griglia -->
+    <section class="schermata gs-nascosto" id="partita">
+      <p class="turno" id="turno"></p>
+      <div id="tempo"></div>
+      <!-- le caselle le crea gioco.js -->
+      <div class="cielo" id="cielo" aria-label="Il cielo: tocca il satellite"></div>
+      <p class="messaggio" id="messaggio" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. FINE PARTITA. data-gs-esercitazione = visibile solo in
+         Esercitazione: nella Sfida si passa subito al gioco successivo -->
+    <section class="gs-scheda schermata gs-nascosto" id="fine">
+      <h2 id="fine-titolo"></h2>
+      <p id="fine-testo"></p>
+      <button type="button" class="gs-btn" id="ancora" data-gs-esercitazione>Gioca ancora</button>
+    </section>
+  </main>
+
+  <!-- il gioco -->
+  <script src="gioco.js"></script>
+</body>
+</html>

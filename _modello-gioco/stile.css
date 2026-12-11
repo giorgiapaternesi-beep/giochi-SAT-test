@@ -1,0 +1,81 @@
+/* =====================================================================
+   TROVA IL SATELLITE (modello per un gioco nuovo) – aspetto
+   Le parti comuni (barra in alto, cielo stellato, caratteri, schede
+   .gs-scheda, pulsanti .gs-btn, colori --gs-…) sono in
+   assets/css/giochisat.css: qui c'è solo quello che è di questo gioco.
+   Il colore del gioco è --gs-colore (impostato in index.html).
+
+   INDICE
+     1. Schermate
+     2. Turno e messaggi
+     3. Il cielo (griglia delle caselle)
+     4. Schermi stretti
+   ===================================================================== */
+
+
+/* =================================================================
+   1. SCHERMATE (inizio, partita, fine: se ne vede una alla volta)
+   ================================================================= */
+.schermata {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+.schermata h2 { margin: 0; font-size: clamp(26px, 5vw, 34px); }
+.schermata p { margin: 0; color: var(--gs-testo-2); }
+
+.livello {
+  font-weight: 600;
+  color: var(--gs-colore) !important;
+}
+
+
+/* =================================================================
+   2. TURNO E MESSAGGI
+   ================================================================= */
+.turno {
+  font: 700 18px var(--gs-titoli-font);
+  color: var(--gs-testo) !important;
+}
+#tempo { width: min(100%, 420px); }
+.messaggio { min-height: 1.6em; font-weight: 600; }
+
+
+/* =================================================================
+   3. IL CIELO (griglia delle caselle)
+   --lato: caselle per riga (lo imposta gioco.js)
+   ================================================================= */
+.cielo {
+  display: grid;
+  grid-template-columns: repeat(var(--lato, 3), 1fr);
+  gap: 8px;
+  width: min(100%, 420px);
+}
+
+.casella {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gs-bordo);
+  border-radius: var(--gs-r-controllo);
+  background: var(--gs-vetro);
+  color: var(--gs-stella-2);
+  cursor: pointer;
+}
+.casella svg { width: 46%; height: 46%; }
+.casella.satellite svg { width: 72%; height: 72%; }
+.casella:hover { border-color: var(--gs-colore); }
+.casella:disabled { cursor: default; }
+
+/* il satellite, quando si vede (trovato o mostrato a fine turno) */
+.casella.satellite { color: var(--gs-colore); border-color: var(--gs-colore); }
+.casella.sbagliata { border-color: var(--gs-rosa); }
+
+
+/* =================================================================
+   4. SCHERMI STRETTI
+   ================================================================= */
+@media (max-width: 420px) {
+  .cielo { gap: 6px; }
+}

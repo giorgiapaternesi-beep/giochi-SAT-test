@@ -72,6 +72,7 @@ giochiSAT/
 ├── quizzone-regia/            Regia del Quizzone, con password (stile.css · regia.js)
 ├── statistiche/               Statistiche di utilizzo, con password (stile.css · statistiche.js)
 ├── classifica-memory/         Classifica del Memory per i monitor (stile.css · classifica.js)
+├── _modello-gioco/            ★ Modello da copiare per un gioco nuovo (non pubblicato sul sito)
 │
 ├── assets/
 │   ├── config.js              ★ Configurazione: database, giochi, regole della sfida, Quizzone Live
@@ -277,7 +278,61 @@ Per provare il Quizzone sul proprio computer serve un piccolo server (per
 esempio `python -m http.server` nella cartella del sito): aprendo il file
 `index.html` con un doppio clic il browser non lascia leggere `domande.txt`.
 
-## Pagine e file comuni
+## Aggiungere un gioco
+
+Si parte dal **modello** `_modello-gioco/`: un gioco piccolo ma completo
+("Trova il satellite") già collegato a tutto il sito: difficoltà, Sfida,
+punti, statistiche. Le righe da cambiare sono segnate con ★. (Le cartelle
+che iniziano con `_` non vengono pubblicate da GitHub Pages: il modello resta
+nel repository ma non compare sul sito.)
+
+1. **Copiare** `_modello-gioco/` e dare alla copia il nome del gioco, che è
+   anche il suo **id**: minuscole e trattini, per esempio `caccia-ai-dati/`.
+2. **`index.html`**: titolo della scheda, `data-gioco="caccia-ai-dati"`,
+   colore (`--gs-colore`), titolo nella barra, poi le schermate del gioco.
+   I pulsanti che servono solo in Esercitazione (*Gioca ancora*, *Menu*…)
+   hanno l'attributo `data-gs-esercitazione`: nella Sfida spariscono.
+3. **`gioco.js`**: `const ID = "caccia-ai-dati"`, poi il gioco. I punti di
+   contatto con il sito sono già al loro posto: difficoltà (sezione 1),
+   statistiche all'inizio della partita (4), fine della partita (7).
+4. **`stile.css`**: l'aspetto del gioco. Le parti comuni (schede `gs-scheda`,
+   pulsanti `gs-btn`, colori `--gs-…`) sono già pronte in `giochisat.css`.
+5. **`assets/config.js`**, tre voci con lo stesso id:
+   - `giochi`: nome, descrizione, tipo (`"single"` o `"multi"`), colore,
+     percorso (`"caccia-ai-dati/"`) e icona. Da qui il gioco compare da solo
+     in Esercitazione, nelle Statistiche e, se è `single`, nella Sfida;
+   - `livelli`: cosa cambia nelle tre difficoltà, con la `descrizione`
+     mostrata nella scelta. Il gioco legge questi valori con
+     `GiochiSAT.difficolta.parametri(ID)`;
+   - `punti` → `giochi`: quanto vale nella Sfida.
+6. **Database**: perché le Statistiche contino il gioco nuovo, va abilitato il
+   suo id nella funzione `game_record_play` di Supabase (come si è fatto per
+   SAT-Doku e Parole in orbita).
+7. **Provare** sul proprio computer con un piccolo server (`python -m
+   http.server` nella cartella del sito, poi `http://localhost:8000/`):
+   aprire il gioco da *Esercitati → Singleplayer* con le tre difficoltà, poi
+   fare una Sfida e controllare punti e risultato.
+
+Un gioco **multiplayer** (`tipo: "multi"`) non entra nella Sfida: non servono
+`livelli`, `punti` né `fineGioco`.
+
+## Modificare un gioco
+
+- **Testi e schermate** in `index.html`; **aspetto** in `stile.css`;
+  **regole** in `gioco.js`. In cima a ogni file c'è l'indice delle sezioni.
+- **Difficoltà** (tempi, numero di carte, domande…): `assets/config.js` →
+  `livelli`, senza toccare il codice del gioco.
+- **Punti nella Sfida**: `assets/config.js` → `punti`.
+- **Nome, descrizione, colore, icona negli elenchi**: `assets/config.js` →
+  `giochi` (il colore va cambiato anche in `index.html`, `--gs-colore`).
+- **Parti comuni** (barra in alto, cielo, pulsanti, finestre, barra della
+  Sfida): `assets/css/giochisat.css` e `assets/js/giochisat.js`. Cambiano
+  tutte le pagine insieme.
+- La **barra in alto** è scritta uguale in ogni pagina (cambia solo il
+  titolo), così compare subito anche prima che parta lo script: per
+  cambiarla ovunque si usa "cerca e sostituisci" su tutti i file `index.html`.
+
+## Funzioni comuni per i giochi
 
 Ogni pagina carica, nell'`<head>` e in quest'ordine:
 
@@ -287,47 +342,44 @@ Ogni pagina carica, nell'`<head>` e in quest'ordine:
 <script src="../assets/js/giochisat.js"></script>
 ```
 
-Ogni pagina carica poi il proprio `stile.css` subito dopo `giochisat.css`
-e, in fondo alla pagina, il proprio script (`gioco.js` nei giochi). La
-pagina `index.html` contiene solo le schermate.
+poi il proprio `stile.css` e, in fondo alla pagina, il proprio script
+(`gioco.js` nei giochi). Ogni pagina ha
+`<body class="gs" data-gioco="id-del-gioco" style="--gs-colore:#...">`
+seguito dalla barra comune `<header class="gs-barra">`. Le classi comuni
+iniziano con `gs-` per non scontrarsi con quelle dei giochi.
 
-Ogni pagina ha `<body class="gs" data-gioco="id-del-gioco" style="--gs-colore:#...">`
-seguito dalla barra comune `<header class="gs-barra">` (copiarla da un gioco).
-Le classi comuni iniziano con `gs-` per non scontrarsi con quelle dei giochi.
+**Fine della partita** (da chiamare sempre: fuori dalla Sfida non fa nulla
+di visibile):
 
-### Collegare un gioco alla sfida
+```js
+GiochiSAT.fineGioco("id-del-gioco", { completato: true, giuste: 4, totale: 5 });
+```
 
-1. Aggiungerlo in `assets/config.js` con `tipo: "single"`.
-2. Quando la partita finisce, chiamare:
-   ```js
-   GiochiSAT.fineGioco("id-del-gioco", { completato: true, punti: 42 });
-   ```
-   (`completato: false` se la partita è persa: nella sfida vale 0 punti e si
-   passa al gioco successivo, senza riprovare. Lo stesso vale per un gioco
-   saltato o lasciato a metà, anche ricaricando la pagina).
-3. Per avere le tre difficoltà, aggiungere il gioco in `livelli` dentro
-   `assets/config.js` e leggere i valori nel gioco con:
-   ```js
-   const LIVELLO = GiochiSAT.difficolta.parametri("id-del-gioco");
-   // es. { coppie: 8, secondi: 60, descrizione: "..." }
-   ```
-   La scelta all'ingresso e l'etichetta sotto la barra arrivano da sole per
-   i giochi che hanno una voce in `livelli`. La difficoltà viaggia
-   nell'indirizzo (`memory/?livello=facile`); senza, il gioco non parte e
-   rimanda alla scelta.
-4. Ai pulsanti che servono solo in Esercitazione (*Gioca ancora*,
-   *Ricomincia*, *Menu*…) aggiungere l'attributo `data-gs-esercitazione`:
-   durante la sfida vengono nascosti, così si passa subito al gioco dopo.
-   ```html
-   <button id="again" data-gs-esercitazione>Gioca ancora</button>
-   ```
+- `completato: false` se la partita è persa: nella Sfida vale 0 punti e si
+  passa al gioco successivo, senza riprovare. Lo stesso vale per un gioco
+  saltato o lasciato a metà, anche ricaricando la pagina.
+- `giuste` / `totale` (facoltativi): nei giochi a risposte i punti sono in
+  proporzione.
+- Nella Sfida la finestra *Prossimo gioco* compare dopo 0,4 secondi (per
+  lasciar vedere l'ultima mossa); si può cambiare con `{ ritardo: millisecondi }`.
 
-Fuori dalla sfida `fineGioco` non fa nulla di visibile, quindi si può
-chiamare sempre. Nella sfida la finestra *Prossimo gioco* compare dopo 0,4
-secondi (per lasciar vedere l'ultima mossa); si può cambiare con
-`{ ritardo: millisecondi }`.
+**Difficoltà** (per i giochi con una voce in `livelli`): la scelta prima di
+entrare e l'etichetta sotto la barra arrivano da sole. La difficoltà viaggia
+nell'indirizzo (`memory/?livello=facile`); senza, il gioco non parte e
+rimanda alla scelta.
 
-### Soprannome nei giochi
+```js
+const LIVELLO = GiochiSAT.difficolta.parametri("id-del-gioco");
+// es. { coppie: 8, secondi: 60, descrizione: "..." }
+```
+
+**Statistiche** (all'inizio di ogni partita):
+
+```js
+window.GiochiSATStats?.recordPlay("id-del-gioco");
+```
+
+**Soprannome**:
 
 ```js
 GiochiSAT.nome.get()              // soprannome attuale ("" se non scelto)
@@ -335,6 +387,20 @@ GiochiSAT.nome.set("Stella23")    // salva (false se non valido)
 GiochiSAT.nome.errore(testo)      // messaggio d'errore oppure ""
 GiochiSAT.nome.collega(input)     // collega un campo del gioco al soprannome comune
 GiochiSAT.nome.chiedi()           // finestra per sceglierlo
+```
+
+**Altri strumenti**:
+
+```js
+GiochiSAT.contoAllaRovescia(secondi, contenitore, allaFine)  // barra del tempo → { ferma() }
+GiochiSAT.dialogo({ titolo, testo, azioni })                 // finestra → Promise(id del pulsante)
+GiochiSAT.mescola(elenco)         // copia mescolata di un elenco
+GiochiSAT.testo(t)                // testo sicuro da mettere in innerHTML
+GiochiSAT.mmss(ms)                // 83000 → "1:23"
+GiochiSAT.url("assets/…")         // indirizzo partendo dalla radice del sito
+GiochiSAT.sfida.attiva()          // true se la pagina è il gioco di turno della Sfida
+GiochiSAT.stella                  // la stella del sito (forma e colori)
+GiochiSAT.movimentoRidotto        // true se il dispositivo chiede meno animazioni
 ```
 
 ## Database (Supabase)

@@ -15,6 +15,7 @@
      .giochi() / .gioco(id)   catalogo dei giochi preso da config.js
      .url(p)        indirizzo assoluto partendo dalla radice del sito
      .testo(t)      testo sicuro da mettere in innerHTML
+     .mescola(elenco)  copia mescolata di un elenco
      .mmss(ms)      tempo come "m:ss"
      .icona(id) / .elencoGiochi(ul, tipo)   per le pagine di Esercitazione
      .stella        la stella del sito (forma e colori)
@@ -841,24 +842,12 @@
   /* =================================================================
      11. ICONE ED ELENCO DEI GIOCHI (pagine di Esercitazione)
      ================================================================= */
-  const ICONE = {
-    "memory": '<rect x="3" y="6" width="11" height="14" rx="2"/><rect x="10" y="3" width="11" height="14" rx="2"/>',
-    "missione-satellite": '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 12l6-6"/>',
-    "quiz-terra": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8"/><path d="M12 17h.01"/>',
-    "sensore-adatto": '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
-    "puzzle-satelliti": '<path d="M5 8h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3h-3a2 2 0 1 0-4 0H5v-3a2 2 0 1 0 0-4z"/>',
-    "sat-doku": '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
-    "parole-in-orbita": '<path d="M5 19 12 5l7 14M8 14h8"/>',
-    "prato-stellato": '<path d="M12 3c.7 4.6 3.9 7.8 8.5 8.5-4.6.7-7.8 3.9-8.5 8.5-.7-4.6-3.9-7.8-8.5-8.5C8.1 10.8 11.3 7.6 12 3z"/>',
-    "quizzone": '<circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
-    "duello-orbitale": '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c.8-3 2.6-5 5-5s4.2 2 5 5M11 19c.8-3 2.6-5 5-5s4.2 2 5 5"/>',
-    "sensore-sfida": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
-  };
+  /* l'icona di ogni gioco è nel catalogo (config.js → giochi → icona) */
   const ICONA_GENERICA = '<circle cx="12" cy="12" r="8"/>';
 
   const icona = (id) =>
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    (ICONE[id] || ICONA_GENERICA) + "</svg>";
+    ((gioco(id) || {}).icona || ICONA_GENERICA) + "</svg>";
 
   const FRECCIA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 
@@ -908,7 +897,7 @@
 
   window.GiochiSAT = {
     nome, sfida, fineGioco, dialogo,
-    giochi, gioco, url, mmss, testo, movimentoRidotto,
+    giochi, gioco, url, mmss, testo, mescola, movimentoRidotto,
     icona, elencoGiochi, difficolta, contoAllaRovescia,
     stella: STELLA, punti
   };
