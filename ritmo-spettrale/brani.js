@@ -168,7 +168,8 @@
       const sbagliata = estremo ? lunga > lunghezzaBattuta + 1e-6 : Math.abs(lunga - lunghezzaBattuta) > 1e-6;
       if (sbagliata) errori.push(`${nomeVoce}, battuta ${i + 1}: dura ${+lunga.toFixed(3)} quarti invece di ${lunghezzaBattuta}`);
     });
-    return { eventi, lunghezza: tempo, battute: lunghezze.length, errori };
+    const levare = lunghezze.length > 1 && lunghezze[0] < lunghezzaBattuta - 1e-9 ? lunghezze[0] : 0;
+    return { eventi, lunghezza: tempo, battute: lunghezze.length, levare, errori };
   }
 
 
@@ -209,6 +210,20 @@
     if (!melodia.eventi.length) errori.push("la melodia è vuota");
     if (voci.accompagnamento.trim() && Math.abs(melodia.lunghezza - accomp.lunghezza) > 1e-6) {
       errori.push(`melodia e accompagnamento hanno lunghezze diverse (${melodia.battute} e ${accomp.battute} battute)`);
+    }
+
+    /* pedale del pianoforte (facoltativo, "pedale: 4." = ogni semiminima
+       puntata): ogni nota dell'accompagnamento suona fino al cambio di
+       pedale, contato dall'inizio della prima battuta intera */
+    if (brano.pedale) {
+      const tratto = durata(brano.pedale);
+      if (!tratto) errori.push(`pedale: durata non valida "${brano.pedale}"`);
+      else {
+        for (const e of accomp.eventi) {
+          const fine = accomp.levare + (Math.floor((e.inizio - accomp.levare) / tratto + 1e-9) + 1) * tratto;
+          e.durata = Math.max(e.durata, fine - e.inizio);
+        }
+      }
     }
 
     /* da semiminime a secondi */

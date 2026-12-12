@@ -3,7 +3,8 @@
 # sua prima ripresa con gli abbellimenti), dalla partitura del Mutopia
 # Project. Tolti solo gli abbellimenti più rapidi (trillo, acciaccature,
 # gruppetti); nell'ultima battuta il mi bemolle è tenuto per chiudere.
-# Mano sinistra di Chopin: il basso e i due accordi per ogni movimento.
+# Mano sinistra di Chopin: il basso e i due accordi per ogni movimento,
+# tenuti dal pedale come nella partitura.
 
 titolo: Notturno op. 9 n. 2
 autore: F. Chopin
@@ -13,6 +14,7 @@ strumento: pianoforte
 accompagnamento: pianoforte
 tempo: 66          # in 12/8: una croma = 132, come nella partitura
 misura: 12/8
+pedale: 4.        # il pedale cambia a ogni semiminima puntata, con il basso
 
 [melodia]
 sib4:8 |

@@ -20,6 +20,7 @@ strumento: pianoforte       # strumento della melodia (cartella in suoni/)
 accompagnamento: pianoforte # strumento dell'accompagnamento
 tempo: 104                  # semiminime (quarti) al minuto
 misura: 4/4
+pedale: 2                   # facoltativo: ogni quanto cambia il pedale (qui ogni minima)
 
 @a = fa#4:4 fa#4 sol4 la4 | la4 sol4 fa#4 mi4 |      # una frase con un nome
 
@@ -36,6 +37,10 @@ re3+fa#3+la3:2 re3+fa#3+la3 | la2+do#3+mi3:2 la2+do#3+mi3 | ...
   da tenere premute: basta scriverle con la loro durata vera.
 - **Accompagnamento**: suona da solo, più piano. Facoltativo; se c'è, deve
   durare quanto la melodia.
+- **Pedale** (facoltativo): con `pedale: 4.` ogni nota dell'accompagnamento
+  suona fino al cambio di pedale successivo, qui ogni semiminima puntata,
+  contando dall'inizio della prima battuta intera. Serve al pianoforte,
+  dove il basso e gli accordi restano tenuti dal pedale (Notturno, Per Elisa).
 - **Strumenti**: sono le cartelle di `suoni/`: `pianoforte`, `violino`,
   `spiccato` (violino ad arcate brevi, per le melodie veloci), `archi`,
   `pizzicato` (archi pizzicati, adatti a un basso veloce), `flauto`,

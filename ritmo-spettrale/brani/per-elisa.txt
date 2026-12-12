@@ -13,6 +13,7 @@ strumento: pianoforte
 accompagnamento: pianoforte
 tempo: 60
 misura: 3/8
+pedale: 4.        # il pedale tiene l'arpeggio della mano sinistra per tutta la battuta
 
 @tema = mi5:16 re#5 mi5 si4 re5 do5 | la4:8 -:16 do4 mi4 la4 | si4:8 -:16 mi4 sol#4 si4 | do5:8 -:16 mi4 mi5 re#5 | mi5:16 re#5 mi5 si4 re5 do5 | la4:8 -:16 do4 mi4 la4 | si4:8 -:16 mi4 do5 si4 |
 @volta1 = la4:4 mi5:16 re#5 |

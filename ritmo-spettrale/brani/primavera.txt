@@ -1,14 +1,14 @@
 # LA PRIMAVERA – Antonio Vivaldi
 # Le quattro stagioni, concerto n. 1 RV 269, I movimento (1725): il
 # ritornello d'apertura (battute 1-13), con le sue due frasi e le loro
-# eco, dalla partitura del Mutopia Project. Melodia dei violini primi,
-# basso dei violoncelli.
+# eco, dalla partitura del Mutopia Project. Melodia dei violini primi
+# (suonata dal pianoforte), basso dei violoncelli.
 
 titolo: La primavera
 autore: A. Vivaldi
 opera: Le quattro stagioni
 difficolta: medio
-strumento: violino
+strumento: pianoforte
 accompagnamento: archi
 tempo: 100
 misura: 4/4
