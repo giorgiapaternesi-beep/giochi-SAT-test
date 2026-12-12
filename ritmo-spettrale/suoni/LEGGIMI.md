@@ -43,6 +43,10 @@ massimo 2 semitoni, poi
   arriverebbe in ritardo rispetto al tasto;
 - **lunghezza massima** (1-5 secondi secondo lo strumento) con una
   sfumatura alla fine;
+- **filtro sotto la nota** (passa-alto a 0,6 volte la frequenza della nota,
+  0,4 nell'organo): toglie il rimbombo e il ronzio della stanza registrati
+  insieme alle note, che nelle note acute del pianoforte si sentivano come
+  un brusio continuo;
 - **stesso volume percepito per tutte le note** (misura con pesatura K,
   quella della loudness); il pizzicato 2 dB sotto e lo spiccato 3 dB sotto,
   perché sono secchi e brevi;

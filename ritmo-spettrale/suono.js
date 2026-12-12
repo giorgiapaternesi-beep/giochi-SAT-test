@@ -47,6 +47,12 @@
   /* volume generale e limitatore: interviene solo sui picchi più forti
      (per esempio un accordo che cade insieme a una nota della melodia),
      senza alzare e abbassare il resto della musica */
+  /* note brevi: alcuni strumenti hanno un'altra registrazione per le note
+     corte, che suona meglio di una nota lunga interrotta: il violino usa
+     l'arcata breve (spiccato) per le note sotto NOTA_BREVE secondi */
+  const PER_LE_BREVI = { violino: "spiccato" };
+  const NOTA_BREVE = 0.3;
+
   const VOLUME_GENERALE = 0.8;      // le note acute del pianoforte restano sotto la soglia del limitatore
   const LIMITATORE = { threshold: -3, knee: 0, ratio: 20, attack: 0.002, release: 0.12 };
 
@@ -126,6 +132,7 @@
     }
     if (!daCaricare.size) throw new Error("strumento senza note: " + strumento);
     await Promise.all([...daCaricare].map((a) => caricaUna(strumento, a)));
+    if (PER_LE_BREVI[strumento]) await carica(PER_LE_BREVI[strumento], altezze);   // anche le note brevi
   }
 
 
@@ -138,6 +145,7 @@
      (una nota lunga lasciata presto).
      ================================================================= */
   function suona(strumento, altezze, quando, durata, volume = 1) {
+    if (durata < NOTA_BREVE && PER_LE_BREVI[strumento]) strumento = PER_LE_BREVI[strumento];
     const rilascio = RILASCIO[strumento] ?? RILASCIO_NORMALE;
     const volumeNota = volume / Math.sqrt(altezze.length);
     const voci = [];                                        // { sorgente, inviluppo, fine } per ogni nota
