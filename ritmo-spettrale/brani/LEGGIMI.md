@@ -113,7 +113,8 @@ a memoria, da controllare:
 - **Il mattino**: il tema viene da una trascrizione in lettere (per esempio
   il re# nella quarta battuta è da verificare); accordi degli archi del gioco.
 - **Il volo del calabrone**: il tema è quello giusto, ma la discesa iniziale
-  è semplificata e la risalita che chiude ogni giro è del gioco.
+  è semplificata e la chiusa sul mi è del gioco (tolta la risalita cromatica
+  che avevo aggiunto alla fine di ogni giro).
 
 Da aggiungere quando ci sarà una partitura verificata: Bizet, Habanera;
 Verdi, Brindisi (La traviata); Brahms, Danza ungherese n. 5; Čajkovskij,

@@ -1,6 +1,7 @@
 # IL VOLO DEL CALABRONE – Nikolaj Rimskij-Korsakov
 # La fiaba dello zar Saltan (1900): la discesa cromatica del calabrone
-# e il tema principale in mi, in la e di nuovo in mi, poi la risalita. Tre giri.
+# e il tema principale in mi, in la e di nuovo in mi. Tre giri, poi il tema
+# si ferma sul mi (chiusa del gioco). Scritto a memoria: da controllare.
 # Suonato al pianoforte, come nelle famose trascrizioni per pianoforte;
 # il basso è la mano sinistra, staccata.
 
@@ -16,17 +17,17 @@ misura: 2/4
 @scesa = mi6:16 re#6 re6 do#6 do6 si5 sib5 la5 | sol#5:16 sol5 fa#5 fa5 mi5 re#5 re5 do#5 |
 @m = mi5:16 re#5 re5 do#5 do5 fa5 mi5 re#5 | mi5:16 re#5 re5 do#5 do5 do#5 re5 re#5 |
 @frase = @m @m
-@salita = mi5:16 fa5 fa#5 sol5 sol#5 la5 sib5 si5 | do6:16 do#6 re6 re#6 mi6:8 -:8 |
-@giro = @scesa @frase @frase^5 @frase @salita
+@giro = @scesa @frase @frase^5 @frase
 
 @scesa_s = la2:8 -:8 la2:8 -:8 | mi2:8 -:8 mi2:8 -:8 |
 @m_s = la2:8 -:8 mi3:8 -:8 | la2:8 -:8 mi3:8 -:8 |
 @frase_s = @m_s @m_s
-@salita_s = mi2:8 -:8 mi2:8 -:8 | mi2:8 -:8 la2+mi3:8 -:8 |
-@giro_s = @scesa_s @frase_s @frase_s^5 @frase_s @salita_s
+@giro_s = @scesa_s @frase_s @frase_s^5 @frase_s
 
 [melodia]
 @giro @giro @giro
+mi5:8 -:8 |
 
 [accompagnamento]
 @giro_s @giro_s @giro_s
+la2+mi3:8 -:8 |
