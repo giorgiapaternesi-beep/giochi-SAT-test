@@ -43,10 +43,9 @@ re3+fa#3+la3:2 re3+fa#3+la3 | la2+do#3+mi3:2 la2+do#3+mi3 | ...
   dove il basso e gli accordi restano tenuti dal pedale (Notturno, Per Elisa).
 - **Strumenti**: sono le cartelle di `suoni/`: `pianoforte`, `violino`
   (le note più brevi di 0,3 secondi le suona da solo con lo spiccato),
-  `spiccato` (violino ad arcate brevi, per le melodie veloci), `archi`,
-  `pizzicato` (archi pizzicati, adatti a un basso veloce), `flauto`,
-  `organo`. Negli accordi ogni nota suona un po' più piano, così
-  l'accordo non copre la melodia.
+  `spiccato` (violino ad arcate brevi), `archi`, `flauto`, `organo`. Negli
+  accordi ogni nota suona un po' più piano, così l'accordo non copre la
+  melodia.
 
 ### Note
 

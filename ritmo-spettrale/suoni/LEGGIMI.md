@@ -14,7 +14,6 @@ Sono strumenti veri, registrati nota per nota da due raccolte libere:
 | `violino`    | violino solo, arco con vibrato       | VSCO 2 Community Edition     |
 | `spiccato`   | violino solo, spiccato (note brevi)  | VSCO 2 Community Edition     |
 | `archi`      | violoncelli e viole, note tenute     | VSCO 2 Community Edition     |
-| `pizzicato`  | violoncelli pizzicati                | VSCO 2 Community Edition     |
 | `flauto`     | flauto, con vibrato                  | VSCO 2 Community Edition     |
 | `organo`     | organo a canne (Rode)                | VSCO 2 Community Edition     |
 
@@ -48,8 +47,7 @@ massimo 2 semitoni, poi
   insieme alle note, che nelle note acute del pianoforte si sentivano come
   un brusio continuo;
 - **stesso volume percepito per tutte le note** (misura con pesatura K,
-  quella della loudness); il pizzicato 2 dB sotto e lo spiccato 3 dB sotto,
-  perché sono secchi e brevi;
+  quella della loudness); lo spiccato 3 dB sotto, perché è secco e breve;
 - mono, 32 kHz, MP3 48 kbps.
 
 Per aggiungere uno strumento o delle note: prepararle allo stesso modo da

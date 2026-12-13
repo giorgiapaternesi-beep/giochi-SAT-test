@@ -266,8 +266,8 @@ difficoltà, la partita è persa.
   spazio, J; 6 bande: S D F J K L), così se ne premono più insieme; al
   telefono si toccano i pulsanti, anche con più dita.
 - **Musica**: la suona il browser, nota per nota, con strumenti veri
-  registrati nota per nota (pianoforte a coda, violino anche spiccato, archi
-  anche pizzicati, flauto, organo). Le note troppo vicine per essere premute
+  registrati nota per nota (pianoforte a coda, violino anche spiccato, archi,
+  flauto, organo). Le note troppo vicine per essere premute
   suonano da sole, e un accompagnamento leggero suona sotto la melodia. Una
   nota premuta in anticipo suona comunque nel suo momento esatto.
 

@@ -1,14 +1,15 @@
 # IL VOLO DEL CALABRONE – Nikolaj Rimskij-Korsakov
 # La fiaba dello zar Saltan (1900): la discesa cromatica del calabrone
 # e il tema principale in mi, in la e di nuovo in mi, poi la risalita. Tre giri.
-# Il violino suona spiccato (arcate brevi e staccate), come nell'originale.
+# Suonato al pianoforte, come nelle famose trascrizioni per pianoforte;
+# il basso è la mano sinistra, staccata.
 
 titolo: Il volo del calabrone
 autore: N. Rimskij-Korsakov
 opera: La fiaba dello zar Saltan
 difficolta: difficile
-strumento: spiccato
-accompagnamento: pizzicato
+strumento: pianoforte
+accompagnamento: pianoforte
 tempo: 132
 misura: 2/4
 
